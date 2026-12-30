@@ -22,7 +22,7 @@ Each comparison below has worst-case output distance **and** worst-case absolute
 | $B(x),B(y)$ | $y$ a rotation of $x$, $|x|=n$ |
 | $B(x),B(y)$ | One substitution, insertion or deletion, with larger length $n$ |
 
-Each edit type suffices separately for the absolute difference. In particular one **binary substitution** can increase the run count by $\Omega(n/\sqrt{\log n})$. With an alphabet of polynomial size $n^\epsilon$ for fixed $\epsilon>0$, the order is linear. The statement concerns additive changes. It does not resolve multiplicative sensitivity.
+Each edit type suffices separately for the absolute difference. In particular one **binary substitution** can increase the run count by $\Omega(n/\sqrt{\log n})$. With an alphabet of polynomial size $n^\epsilon$ for fixed $\epsilon>0$, the order is linear. The [window theorem](edit-window.md) treats edits at specified positions, including a smaller upper bound at the right endpoint. The statement concerns additive changes. It does not resolve multiplicative sensitivity.
 
 More generally, with at most $1\le k\le n$ edits and larger input length $n$, the two BBWT maxima are
 

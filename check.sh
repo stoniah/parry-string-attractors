@@ -98,6 +98,9 @@ python3 -B BBWT/notes/oscillation_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/SuffixPaths.lean
 python3 -B BBWT/notes/suffix_paths_check.py
 python3 -B BBWT/notes/prepend_check.py
+lake env lean -t0 -DwarningAsError=true Audit2026/Universal.lean
+python3 -B Audit2026/edit_check.py
+python3 -B Audit2026/envelope_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/DequeIndex.lean
 python3 -B BBWT/notes/deque_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Switch.lean

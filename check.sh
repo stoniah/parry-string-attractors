@@ -105,3 +105,6 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/Tradeoff.lean
 python3 -B BBWT/notes/tradeoff_check.py
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Profile.lean
 python3 -B DynamicBWT/check.py
+lake env lean -t0 -DwarningAsError=true DynamicBWT/Corners.lean
+python3 -B DynamicBWT/corners_check.py
+python3 -B -m DynamicBWT.cut_queries_check

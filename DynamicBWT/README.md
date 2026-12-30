@@ -177,6 +177,8 @@ Indeed all new factors through the changed position consist of zeros and already
 
 At each $h+4\le j<3h$, the second difference $\Delta_{j-1}+\Delta_{j+1}-2\Delta_j$ equals $1$ or $-1$ by parity. The second difference of $\min(j,w)$ is $-1$ at $j=w$ and zero elsewhere. Hence a single substitution changes $\Omega(\sqrt n)$ distinct signed coordinates, compared with the $O(\sqrt{n\log(2n)})$ upper bound on the union of the two supports. This does not imply the same sensitivity for the maximum $\delta$ or a lower bound against implicit algorithms.
 
+**Update.** The [breakpoint note](corners.md) gives a binary construction attaining the static upper bound, a sharper $O(\sqrt n)$ absolute change bound for one edit and matching examples for all four edit types.
+
 ## 7. Reproduction and scope
 
 ```sh

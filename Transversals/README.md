@@ -26,6 +26,8 @@ A prefix of the periodic repetition of a permutation of the alphabet always atta
 
 For $k\le n<2k$, each letter must occur once or twice, and every adjacent pair of **distinct** doubled letters that occurs must occur twice. These conditions suffice. In particular the theorem classifies every length, including the unary case.
 
+Further results give [binary second-place counts](runner.md), [linear recognition and certificates](linear.md), a [run-length criterion](runs.md) and [exact enumeration by canonical shapes](shapes.md).
+
 ## 1. Counting the periodic prefix
 
 Call a choice of one occurrence per letter a transversal. Every size-$k$ attractor is a transversal by the singleton tests. Write a permutation as $AB$ with $|A|=r$, and use $W=(AB)^m A$. Its number of transversals is $P=(m+1)^r m^{k-r}$.

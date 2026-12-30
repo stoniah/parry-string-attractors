@@ -34,6 +34,9 @@ python3 -B ExactLength/check.py
 python3 -B ExactLength/collection_check.py
 python3 -B ExactLength/separate_check.py
 lake env lean -t0 -DwarningAsError=true ExactLength/Separate.lean
+lake env lean -t0 -DwarningAsError=true ExactLength/Prescribed.lean
+python3 -B ExactLength/prescribed_check.py
+python3 -B ExactLength/ebf_ov_check.py
 python3 -B ExactLength/masks_check.py
 python3 -B ExactLength/explicit_check.py
 python3 -B ExactLength/join_check.py

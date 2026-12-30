@@ -8,6 +8,8 @@ Choose either kind, any **nonempty exact membership mask**, and one length or al
 
 Thus one can pay the sum of the **individually smaller** edge counts, even when the preferred orientations disagree. This strengthens the [joint graph approach](collection.md) in a regime where [the joint graph can be quadratically larger](product.md). The joint method still has faster construction when the joint graph is small and available.
 
+**Follow-up.** For one prescribed membership vector, [filling gaps on common trees](prescribed.md) eliminates the exponential dependence on positives. A [conditional lower bound](ebf_ov.md) concerns EBFs with many negatives.
+
 ## Conventions and ingredients
 
 Each input is the compact minimal automaton of the nonempty suffixes of a word padded on both sides by distinct fresh symbols. Reverse the real word before padding when requested. Supply a valid DAG in topological order, with just target, first letter and length per edge. Each local observed alphabet maps injectively into the common observed alphabet. Codes are dense, with the two markers last locally. An optional interval of extra letters is absent everywhere. Empty and repeated documents are allowed.

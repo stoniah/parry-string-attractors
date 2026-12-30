@@ -8,6 +8,8 @@
 
 [Dynamic BBWT review](dynamic-bbwt.md) · [Verification and priority](dynamic-evidence.md) · [Correction to a scan in the ordinary suffix oracle](marks.md)
 
+[Edit sensitivity and paths](edits.md) · [Sources and checks](edit-evidence.md)
+
 [Static run counting and matrix products](static-runs.md) · [Prior art](static-priority.md)
 
 ## 1. What survives

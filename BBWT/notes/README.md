@@ -6,6 +6,9 @@ Research drafts developed with OpenAI Codex. These follow the [linear theorem](.
 | --- | --- | --- |
 | [Are two transforms enough for ternary lexicographic descent?](descent.md) | No. A 26-letter example needs exactly three. An elementary periodicity argument gives infinitely many such examples. | [Lean](Descent.lean) and [Python](descent.py) for the finite case. [Residue calculation](period.py) and [gap tests](check_period.py) for the extension. |
 | [How far apart are words with two exceptional letters?](two-exceptions.md) | With rotations free, the exact forward diameter is zero, one or two according to the order type and length. | Hand proof and [all-cut checks](two_exceptions.py). |
+| [What changes with three exceptional letters?](three-exceptions.md) | At most six forward calls for every multiplicity. A four-letter family needs at least three. | Hand proof of the gap lemma, [integer-set verification](three.py) and [lower-bound checks](three_lower.py). |
 | [Which fixed path bounds can be decided?](presburger.md) | Presburger formulas handle forward paths on definable input families and mixed paths with a bounded number of exceptions. The unrestricted inverse fails to preserve definability. | Hand proof and [finite checks](check_logic.py). |
 
 Run `sh check.sh` from the repository root. The counterexample search uses Lean's native evaluator and reports `Lean.ofReduceBool`. The original linear theorem uses only standard Lean foundations. An additional slower test, `python3 -B BBWT/notes/period.py --direct 150`, compares the residue prediction to direct enumeration without using gap formulas.
+
+The [three-exception symbolic proof](three-exceptions.md#4-reproduction) has an extra dependency on islpy and is run separately. The lower-bound and affine tests use only the standard library and are included in the main check.

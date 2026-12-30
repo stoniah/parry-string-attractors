@@ -15,3 +15,5 @@ python3 -B BBWT/notes/period.py
 python3 -B BBWT/notes/check_period.py
 python3 -B BBWT/notes/two_exceptions.py 32
 python3 -B BBWT/notes/check_logic.py
+python3 -B BBWT/notes/three_lower.py
+python3 -B BBWT/notes/check_affine.py

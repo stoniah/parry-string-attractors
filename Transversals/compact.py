@@ -56,8 +56,8 @@ class _Index:
             self.freq[a] = self.paths[t]
             self.first[a] = self.n-size-self.tail[t]
 
-    def shortest(self):
-        """Return all records with the minimum flagged length, in graph order."""
+    def flags(self):
+        """Return the candidate family before substring containment filtering."""
         gap = [self.n]*self.sigma
         requests = [[] for _ in self.edges]
         flagged = []
@@ -81,6 +81,11 @@ class _Index:
                 more = value if stamp == v and r.width == gap[r.a] else 0
                 if self.paths[r.prefix]+more > 2*self.paths[v]:
                     flagged.append(r)
+        return flagged, gap
+
+    def shortest(self):
+        """Return all records with the minimum flagged length."""
+        flagged, gap = self.flags()
         length = min((r.length for r in flagged), default=None)
         return [r for r in flagged if r.length == length], gap
 

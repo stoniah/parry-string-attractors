@@ -100,6 +100,9 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/DequeIndex.lean
 python3 -B BBWT/notes/deque_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Switch.lean
 python3 -B BBWT/notes/switch_check.py
+lake env lean -t0 -DwarningAsError=true Audit2026/Probe.lean
+python3 -B Audit2026/probe_check.py
+python3 -B Audit2026/excess_check.py
 python3 -B BBWT/notes/cut_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/CutIndex.lean
 python3 -B BBWT/notes/cut_index_check.py

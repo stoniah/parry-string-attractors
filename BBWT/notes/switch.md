@@ -4,6 +4,8 @@
 
 Research draft. The reductions are unconditional. The dynamic time lower bounds assume the online Boolean matrix-vector multiplication conjecture (OMv). The full proofs are by hand and the priority review is provisional.
 
+**31 December review.** [The extension](probes.md) strengthens the whole-output result below to $u\ge1/3$ or $u+q\ge1$, and adds windows, LF, $\Psi$ and both stable slot maps. The original table records what the single-row method proves. The review also clarifies which arguments are fixed and the scope of sharpness in Section 6.
+
 ## 1. Proposed results
 
 The [deque index](deque-index.md) supports end edits and BBWT access in polylogarithmic time. What changes if we allow substitutions in the interior? Consider an index on a **binary word of fixed length** $n$. After each update we may query the BBWT of the entire current word. Allow polynomial preprocessing of the initial word, and let the amortized update and query bounds be $O(n^u)$ and $O(n^q)$ for constant $u,q\ge0$.
@@ -93,7 +95,7 @@ Set $p_i=3m+z+\sum_{a<i}(s_a+1)$ and $b_i=m+z+i$. Using zero-based positions, ze
 * Select occurrence $b_i$ of 1 to obtain $p_i+d_i$.
 * The source start of the marker in $Q_i$ has strict periodic rank $p_i+d_i$. The comparisons with every data row are strict.
 
-All positions and offsets are independent of $v$. The binary complement in the first test is intentional.
+These query arguments and base offsets are independent of $v$. Returned ranks and select positions may vary with it. The binary complement in the first test is intentional.
 
 ## 4. A single whole-word run counter suffices
 
@@ -150,7 +152,7 @@ This applies directly to exact deterministic structures with polynomial preproce
 
 ## 6. How many factor blocks can cross one order cut?
 
-Here is an unconditional companion observation. Fix any infinite key $Z$. Compare each ordinary **finite suffix** with the corresponding periodic factor row. A block means a maximal run of equal consecutive Lyndon factors in the factorization. Call it active if some suffix in it is strictly below $Z$ but its periodic row is at least $Z$. For alphabet size at most $\sigma\ge2$ the maximum number of active blocks is
+Here is an unconditional companion observation. Fix any infinite key $Z$. Compare each ordinary **finite suffix** with the corresponding periodic factor row. A block means a maximal run of equal consecutive Lyndon factors in the factorization. Call it active if some suffix in it is strictly below $Z$ but its periodic row is at least $Z$. For alphabet size at most $\sigma\ge2$ the maximum number of active blocks over both the text and $Z$ is
 
 $$
 \Theta\!\left(\sqrt{\frac{n}{1+\log_\sigma n}}\right).
@@ -167,6 +169,8 @@ In one block only one length $d$ can occur. Two lengths $d<d'$ would make $Z[d:]
 At most two blocks contribute the same $d$. For three in text order the remainder after a contributing copy of the first begins with a Lyndon factor strictly larger than the third factor $H$. This already exceeds $H^\omega$ at a finite mismatch. A larger Lyndon factor cannot be a prefix of $H^\omega$, as a prefix longer than $H$ has a border and a shorter one would be smaller. The two inequalities for $Z[d:]$ are incompatible. Two blocks really can coincide, for instance $F=bc$, $H=ac$ in $bcac$ at $Z=c(ac)^\omega$.
 
 Let $d_1<\cdots<d_m$ be the distinct lengths. The strings $Z[d_i:d_{i+1}]$ are strictly decreasing in finite lexicographic order. Each is a proper suffix of the factor witnessing $d_{i+1}$ and exceeds $Z[d_{i+1}:]$ at a mismatch within that suffix. It also exceeds the next finite piece, which might end before this mismatch. The first $\lfloor m/2\rfloor$ gaps therefore have total length $\Omega(m(1+\log_\sigma m))$ for large $m$, by counting distinct short strings. Each of the last roughly half of the lengths costs at least that much in its own factor. Hence $n=\Omega(m^2(1+\log_\sigma m))$. If $m\ge n^{1/4}$ the logarithms are comparable, and otherwise the desired bound is immediate.
+
+The upper bound holds for every $Z$. There is no matching lower bound for each fixed $Z$. For instance at $Z=0^\omega$ over a binary alphabet only an all-zero finite suffix is below the threshold, so only the terminal zero block can contribute.
 
 For the converse take $h$ factors and virtual letters $X>A_1>B_1>A_2>B_2>\cdots>A_h>B_h$. Use
 

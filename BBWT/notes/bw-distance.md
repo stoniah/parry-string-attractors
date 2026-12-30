@@ -19,7 +19,7 @@ For each convention, both of the following maxima have order $\Theta(F(n,k))$, u
 * BW-distance.
 * Absolute difference of BWT run counts.
 
-The upper bounds are alphabet independent. **The same two binary Lyndon words of length exactly $n$ witness both lower bounds using substitutions alone.** Thus the order is also sharp for BBWT restricted to Lyndon pairs, since on one Lyndon factor BBWT is circular BWT. The construction gives lower bounds for unrestricted BBWT. The upper proof does not cover changes of Lyndon factorization.
+The upper bounds are alphabet independent. **The same two binary Lyndon words of length exactly $n$ witness both lower bounds using substitutions alone.** Thus the order is also sharp for BBWT restricted to Lyndon pairs, since on one Lyndon factor BBWT is circular BWT. The construction gives lower bounds for unrestricted BBWT. The upper proof here does not cover changes of Lyndon factorization. A [follow-up](bijective-sensitivity.md) handles that case with an additional term.
 
 For any fixed $\epsilon>0$, the answer is $\Theta_\epsilon(\sqrt{nk})$ for $k\le n^{1-\epsilon}$. For $k$ of order $n/\log n$ the answer is already linear. This rules out a uniform $O(\sqrt{nk})$ bound and sharpens the [earlier estimate](multiple-edits.md). A single insertion or deletion changes linear runs by at most two, so it suffices to upper-bound BW-distance and lower-bound the run increase.
 

@@ -28,9 +28,11 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed explicit membership review.** [Audit](explicit.md) · [Vertex covers and repeated support merges](https://github.com/stoniah/parry-string-attractors/commit/40730220fa307d38ebf6ccf2feb79320c60ecfca). Future research on exact counts by document cohort and optimization over nonprefix subsets.
 
-**Next review.** Joint graph sizes.
+**Completed product review.** [Audit](product.md) · [Stronger bounds and unbalanced binary sizes](https://github.com/stoniah/parry-string-attractors/commit/28adfdb73a8ff09035630736a8793dda1b16e8ee). Open directions include output-sensitive construction and sharp constants. Check earlier work on compact graph union before submission.
 
-1. Review ExactLength/join.md and product.md, then separate.md, prescribed.md and ebf_ov.md. Check whether partition keys transfer to these settings. Charge for spelling output separately from reporting descriptors.
+**Next review.** Separate input indexes and conditional hardness.
+
+1. Review ExactLength/separate.md, prescribed.md and ebf_ov.md. Check whether partition keys transfer to these settings. Charge for spelling output separately from reporting descriptors.
 2. Review Sturmian, period-doubling and Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

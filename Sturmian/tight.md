@@ -60,7 +60,7 @@ This proves both transfers.
 
 ## Composition
 
-Each image still avoids `11` and has at least two ones. Thus after the first step the transfer always applies. Working back from the final ordinary test intersects the enabled sets of all levels. Of the $KU$ placement sequences, $L$ retain left permission and $R$ retain right permission. Both survive in precisely $B$ sequences, since equal endpoints demand incompatible choices and different endpoints specify both choices uniquely at each level. Grouping by the intersection proves the formula. Any first-step alignment can be repeated to retain exactly its enabled set, and an intersection cannot enlarge that set. Thus existence stabilizes immediately and is independent of the parameters.
+Each image still avoids `11` and has at least two ones. Thus after the first step the transfer always applies. Working back from the final ordinary test intersects the enabled sets of all levels. Of the $KU$ placement sequences, $L$ retain left permission and $R$ retain right permission. Both survive in precisely $B$ sequences, since equal endpoints demand incompatible choices and different endpoints specify both choices uniquely at each level. Grouping by the intersection proves the formula. At each later level choose a placement preserving every side enabled at the first step. A single side just requires the specified extreme offset or delimiter, and if both sides were enabled the endpoint letters differ and both choices are compatible. Endpoint letters persist. The intersection therefore equals the original enabled set, even if a later level has no interior offset. Thus existence stabilizes immediately and is independent of the parameters.
 
 ## Exceptional starts
 

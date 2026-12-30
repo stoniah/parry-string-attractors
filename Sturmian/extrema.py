@@ -32,7 +32,7 @@ def bound(n, k):
         return m*(m+1)**r
     if r == 0:
         return 1 if m == 1 else m**k-m**(k-2)
-    raise ValueError('other residues unresolved')
+    raise ValueError('this checker covers only residues 0 and k-1')
 
 
 def check(big):

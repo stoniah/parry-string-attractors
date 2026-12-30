@@ -1,6 +1,6 @@
 # How many attractors of alphabet size can a word have?
 
-30 December 2026 · [Direct check](extrema.py) · [Partner graphs for Sturmian factors](partners.md)
+30 December 2026 · [Direct check](extrema.py) · [Sturmian minimum](minimum.md) · [Counting maximizers](../Transversals/maximizers.md) · [Partner graphs for Sturmian factors](partners.md)
 
 Let $M_k(n)$ be the largest number of size-$k$ string attractors among length-$n$ words using exactly $k\ge2$ distinct letters. Each such attractor is minimum because every letter needs its own mark. Words whose minimum exceeds $k$ contribute zero.
 

@@ -1,6 +1,6 @@
 # The maximum number of attractors with one mark per letter
 
-30 December 2026 · [All choices criterion](recognition.md) · [Minimal failures](basis.md) · [CDAWG test](rare.md) · [Enumeration by alphabet size](counting.md) · [Code](transversals.py) · [Tests](check.py) · [Lean lemmas](Coverage.lean)
+30 December 2026 · [All choices criterion](recognition.md) · [Minimal failures](basis.md) · [CDAWG test](rare.md) · [Enumeration by alphabet size](counting.md) · [Code](transversals.py) · [Tests](check.py) · [Lean lemmas](Coverage.lean) · [Formal bridge criterion](Bridge.lean) · [Counting maximizers and second proof](maximizers.md)
 
 For compressed inputs see [shortest certificates over all choices](compact.md), [all minimal failures](containment.md) and [verification of arbitrary marks](marked.md).
 

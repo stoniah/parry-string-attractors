@@ -1,6 +1,6 @@
 # All smallest string attractors of finite Sturmian factors
 
-30 December 2026 · [Algorithm](pairs.py) · [Lean endpoint lemmas](Edge.lean) · [Tests](check.py) · [Comparison with Walnut](walnut.py) · [Related expansion law](tight.md)
+30 December 2026 · [Algorithm](pairs.py) · [Lean endpoint lemmas](Edge.lean) · [Tests](check.py) · [Comparison with Walnut](walnut.py) · [Related expansion law](tight.md) · [Sharp minimum and equality](minimum.md)
 
 A string attractor marks positions of a word so that each distinct nonempty substring has an occurrence containing a mark. [Dvořáková, Theorem 10](https://arxiv.org/pdf/2211.01660#page=6) implies that two marks suffice for every finite Sturmian factor containing both letters. [Banbara et al., §5](https://arxiv.org/pdf/2602.16152v3#page=17) ask for characterizations of all smallest attractors of other standard Sturmian words and of arbitrary prefixes of the infinite words they study.
 
@@ -9,7 +9,7 @@ A string attractor marks positions of a word so that each distinct nonempty subs
 * For a given word of length $n$, preparation takes $O(n)$ arithmetic operations. Counts and a representation of all pairs occupy $O(\log n)$ words after preparation. Selecting a pair takes $O(\log n)$ operations.
 * Given $k$ positive directive entries specifying a standard word, and **any interval** of that word, preparation and selection each take $O(k)$ operations without expanding the word. In particular a length-$n$ Fibonacci prefix takes $O(\log n)$ operations for either task.
 
-Arithmetic here includes integer division at unit cost. Bit complexity depends on the lengths of the integers. This is a recursive characterization of the actual positions. It concerns attractors only. For a unary word every singleton is optimal. Below assume both letters occur. A minimum pair must mark one zero and one one.
+Arithmetic here includes integer division at unit cost. Bit complexity depends on the lengths of the integers. This is a recursive characterization of the actual positions. It concerns attractors only. For a unary word every singleton is optimal. The Python pair index requires both letters, also for the selected interval. Below assume both letters occur. A minimum pair must mark one zero and one one.
 
 ```python
 from Sturmian.pairs import Index, fibonacci, standard
@@ -141,6 +141,6 @@ python3 -B Sturmian/check.py --extended
 python3 -B Sturmian/walnut.py /path/to/fibfa2.txt
 ```
 
-The optional comparison reads [the authors' automaton](https://github.com/hdbn/allstringattractors/blob/e15f617ce4ab9d74aea3cbd2c7ebcbcc57def8b3/automata/fibfa2.txt) and checks its SHA-256 digest. The file is not bundled. Counts agreed on 1,014 prefixes up to length $10^{60}+1$, with every selected pair tested through 200 and three selections per larger prefix. The Fibonacci-prefix relation already has this automatic description. The [CPM paper](https://doi.org/10.4230/LIPIcs.CPM.2026.33) gives complete Fibonacci word counts and positions. Our proposed extension is a uniform combinatorial recursion and direct indexing for arbitrary directives and intervals.
+The optional comparison reads [the authors' automaton](https://github.com/hdbn/allstringattractors/blob/e15f617ce4ab9d74aea3cbd2c7ebcbcc57def8b3/automata/fibfa2.txt) and checks its SHA-256 digest. The file is not bundled. Counts agreed on 1,014 prefixes up to length $10^{60}+1$, with every selected pair tested through 200 and three selections per larger prefix. The Fibonacci-prefix relation already has this automatic description. The [CPM paper](https://doi.org/10.4230/LIPIcs.CPM.2026.33) gives complete Fibonacci word counts and positions. Our proposed extension is an explicit small-state combinatorial recursion for arbitrary directives and intervals. An [alternative using a uniform adder](../Audit2026/sturmian-priority.md) challenges novelty of the asymptotic indexing bound alone.
 
-The extended tests check all pairs for 4,472 nonunary balanced binary words through length 19, 4,169 standard-word intervals and the first 199 nonunary Fibonacci prefixes. They compare with the known count on full Fibonacci words through directive length 300. They independently check 11,175 periodic and 32,500 mixed word and state combinations. Lean verifies the local endpoint inequalities and a periodic interval lemma. The full theorem is a hand proof with executable checks. The [log](../research/log/2026-12-30.md) records the source search and its limits.
+The extended tests check all pairs for 4,472 nonunary balanced binary words through length 19, 4,169 standard-word intervals and the first 199 nonunary Fibonacci prefixes. They compare with the known count on full Fibonacci words through directive length 300. They independently check 11,175 periodic and 32,500 gap-reduction cases, including all-long gaps. Lean verifies the local endpoint inequalities and a periodic interval lemma. The full theorem is a hand proof with executable checks. The [log](../research/log/2026-12-30.md) records the source search and its limits.

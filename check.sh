@@ -18,6 +18,9 @@ python3 -B Sturmian/tight.py
 lake env lean -t0 -DwarningAsError=true Sturmian/Partners.lean
 python3 -B Sturmian/partner_check.py
 python3 -B Sturmian/extrema.py
+python3 -B Sturmian/minimum.py
+python3 -B Transversals/maximizers.py
+lake env lean -t0 -DwarningAsError=true Transversals/Bridge.lean
 lake env lean -t0 -DwarningAsError=true Transversals/Coverage.lean
 python3 -B Transversals/check.py
 lake env lean -t0 -DwarningAsError=true Transversals/Runner.lean

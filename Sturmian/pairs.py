@@ -71,7 +71,7 @@ def groups(a, b, r, m, left, right):
             spans.append((g, 1, r, y))
         if g > f+1:
             spans.append((f+1, g-f-1, r, r))
-        for l, h in product({0, x+1, r+1}, {0, y+1, r+1}):
+        for l, h in product(sorted({0, x+1, r+1}), sorted({0, y+1, r+1})):
             mask = []
             for i, size, availL, availR in spans:
                 if availL < l or availR < h:
@@ -88,7 +88,7 @@ def leaf(a, b, r, m, left, right):
     """Disjoint Cartesian products of cells for the marked zero and one."""
     step = r+1
     n = a+1+(m-1)*step+b
-    tests = set(groups(a, b, r, m, left, right))
+    tests = tuple(sorted(set(groups(a, b, r, m, left, right))))
     nodes = (a, a, m)
     qs, rs = {0, (n+step-1)//step}, {0, step}
 
@@ -100,7 +100,7 @@ def leaf(a, b, r, m, left, right):
             qs.add(q+1)
 
     split(n)
-    for mask in tests | {(nodes,)}:
+    for mask in (*tests, (nodes,)):
         for i, j, count in mask:
             split(i)
             split(j+(count-1)*step+1)

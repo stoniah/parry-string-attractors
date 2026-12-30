@@ -16,9 +16,11 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed two-way review.** [Audit and priority](diameter.md) · [Multiplicity bound and formal proof](https://github.com/stoniah/parry-string-attractors/commit/0e85a3872bb13d06b167d306c70b1aed26acdfa7). The greedy lower bound concerns only that algorithm.
 
-**Next review.** Forward iteration and descent.
+**Completed descent review.** [Audit and priority](descent.md) · [Finite directed separation and polynomial bounds](https://github.com/stoniah/parry-string-attractors/commit/79d43ad2d33d57af8a65559aa00843b4e445eef7). Extend the formal check from nine to eleven. Revisit polynomial dependence for BIBI.
 
-1. Review ternary descent and its periodicity proof relative to Shen first, then forward-only bounds, gap codes and logical descriptions. Separate reachability from path length and rotations from paid transforms. Then audit MAW and EBF reporting and document masks, lower bounds, separate inputs and graph sizes. Charge for spelling output separately from reporting descriptors.
+**Next review.** Forward iteration.
+
+1. Review forward-only bounds, gap codes and logical descriptions. Separate reachability from path length and rotations from paid transforms. Then audit MAW and EBF reporting and document masks, lower bounds, separate inputs and graph sizes. Charge for spelling output separately from reporting descriptors.
 2. Review Sturmian, period-doubling and Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

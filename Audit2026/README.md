@@ -8,7 +8,7 @@
 
 [Dynamic BBWT review](dynamic-bbwt.md) · [Verification and priority](dynamic-evidence.md) · [Correction to a scan in the ordinary suffix oracle](marks.md)
 
-[Two-way diameter, Lean and multiplicity bounds](diameter.md)
+[Two-way diameter, Lean and multiplicity bounds](diameter.md) · [Ternary descent, periodicity and directed separations](descent.md)
 
 [Edit sensitivity and paths](edits.md) · [Sources and checks](edit-evidence.md)
 

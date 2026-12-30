@@ -2,7 +2,7 @@
 
 Research draft, 30 December 2026. A computer-assisted upper bound and a hand lower bound. [Symbolic verifier](three.py) · [Lower-bound checks](three_lower.py) · [Research log and priority](../../research/log/2026-12-30.md)
 
-> **Follow-up.** The [four-call obstruction and improved bounds](four-steps.md) lower six to five in general and determine the exact diameter for $a b^k c d$. The gap lemma below underlies both proofs.
+> **Follow-up.** The [four-call obstruction](four-steps.md) and [sharp bound](sharp.md) establish the exact worst-case diameter for every multiplicity. Both proofs use the gap lemma below.
 
 Let $B$ be the bijective Burrows–Wheeler transform on a finite ordered alphabet. Count each call to $B$ as one move and allow arbitrary cyclic rotations for free. No inverse moves are permitted.
 

@@ -205,7 +205,7 @@ def canonical(w, p):
     return min(zip(rotations(sig), rotations(gaps)))
 
 
-def finite(p, letters, maps, n):
+def finite(p, letters, maps, n, limit=6):
     """Compare every symbolic edge with all literal cuts, then compute exact distances."""
     assert n >= 1
     bounded = isl.Set("{[a,b,c]: a+b+c<=" + str(n) + "}")
@@ -259,7 +259,7 @@ def finite(p, letters, maps, n):
             assert distances.keys() == set(vertices)
             diameter = max(diameter, max(distances.values()))
         diameters.append(diameter)
-    assert max(diameters) <= 6
+    assert max(diameters) <= limit
     print('  diameters', *diameters, flush=True)
     return total, pairs
 

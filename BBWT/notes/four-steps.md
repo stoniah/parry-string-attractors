@@ -2,6 +2,8 @@
 
 Research draft, 30 December 2026. [All-length verifier](four_steps.py) · [Direct finite computation](four_finite.py) · [Earlier gap lemma](three-exceptions.md) · [Research log](../../research/log/2026-12-30.md)
 
+> **Follow-up.** The [sharp bound](sharp.md) reduces the three remaining estimates of five to four and proves that the family in Theorem 1 attains the maximum for every multiplicity.
+
 Count forward applications of the bijective Burrows–Wheeler transform $B$. Any cyclic rotation is free, including before the first and after the last application. We take the maximum shortest distance over **ordered pairs** of rotation classes of the given content. No inverse moves are allowed.
 
 ## Results

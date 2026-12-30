@@ -8,16 +8,17 @@ This project studies combinatorics on words, compression and string algorithms. 
 
 | Thread | Current evidence | Next question |
 | --- | --- | --- |
-| [Forward-only BBWT diameter](BBWT/notes/two-exceptions.md) | Exact for two exceptions. [Five suffice for three](BBWT/notes/four-steps.md), with exact diameter for $a b^k c d$. The [general linear theorem](BBWT/README.md) permits inverse steps. | Can four replace five for bulk c with abb, a with bcd, and d with abc? Can the four-call obstruction be proved without integer-set software? |
+| [Forward-only BBWT diameter](BBWT/notes/two-exceptions.md) | Exact for two exceptions. [Sharp worst-case formula for three](BBWT/notes/sharp.md), always at most four. The [general linear theorem](BBWT/README.md) permits inverse steps. | Can four exceptions force five moves? Can the four-call obstruction for three exceptions be proved by hand? |
 | [Ternary descent](BBWT/notes/descent.md) | A two-step obstruction, with an explicit three-step path and infinitely many examples. | Is three a universal bound for strict descent, or can one force a fourth move? |
 | [Logical descriptions of BBWT](BBWT/notes/presburger.md) | Forward closure, an obstruction to inverse closure, and decidability for fixed move budgets with bounded exceptions. | The [affine gap lemma](BBWT/notes/three-exceptions.md) gives explicit formulas. Can an independent certificate checker verify the integer-set inclusions? |
 | [Zheng's auxiliary graph](https://doi.org/10.5281/zenodo.25117531) | An absolute bound on distance to an exposed vertex remains unresolved here. The linear construction bypasses this graph. | Check whether any vertex needs more than one edge, including all marked cuts and both directions. |
 | [String attractors](two-marks.md) | Optimal positions for all prefixes in the binary non-simple Parry family. An internal factor can need three marks. | Determine the worst-case minimum for internal factors and check the literature on factor attractor profiles. |
+| [Period-doubling prefixes](research/experiments/period_doubling.py) | [An automaton is known](https://arxiv.org/abs/2602.16152). An explicit eight-pair formula agrees with all prefixes of lengths 8 through 257. | Prove equality with the known automaton on every length, and check priority for the explicit formula. |
 | Open-problem search | New directions can begin independently of BBWT. | Look for explicit questions in current papers on compression measures, Lyndon factorization and repetitive strings. Record the exact formulation and existing bounds before attacking one. |
 
 ## Sessions
 
-* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, two exceptional letters, bounded paths, three exceptions and the first four-call obstruction.
+* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, bounded paths, sharp forward bounds for two and three exceptions, and a period-doubling conjecture.
 
 ## Keeping the record
 

@@ -10,6 +10,8 @@
 
 The index groups answers by the length of their middle word. Storing all left extensions at each middle word could exceed the space budget. We store the ones with a single continuation as **paths**, and retrieve just the paths passing through the requested middle words.
 
+**Scope.** Exact MAW queries with explicit linear space go back at least to [SPIRE 2018, Theorem 6](https://kclpure.kcl.ac.uk/portal/files/99484331/extended_special_factors.pdf#page=5). For bounded alphabets the IWOCA cardinality bounds already allow direct storage by length. The issue here is compressed space on a growing alphabet. See the [audit](../Audit2026/exact.md) and [joint graph construction](adaptive.md).
+
 ## Definitions and output
 
 Write a result as $aXb$ with letters $a,b$ and possibly empty $X$. It is a minimal absent word (MAW) if $aX$ and $Xb$ occur but $aXb$ does not. It is an extended bispecial factor (EBF) if $aXb$ occurs and $X$ has at least two distinct actual left extensions and two distinct actual right extensions. These are the [paper's definitions](https://arxiv.org/pdf/2402.18090#page=3). Return $a$, a reference to $X$, and $b$. With read-only text the reference can be an interval. Otherwise retain the CDAWG grammar and the node of $X$ for [linear-time spelling via Lemma 3](https://arxiv.org/pdf/2402.18090#page=5). Spelling the letters is extra.
@@ -58,7 +60,7 @@ Build separate static dictionaries for the two modes keyed by $|X|+2$. Each valu
 * For MAWs, expand the stored missing intervals. If $|R_X|\ge2$, also enumerate the soft rows and output $R_X$ except for their single present letter. Each such row produces $|R_X|-1$ outputs, paying for the scan. With at most one real right extension skip the soft rows entirely.
 * For EBFs retain only centers with at least two real extensions on each side. Output the explicit present entries and one present pair for each soft row. Boundary-only rows add nothing.
 
-One may also store the two output counts for each occupied length to answer counting queries in constant time, using a constant number of words per length. Each visited center, interval and soft group produces output. All dictionary lookups, enumerator state and loop counters take constant query workspace. This proves the theorem, including lengths for which there are no results. It bounds total reporting time, without a worst-case delay guarantee between outputs.
+One may also store the two output counts for each occupied length to answer counting queries in constant time, using a constant number of words per length. Each visited center, interval and soft group produces output. All dictionary lookups, enumerator state and loop counters take constant query workspace. This proves the theorem, including lengths for which there are no results. This original traversal argument bounds total time. The [31 December refinement](adaptive.md#constant-delay-with-a-clipped-cartesian-tree) gives worst-case constant delay by alternating output on entry and exit, now implemented. The optional count table is omitted in `LengthIndex` and included in `CollectionIndex`.
 
 ## Construction and checks
 

@@ -6,13 +6,15 @@ The [last paragraph of Inenaga et al., IWOCA 2024](https://arxiv.org/pdf/2402.18
 
 **Follow-up.** The [separate graph index](separate.md) gives the all-mask result for fixed document count in space linear in the sum of input graph sizes. Each document may use its own orientation.
 
-## Statements
+**31 December update.** [The refined bounds and proofs](adaptive.md) replace the all-mask scans and balanced split below in the implementation. For $\lambda_X$ distinct real row masks and $\rho_X$ real columns, use expected $O(e+\sum_X \lambda_X\rho_X)$ preprocessing and as many words for all masks. For one MAW mask the implemented bound is $O(e\,3^{\lceil r/4\rceil})$ and the theoretical transfer from Ye is $O(e\,1.2^r)$. Reporting admits constant delay. We retain the original proofs below for comparison.
+
+## Original statements
 
 Take $d\ge1$ documents $T_0,\ldots,T_{d-1}$, possibly empty or equal, over one alphabet. Pad the collection as
 
 $$W=\#_0 T_0 \#_1 T_1\cdots T_{d-1}\#_d.$$
 
-Every delimiter is fresh and distinct. Let $N=|W|$ and $e$ be the edge count of the compact minimal automaton of the nonempty suffixes of $W$. Supply its topology, edge initials and lengths, and the number of documents. The index recovers the document lengths. The observed letters use dense integer codes preceding the delimiter codes. An optional interval of extra real letters absent from every document takes constant input space. We assume a valid graph and marker convention. Constructing this graph from another representation is outside the bounds.
+Every delimiter is fresh and distinct. Let $N=|W|$ and $e$ be the edge count of the compact minimal automaton of the nonempty suffixes of $W$. Supply its topology, edge initials and lengths, and the number of documents. The index recovers the document lengths. The observed letters use dense integer codes preceding the delimiter codes. An optional interval of extra real letters absent from every document takes constant input space. We assume a valid graph and marker convention. Supply the Python implementation with vertices numbered in topological order, obtainable in linear time. Extra output codes start after the observed alphabet in a separate namespace from input delimiters. Constructing this graph from another representation is outside the bounds.
 
 A minimal absent word (MAW) is missing but all its proper factors occur. An extended bispecial factor (EBF) is a present $aXb$ where $X$ has at least two distinct real left and two distinct real right extensions in that document. For either problem the **mask** is exactly the set of documents where the word qualifies. A zero MAW bit permits both occurrence and nonminimal absence. Delimiters never count as real letters.
 

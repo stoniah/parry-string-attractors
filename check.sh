@@ -45,6 +45,7 @@ mkdir -p .lake/build/lib/lean/ExactLength
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/ExactLength/Contexts.olean ExactLength/Contexts.lean
 lake env lean -t0 -DwarningAsError=true ExactLength/Product.lean
 lake env lean -t0 -DwarningAsError=true ExactLength/Orthogonal.lean
+lake env lean -t0 -DwarningAsError=true ExactLength/Tiles.lean
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean
 python3 -B PeriodDoubling/check.py

@@ -2,7 +2,7 @@
 
 The builder is literal for independent inspection on small words. The
 retained structures implement the path and range-minimum proof in README.md.
-Letters must be hashable. None is reserved for the word boundary.
+Letters must have ordinary equality and consistent hashes. None is reserved for the word boundary.
 """
 from collections import defaultdict
 
@@ -56,11 +56,12 @@ class _Ranges:
             ans = min(ans, self.rows[k][x+1], self.rows[k][y-(1 << k)])
         return ans
 
-    def report(self, lo, hi, limit):
-        """Walk the clipped Cartesian tree with parent pointers."""
+    def _walk(self, lo, hi, limit):
+        """One tick per visit, including pruned roots. None denotes no output."""
         if lo == hi:
             return
         prev, v = -1, self.rmq(lo, hi)[1]
+        even = True
         while v != -1:
             l, r = max(lo-1, self.left[v]), min(hi, self.right[v])
             if l < lo:
@@ -70,14 +71,24 @@ class _Ranges:
             else:
                 parent = max(self.keys[l], self.keys[r])[1]
             nxt = parent
-            if self.keys[v][0] <= limit:
+            passing = self.keys[v][0] <= limit
+            if passing:
                 if prev == parent:
-                    yield v
                     if l+1 < v:
                         nxt = self.rmq(l+1, v)[1]
                 if nxt == parent and (prev == parent or prev < v) and v+1 < r:
                     nxt = self.rmq(v+1, r)[1]
+            # Alternate entry and exit. Consecutive visits change depth by one.
+            emit = (prev == parent) if even else (nxt == parent)
+            yield v if passing and emit else None
+            even = not even
             prev, v = v, nxt
+
+    def report(self, lo, hi, limit):
+        """Unordered output with constant worst-case delay including termination."""
+        for i in self._walk(lo, hi, limit):
+            if i is not None:
+                yield i
 
 
 def _build(w):
@@ -131,7 +142,7 @@ def _build(w):
     bottom = [[] for _ in centers]
     for v in reversed(range(len(centers))):
         for a, b in soft[v].items():
-            below = [u for u, c in children[v] if c == b and a in soft[u]]
+            below = [u for u, c in children[v] if (c is b or c == b) and a in soft[u]]
             assert len(below) <= 1
             if not below:
                 bottom[v].append((a, b))
@@ -204,7 +215,7 @@ class LengthIndex:
                 if len(alphabet) >= 2:
                     for a, c in self._row(bottom, groups):
                         for b in alphabet:
-                            if b != c:
+                            if b is not c and not (b == c):
                                 yield self._emit(start, length, a, b)
             elif ebf:
                 for a, b in present:

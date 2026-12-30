@@ -1,4 +1,4 @@
-"""Exact MAW/EBF membership masks for a fixed number of documents.
+"""Exact MAW/EBF membership masks with word-sized document masks.
 
 Build directly from edges (initial, destination, length) of the padded
 collection. See collection.md. No text or suffix-link input is required.
@@ -12,8 +12,15 @@ from Transversals.containment import _recover
 
 
 @dataclass
+class _Slice:
+    letters: list
+    lo: int
+    hi: int
+
+
+@dataclass
 class _Batch:
-    # Rows are one explicit letter or a clipped Cartesian-tree query.
+    # Rows are a letter, a list slice or a clipped Cartesian-tree query.
     left: object
     right: object
     lo: int
@@ -77,6 +84,9 @@ class CollectionIndex:
         Optionally include extra letters absent from the entire collection.
         With a nonzero target, only MAWs with that mask are indexed.
         """
+        if any(not u < v < len(edges) for u, row in enumerate(edges)
+               for _, v, _ in row):
+            raise ValueError("supply the padded graph in topological order")
         g = _Index(edges)
         # One counting-sort pass makes all right-extension lists use
         # the same alphabet order, including the lists of branching rows.
@@ -164,35 +174,40 @@ class CollectionIndex:
                 if q is not None:
                     stops[q, b, m] += 1
 
-        # A preorder range for each subtree in each mask class.
-        self.rows = {}
+        # Append in preorder. Only masks of actual paths have lists.
+        letters, keys = defaultdict(list), defaultdict(list)
         soft = [defaultdict(list) for _ in range(sink)]
-        for mask in (range(1, self.full+1) if target is None else [target]):
-            lo = [0]*sink
-            hi = [0]*sink
-            letters, keys = [], []
-            sizes = [0]*sink
-            for x in order:
-                lo[x] = len(letters)
-                for m, a, c, floor in bottom[x]:
-                    if m == mask:
-                        letters.append(a)
-                        keys.append(floor)
-                        sizes[x] += 1
-                        soft[x][m].append((a, c, 1))
-                hi[x] = len(letters)
-            if not letters:
-                continue
-            self.rows[mask] = (letters, _Ranges(keys))
-            for x in reversed(order):
-                for y, b in children[x]:
-                    hi[x] = max(hi[x], hi[y])
-                    crossing = sizes[y]-stops[x, b, mask]
+        spans = [{} for _ in range(sink)]
+
+        def extend(x, m, lo, hi, count):
+            prior = spans[x].get(m)
+            if prior is not None:
+                l, r, n = prior
+                lo, hi, count = min(lo, l), max(hi, r), count+n
+            spans[x][m] = lo, hi, count
+
+        for x in order:
+            for m, a, c, floor in bottom[x]:
+                if target is not None and m != target:
+                    continue
+                i = len(letters[m])
+                letters[m].append(a)
+                keys[m].append(floor)
+                extend(x, m, i, i+1, 1)
+                soft[x][m].append((a, c, 1))
+        self.rows = {m: (row, _Ranges(keys[m])) for m, row in letters.items()}
+
+        # A span need only enclose the passing bottoms within its subtree.
+        # Threshold filtering at an ancestor can never revive a failed bottom.
+        for x in reversed(order):
+            for y, b in children[x]:
+                for m, (lo, hi, size) in spans[y].items():
+                    crossing = size-stops.get((x, b, m), 0)
+                    assert crossing >= 0
                     if crossing:
-                        assert crossing > 0
-                        sizes[x] += crossing
-                        query = (mask, lo[y], hi[y], level[x])
-                        soft[x][mask].append((query, b, crossing))
+                        extend(x, m, lo, hi, crossing)
+                        query = (m, lo, hi, level[x])
+                        soft[x][m].append((query, b, crossing))
 
         if target is not None:
             from ExactLength.target import build
@@ -212,37 +227,52 @@ class CollectionIndex:
                 left_masks.extend([m]*min(2, sum(count for _, _, count in packets)))
             both = _twice(left_masks) & _twice(rights[x].values())
 
+            # Each mask at this center pays for one column scan.
             for m in set(lefts) | set(soft[x]):
-                lists = defaultdict(list)
-                rank = {}
-                for b, r in rights[x].items():
-                    mask = m & r
-                    if mask:
-                        rank[b] = len(lists[mask])
-                        lists[mask].append(b)
-                for a, entries in lefts[m]:
-                    holes = defaultdict(list)
+                # Missing intervals run DOWN a column within the explicit rows.
+                # A nonempty present cell is always treated separately.
+                explicit = lefts.get(m, ())
+                names = [a for a, _ in explicit]
+                cursor = {}
+
+                def gap(b, end):
+                    begin = cursor.get(b, 0)
+                    if begin < end:
+                        left = _Slice(names, begin, end)
+                        put(True, m & rights[x][b], length, start,
+                            _Batch(left, (b,), 0, 1), end-begin)
+
+                for i, (a, entries) in enumerate(explicit):
                     for b, present in entries.items():
+                        gap(b, i)
+                        cursor[b] = i+1
                         mask = m & rights[x][b]
-                        holes[mask].append(rank[b])
                         item = _Batch(a, (b,), 0, 1)
                         put(True, mask & ~present, length, start, item, 1)
                         put(False, both & present, length, start, item, 1)
-                    for mask, row in lists.items():
-                        begin = 0
-                        for i in holes[mask]+[len(row)]:
-                            if begin < i:
-                                item = _Batch(a, row, begin, i)
-                                put(True, mask, length, start, item, i-begin)
-                            begin = i+1
-                for query, c, count in soft[x][m]:
+
+                whole = spans[x].get(m)
+                full = []
+                for b, r in rights[x].items():
+                    gap(b, len(names))
+                    if whole is None:
+                        continue
+                    mask = m & r
+                    if mask == m:
+                        full.append(b)
+                    elif mask:
+                        # b cannot be forced for a row of mask m.
+                        lo, hi, size = whole
+                        left = (m, lo, hi, level[x])
+                        put(True, mask, length, start,
+                            _Batch(left, (b,), 0, 1), size)
+                for query, c, count in soft[x].get(m, ()):
                     item = _Batch(query, (c,), 0, 1)
                     put(False, both & m, length, start, item, count)
-                    for mask, row in lists.items():
-                        valid = len(row)-int(m & rights[x][c] == mask)
-                        if valid:
-                            item = _Batch(query, row, 0, len(row), c)
-                            put(True, mask, length, start, item, valid*count)
+                    assert m & rights[x][c] == m
+                    if len(full) > 1:
+                        item = _Batch(query, full, 0, len(full), c)
+                        put(True, m, length, start, item, (len(full)-1)*count)
 
     def count(self, mask, length=None, *, absent=True):
         return self.counts.get((absent, mask, length), 0)
@@ -250,6 +280,9 @@ class CollectionIndex:
     def _letters(self, left):
         if isinstance(left, int):
             yield left
+        elif isinstance(left, _Slice):
+            for i in range(left.lo, left.hi):
+                yield left.letters[i]
         else:
             mask, lo, hi, depth = left
             letters, rmq = self.rows[mask]

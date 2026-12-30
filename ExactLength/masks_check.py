@@ -40,7 +40,7 @@ def reduction(x, y, d, pad):
 def scan(m):
     pos = tuple(range(m))
     neg = tuple(c for b in pos for c in (b, m))
-    docs = [pos, neg, (0,)]
+    docs = [pos, neg, (m-1,)]
     assert not accepted(docs)
     # First comparison block before the first matching outgoing edge.
     rejected = 0

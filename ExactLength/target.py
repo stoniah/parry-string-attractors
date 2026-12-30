@@ -1,9 +1,11 @@
-"""One requested MAW mask. Split the negative bits into two halves."""
+"""One requested MAW mask. Use four-bit disjointness tables."""
 from collections import defaultdict
 
 from ExactLength.index import _Ranges
+from ExactLength.tiles import Tiles
 
 
+# Retained for the separate-graph index in prescribed.py.
 def _subsets(bits):
     sub = bits
     while True:
@@ -15,26 +17,18 @@ def _subsets(bits):
 
 def build(index, target, g, rights, hard, bottom, stops, order, children,
           level, soft, put, Batch):
-    neg = index.full ^ target
-    h = 0
-    for _ in range(neg.bit_count()//2):
-        rem = neg ^ h
-        h |= rem & -rem
-    k = neg ^ h
-
-    def buckets(m):
-        for v in _subsets(k & ~m):
-            yield m & h, v
+    tiles = Tiles(index.full ^ target)
+    buckets = tiles.keys
 
     # Soft rows with at least one negative document need no correction
-    # for the forced continuation. Group paths by compatible half masks.
+    # for the forced continuation. Group paths by compatible keys.
     queries = [[] for _ in order]
     for x, row in enumerate(rights):
         data = defaultdict(list)
         for b, r in row.items():
             if r & target == target:
-                for u in _subsets(h & ~r):
-                    data[u, r & k].append(b)
+                for w in buckets(r, column=True):
+                    data[w].append(b)
         queries[x] = data
     minus = [[] for _ in order]
     for (q, _, m), count in stops.items():
@@ -95,7 +89,7 @@ def build(index, target, g, rights, hard, bottom, stops, order, children,
                 if (m & r) & ~f == target:
                     emit(a, (b,), 0, 1)
                 if m & r == target:
-                    w = m & h, r & k
+                    w = tiles.common(m, r)
                     holes[w].append(rank[w, b])
             for w in buckets(m):
                 row = queries[x].get(w)

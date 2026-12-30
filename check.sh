@@ -70,3 +70,5 @@ python3 -B BBWT/notes/check_affine.py
 python3 -B BBWT/notes/four_finite.py --quick
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Collisions.lean
 python3 -B BBWT/notes/collisions.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/GapCode.lean
+python3 -B BBWT/notes/exception_check.py

@@ -101,10 +101,10 @@ At each bit the two equalities must have even partial sums. Divide all four upda
 
 ## A limitation for internal factors
 
-The factor $D[48..64]=00100010101000100$ needs three marks. The relative positions $1,7,12$ work. The [small checker](check.py) compares the set of all distinct factors against those hit by each of the 136 pairs, and separately checks the displayed triple. A second test intersects bit sets of possible marks. This is a finite example outside the Lean theorem.
+The factor $D[48..64]=00100010101000100$ needs three marks. The relative positions $1,7,12$ work. The [small checker](check.py) compares the set of all distinct factors against those hit by each of the 136 pairs, and separately checks the displayed triple. A second test intersects bit sets of possible marks. The [follow-up proof](factors.md) formalizes this example in Lean and proves that three always suffice for arbitrary factors.
 
 ## Priority and scope
 
 [Schaeffer and Shallit, Section 3](https://arxiv.org/abs/2012.06840) proved the minimum size and computed the 14-state automaton for all pairs. [Banbara et al., CPM 2026](https://doi.org/10.4230/LIPIcs.CPM.2026.33) give an explicit description at lengths that are powers of two. Their [expanded paper, Appendix A](https://borowiecki.dev/pdf/2602.16152) describes the arbitrary-prefix automaton and their [repository](https://github.com/hdbn/allstringattractors/tree/e15f617ce4ab9d74aea3cbd2c7ebcbcc57def8b3) supplies its transitions.
 
-The candidate contribution is the six-row description for arbitrary lengths, its elementary proof and its formal verification. The underlying relation was already computed. The [research log](../research/log/2026-12-30.md) records the searches and limitations. These results concern prefixes. A uniform bound for all internal factors and the corresponding bidirectional macro scheme questions remain separate problems here.
+The candidate contribution is the six-row description for arbitrary lengths, its elementary proof and its formal verification. The underlying relation was already computed. The [research log](../research/log/2026-12-30.md) records the searches and limitations. These results concern prefixes. The [classification for internal factors](factors.md) uses both endpoint conditions. The corresponding bidirectional macro scheme questions remain separate problems here.

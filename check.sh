@@ -74,3 +74,5 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/GapCode.lean
 python3 -B BBWT/notes/exception_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Optimal.lean
 python3 -B BBWT/notes/optimal_check.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/RotationIndex.lean
+python3 -B BBWT/notes/rotation_index_check.py

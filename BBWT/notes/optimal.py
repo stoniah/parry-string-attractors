@@ -165,10 +165,10 @@ def corrected(context, default, n, exceptions):
     return join(res, item((context, default), n-pos))
 
 
-def block(index, factors, edits, depth):
+def block(index, factors, edits, depth, rank_at=None, start=0):
     n = index.n
     rows = [(i, l, r) for l, r in factors for i in range(l, r)]
-    base = sorted(rows, key=cmp_to_key(index.compare))
+    base = sorted(rows, key=cmp_to_key(index.compare)) if rank_at is None else None
     offsets = [n]
     for removed, added in edits:
         rows.extend(new_descriptors(removed, added, depth))
@@ -179,7 +179,9 @@ def block(index, factors, edits, depth):
         tree.toggle(t)
     changes = []
 
-    def exact(i):
+    def exact(i, state):
+        if rank_at is not None:
+            return rank_at(state, i)
         # The catalog row may be stale beyond its prefix. Locate the current cycle.
         q = rows[i]
         for sign, interval in reversed(changes):
@@ -194,7 +196,7 @@ def block(index, factors, edits, depth):
                 rank += sign*index.rank(interval, prepared)
         return rank
 
-    def evaluate():
+    def evaluate(state):
         out, cursor = None, 0
         for c in tree.mixed():
             l, r = starts[c], starts[c+1]
@@ -211,14 +213,14 @@ def block(index, factors, edits, depth):
             for j in chain(range(before), range(length-after, length)):
                 t = tree.select(offset+j)
                 i = rows[perm[t]][0]
-                exceptions.append((exact(i)-offset, tree.keys[t][1]))
+                exceptions.append((exact(i, state)-offset, tree.keys[t][1]))
             out = join(out, corrected(c, key[1], length, exceptions))
             cursor = r
         out = join(out, tree.span(cursor, len(rows)))
         assert out[0] == n
         return out[3]
 
-    yield evaluate()
+    yield evaluate(start)
     for j, (removed, added) in enumerate(edits):
         changes.extend((-1, x) for x in removed)
         changes.extend((1, x) for x in added)
@@ -227,15 +229,17 @@ def block(index, factors, edits, depth):
             tree.toggle(where[i])
             where[i] = inverse[t]
             tree.toggle(where[i])
-        yield evaluate()
+        yield evaluate(start+j+1)
 
 
-def partition_profile(index, initial, edits, budget=None, depth=None):
+def partition_profile(index, initial, edits, budget=None, depth=None, *, rank_at=None):
     """Run counts before and after each interval repartition.
 
     The initial list partitions a nonempty text, in position order.
     Each edit removes some current intervals and partitions their union
     into the supplied new intervals. The list of edits may be empty.
+    An optional rank_at(state, position) returns the strict full-key rank
+    of the current row. The original implementation is the default.
     """
     n = index.n
     # Use integer cube root rounded up. Two edits are needed even for a trivial cut.
@@ -255,7 +259,7 @@ def partition_profile(index, initial, edits, budget=None, depth=None):
     for j, (removed, added) in enumerate(edits):
         cost = max(1, len(removed)+len(added))
         if weight+cost > budget:
-            ans.extend(block(index, factors, edits[start:j], depth))
+            ans.extend(block(index, factors, edits[start:j], depth, rank_at, start))
             start, weight = j+1, 0
         else:
             weight += cost
@@ -267,7 +271,7 @@ def partition_profile(index, initial, edits, budget=None, depth=None):
             active[l] = r
         if start == j+1:
             factors = [(l, r) for l, r in enumerate(active) if r is not None]
-    ans.extend(block(index, factors, edits[start:], depth))
+    ans.extend(block(index, factors, edits[start:], depth, rank_at, start))
     assert len(ans) == len(edits)+1
     return ans
 

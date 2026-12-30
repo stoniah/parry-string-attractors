@@ -2,6 +2,8 @@
 
 Research draft, 30 December 2026 · [Algorithm](optimal.py) · [Interval ranks](cycle_rank.py) · [Tests](optimal_check.py) · [Lean lemmas](Optimal.lean) · [Research log](../../research/log/2026-12-30.md#1932-utc05--optimal-bbwt-rotation)
 
+> **Follow-up.** The [substring rank index](rotation-index.md#4-faster-optimal-rotation) improves the rotation time to $O(n^{3/2}\log^5(2n))$ using $O(n\log^2(2n))$ words. The proof here also handles more general interval edits.
+
 How few runs can a bijective Burrows–Wheeler transform have if we choose where the word starts? [Badkobeh, Bannai and Köppl, §4](https://arxiv.org/pdf/2406.16475#page=6) ask for subquadratic time. [Bannai, Köppl and Lipták’s survey, §5.5 and open questions](https://drops.dagstuhl.de/storage/01oasics/oasics-vol131-manzinis-festschrift/html/OASIcs.Manzini.2/OASIcs.Manzini.2.html) asks this for primitive strings. Here is a proposed solution.
 
 **Theorem.** For a length-$n$ word $T$ over any totally ordered alphabet, compute all $n$ counts

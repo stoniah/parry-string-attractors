@@ -4,6 +4,7 @@ Research drafts developed with OpenAI Codex. These follow the [linear theorem](.
 
 | Question | Finding | Verification |
 | --- | --- | --- |
+| [Which rotation minimizes BBWT runs?](optimal.md) | A proposed $O(n^{5/3}\log^4(2n))$ algorithm returns counts for all rotations, including powers. | [Sweep](optimal.py) · [Interval ranks](cycle_rank.py) · [Tests](optimal_check.py) · [Lean lemmas](Optimal.lean) |
 | [Are two transforms enough for ternary lexicographic descent?](descent.md) | No. A 26-letter example needs exactly three. An elementary periodicity argument gives infinitely many such examples. | [Lean](Descent.lean) and [Python](descent.py) for the finite case. [Residue calculation](period.py) and [gap tests](check_period.py) for the extension. |
 | [How far apart are words with two exceptional letters?](two-exceptions.md) | With rotations free, the exact forward diameter is zero, one or two according to the order type and length. | Hand proof and [all-cut checks](two_exceptions.py). |
 | [What changes with three exceptional letters?](sharp.md) | Sharp worst-case diameter for every multiplicity. Four calls always suffice and $a b^k c d$ always attains the maximum. | [Affine lemma](three-exceptions.md), [first nine types](four-steps.md), [last three types](sharp.py) and [finite check](sharp_finite.py). |

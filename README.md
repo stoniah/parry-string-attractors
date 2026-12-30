@@ -7,6 +7,7 @@ Proofs, executable examples and Lean formalizations in combinatorics on words. T
 | Topic | Main result | Materials |
 | --- | --- | --- |
 | [Bijective Burrows–Wheeler transform](BBWT/README.md) | Any two anagrams are connected by at most $4(n-k)$ forward or inverse transforms with rotations free, where $k$ counts the smallest letter. | [PDF](BBWT/output/pdf/linear.pdf) · [Lean](BBWT/Inversion.lean) · [Code](BBWT/linear.py) |
+| [Optimal BBWT rotation](BBWT/notes/optimal.md) | Proposed solution to the [subquadratic rotation question](https://arxiv.org/pdf/2406.16475#page=6). Compute every run count in $O(n^{5/3}\log^4(2n))$ total time over any ordered alphabet. | [Algorithm](BBWT/notes/optimal.py) · [Rank index](BBWT/notes/cycle_rank.py) · [Checks](BBWT/notes/optimal_check.py) · [Lean lemmas](BBWT/notes/Optimal.lean) |
 | [Ternary descent](BBWT/notes/descent.md) | A 26-letter counterexample to Shen’s Conjecture 3 and an infinite family needing three transforms. | [Lean for the finite case](BBWT/notes/Descent.lean) · [Check](BBWT/notes/descent.py) |
 | [Two exceptional letters](BBWT/notes/two-exceptions.md) | Exact forward-only diameter with free rotations, always at most two. | [All-cut test](BBWT/notes/two_exceptions.py) |
 | [Three exceptional letters](BBWT/notes/sharp.md) | Four forward calls always suffice. The maximum diameter is exactly four at multiplicities 21, 22 and every multiplicity from 25 onward. | [Symbolic proof](BBWT/notes/sharp.py) · [Enumeration](BBWT/notes/sharp_finite.py) · [Z3 lower bound](BBWT/notes/obstruction_smt.py) |

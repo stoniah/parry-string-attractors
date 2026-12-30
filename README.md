@@ -16,6 +16,8 @@ Proofs, executable examples and Lean formalizations in combinatorics on words. T
 | [Counting minimum triples](PeriodDoubling/triples.md) | The largest number of minimum attractors among period-doubling factors up to length $n$ grows as $\Theta(n\log^2 n)$. The exact maximum in each dyadic block has a unique witness. | [Finite proof and checks](PeriodDoubling/triple_counts.py) |
 | [Arbitrary period-doubling factors](PeriodDoubling/flanks.md) | Count all smallest attractors from the start and length in logarithmically many steps. Among factors requiring three marks, the minimum count per dyadic length block grows as $\Theta(n\log n)$. | [Algorithm](PeriodDoubling/flanks.py) · [Finite proof](PeriodDoubling/flank_check.py) |
 | [Extending both ends](PeriodDoubling/interaction.md) | In two of the four families, each minimum triple depends on at most one end. In the other two, exact formulas count the triples that depend on both. | [Finite proof](PeriodDoubling/interaction.py) · [Lean lemmas](PeriodDoubling/Interaction.lean) |
+| [Binary non-simple Parry factors](Parry/factors.md) | Three marks suffice simultaneously for a factor and its endpoint deletions. The ordinary worst case is three exactly when some level has $p_i-q_i>1$. | [Lean for the recursive step](Parry/GapLift.lean) · [Construction](Parry/factors.py) |
+| [Shortest three-mark Parry factors](Parry/shortest.md) | Three formulas give every shortest example when $p_1-q_1>1$, including every non-Sturmian constant case. | [Enumeration and checks](Parry/shortest.py) |
 | [String attractors](two-marks.md) | Exact minimum attractors for every prefix of a binary non-simple Parry word. | [Note](two-marks.md) · [Lean](TwoMarks.lean) · [Code](verify.py) |
 
 Run `sh check.sh` from the repository root to build the Lean developments, print the main declarations and axiom reports, and run regression tests. The [follow-up notes](BBWT/notes/) distinguish the native computation used for the counterexample from the proof of the linear bound. The [BBWT instructions](BBWT/README.md#reproduce-the-checks) cover the larger exhaustive batches.
@@ -30,7 +32,7 @@ Start with $0$ and repeatedly replace $0$ by $0^p1$ and $1$ by $0^q1$, where $p>
 
 For example, when $p=3$ and $q=1$, the word begins with `00010001000101`. Positions 5 and 12 work for every prefix of length 14 through 23. Positions 2 and 14 work for lengths 23 through 47. Both pairs work at length 23. Positions are counted from one.
 
-The [construction](two-marks.md#1-construction-and-example) gives optimal positions for every length and extends to parameters that vary from level to level. The conclusion depends on taking prefixes. An internal substring of the same example needs three marks.
+The [construction](two-marks.md#1-construction-and-example) gives optimal positions for every length and extends to parameters that vary from level to level. The conclusion depends on taking prefixes. An internal substring of the same example needs three marks. The [factor theorem](Parry/factors.md) gives a sharp upper bound and the [shortest examples](Parry/shortest.md) show exactly when this happens first for constant parameters.
 
 **Research status** · This note and its Lean formalization were developed with OpenAI Codex. The results have not undergone independent peer review. The case $p=q+1$ and the sizes at complete substitution iterates were already known. The [literature review](#literature-and-priority) explains which extensions may be new. Priority remains open to correction.
 

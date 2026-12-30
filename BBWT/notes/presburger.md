@@ -8,7 +8,7 @@ A finite word family $w_{\mathbf t}$ over a **fixed finite ordered alphabet** is
 
 For instance, $a^m b^n c^m$ is such a family. So is an alternating word truncated to length $m$, since congruences modulo constants are definable. Formula construction is effective throughout.
 
-**Theorem.** Forward BBWT and rotation by a variable offset preserve this class of families. Inverse BBWT does not preserve it, even over two letters.
+**Theorem.** Forward BBWT and rotation by a variable cut $0\le c\le |w|$ preserve this class of families. Inverse BBWT does not preserve it, even over two letters.
 
 Three consequences use rotations of cost zero.
 
@@ -40,9 +40,11 @@ For completeness, encode letters by digits $1,\ldots,|\Sigma|$ in a base $b>|\Si
 
 **Rotations.** For length $n$ and left cut $0\le c\le n$, output position $i$ reads $i+c$ if $i+c<n$, and $i+c-n$ otherwise. Bounding the cut this way represents every rotation, including the empty case, without taking a remainder by a variable modulus.
 
+**Scope clarification, 31 December.** An unrestricted independent offset would make the theorem false. For $n>0$, rotating $ba^{n-1}$ by $c$ puts $b$ first exactly when $n$ divides $c$. Quantifier elimination would give one eventual period $P>0$ in $c$ for all fixed $n$, with a threshold depending on $n$. Choose $n=P+1$ and a sufficiently large multiple of $n$ to contradict it. The bounded cuts used here realize every rotation.
+
 ## Applications to paths
 
-For each possible number of forward calls up to $d$, quantify a bounded cut before each call and one after the last. Compose the letter predicates as above and compare the resulting word with the target at every position. A possible final segment of inverse calls can be treated by building a forward path from the target and requiring a common endpoint. Reversing free rotations is permitted. This works even for families without a bound on the number of exceptional letters.
+For each possible number of forward calls up to $d$, quantify a bounded cut before each call and one after the last. Compose the letter predicates as above and require equal lengths and equal letters at every position. A possible final segment of inverse calls can be treated by building a forward path from the target and requiring a common endpoint. Reversing free rotations is permitted. This works even for families without a bound on the number of exceptional letters.
 
 With a fixed bound $q$ on exceptions, every intermediate word can instead be named by a fixed tuple. Enumerate the finitely many ordered lists of exceptional letters $c_1,\ldots,c_s$, $s\le q$, and use gap variables for
 

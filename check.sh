@@ -69,6 +69,8 @@ python3 -B BBWT/notes/check_period.py
 python3 -B Audit2026/gap_rank_check.py
 python3 -B BBWT/notes/two_exceptions.py 32
 python3 -B BBWT/notes/check_logic.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Projection.lean
+python3 -B Audit2026/projection.py
 python3 -B BBWT/notes/three_lower.py
 python3 -B BBWT/notes/check_affine.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Sparse.lean

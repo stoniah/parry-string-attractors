@@ -2,7 +2,7 @@
 
 Research draft, 31 December 2026. A call applies the bijective Burrows–Wheeler transform $B$. Rotations are free. All distances below are directed. See the [audit and prior work](../../Audit2026/four.md).
 
-**Theorem (computer-assisted).** For $a<b<c<d<p$, every pair of words containing each of $a,b,c,d$ once and $p$ exactly $k$ times has forward distance at most **1353**, uniformly in $k\ge0$. The constant is loose. The point is independence from the length. The case where $p$ is the **smallest** is still open here. The [interior ranks](exception-code.md) have a separate bound of twelve.
+**Theorem (computer-assisted).** For $a<b<c<d<p$, every pair of words containing each of $a,b,c,d$ once and $p$ exactly $k$ times has forward distance at most **1353**, uniformly in $k\ge0$. The constant is loose. The point is independence from the length. The [subsequent uniform bound](extreme.md) improves this to 27 and also resolves the smallest rank. The [interior ranks](exception-code.md) have a separate bound of twelve.
 
 For $1\le k<35$ use the [finite table](collisions.md), reproduced in the audit. For $k=0$ the unused letter can be placed at an interior rank. Assume henceforth $k\ge35$.
 

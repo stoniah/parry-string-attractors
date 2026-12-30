@@ -15,7 +15,7 @@ Let $T$ have fixed length $n\ge1$ over an ordered integer alphabet of size $n^{O
 | Access, character rank or select in the BBWT of $W$ | $\widetilde O(\sqrt m)$ |
 | Map between a BBWT slot and its source position, strict row rank, LF or inverse LF | $\widetilde O(\sqrt m)$ |
 
-The last two lines also apply to the whole word. In this case [the binary OMv reduction](switch.md) would rule out a query bound $O(n^{1/2-\epsilon})$ for any fixed $\epsilon>0$ with polylogarithmic substitutions, for access, bit rank, bit select or strict source-row rank. Thus the proposed upper bound meets that **conditional exponent** at the fast-update endpoint. The algorithm itself needs no conjecture. This leaves intermediate update exponents and the whole-output run counter open.
+The last two lines also apply to the whole word. In this case [the binary OMv reduction](switch.md) would rule out a query bound $O(n^{1/2-\epsilon})$ for any fixed $\epsilon>0$ with polylogarithmic substitutions, for access, bit rank, bit select or strict source-row rank. Thus the proposed upper bound meets that **conditional exponent** at the fast-update endpoint. The algorithm itself needs no conjecture. The [next draft](tradeoff.md) addresses intermediate update exponents. The whole-output run counter remains open.
 
 The key operation is to find every source position that passes a fixed threshold when we change its finite suffix to its periodic BBWT key. We will return them in groups. A bound on the number of groups alone would not give the running time.
 

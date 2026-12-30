@@ -17,7 +17,7 @@ Under OMv we obtain the following necessary conditions.
 | Strict periodic rank of a source row | $u+2q\ge1$ |
 | Number of runs in the **entire** output | $\max(u,q)\ge1/3$ |
 
-In particular both operations cannot take $O(n^{1/3-\epsilon})$ time for any fixed $\epsilon>0$. For access, even the set of edit locations and the list of query positions can be fixed during preprocessing. These claims apply to deterministic exact algorithms and to algorithms with a suitable overall error guarantee as specified in Section 5. They do not require a conjecture restricted to combinatorial algorithms. The [follow-up index](cut-index.md) proposes a matching exponent for the first three lines when substitutions take polylogarithmic time.
+In particular both operations cannot take $O(n^{1/3-\epsilon})$ time for any fixed $\epsilon>0$. For access, even the set of edit locations and the list of query positions can be fixed during preprocessing. These claims apply to deterministic exact algorithms and to algorithms with a suitable overall error guarantee as specified in Section 5. They do not require a conjecture restricted to combinatorial algorithms. The [cut index](cut-index.md) proposes a matching exponent for the first three lines when substitutions take polylogarithmic time. The [tradeoff draft](tradeoff.md) extends this to all update exponents between zero and one.
 
 We also give a separate unconditional [order comparison](#6-how-many-factor-blocks-can-cross-one-order-cut). At one lexicographic threshold, the difference between ordinary suffix order and BBWT order has a description using at most $O(\sqrt{n/(1+\log_\sigma n)})$ blocks of equal Lyndon factors. This order of magnitude for the number of contributing blocks is sharp.
 

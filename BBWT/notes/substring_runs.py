@@ -144,7 +144,10 @@ def ceil_sqrt(n):
 
 class Catalog:
     """Temporary row lifetimes shared by the whole-output and range indexes."""
-    def __init__(self, text, mode='bbwt', depth=None):
+    def __init__(self, text, mode='bbwt', depth=None, pivot=None):
+        self.pivot = pivot
+        if mode == 'sentinel' and any(x is None for x in text):
+            raise ValueError('None denotes the fresh sentinel')
         n = self.n = len(text)
         self.depth = ceil_sqrt(n) if depth is None else depth
         if not n or self.depth < 1:
@@ -157,7 +160,7 @@ class Catalog:
         stored = [[] for _ in range(n)]
         if mode == 'bbwt':
             for a, b, l, r in lifetimes(self.parent.idx):
-                if r-l <= b-a:
+                if r-l <= b-a and not (pivot is not None and l < pivot < r):
                     self.events[a].extend(range(l, r))
                     if b < n:
                         self.events[b].extend(range(l, r))
@@ -258,6 +261,10 @@ class Catalog:
                 sites.extend(i for i in self.events[t] if l <= i < r)
             for a, b in self.parent.deferred[l]:
                 if a < v.x:
+                    mark(sites, a, b, depth)
+            if self.pivot is not None:
+                _, a, b = self.parent._owner(l, self.pivot-1)
+                if a < self.pivot < b and a < v.x:
                     mark(sites, a, b, depth)
             for (a, b), m in v.tail:
                 mark(sites, b-m*(b-a), b, depth)

@@ -84,6 +84,8 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/RunProduct.lean
 python3 -B BBWT/notes/run_product_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/OutputRuns.lean
 python3 -B BBWT/notes/output_runs_check.py
+lake env lean -t0 -DwarningAsError=true Audit2026/Gaps.lean
+python3 -B Audit2026/grid_check.py
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/BBWT/notes/BWDistance.olean BBWT/notes/BWDistance.lean
 lake env lean -t0 -DwarningAsError=true Audit2026/Capped.lean
 python3 -B BBWT/notes/bw_distance_check.py

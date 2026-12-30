@@ -2,6 +2,8 @@
 
 30 December 2026 · [Implementation](output_runs.py) · [Checks](output_runs_check.py) · [Lean core](OutputRuns.lean) · [Log and priority](../../research/log/2026-12-30.md#2032-utc05--output-intervals-and-sliding-windows)
 
+**31 December follow-up.** The [algebraic grid](algebra-grid.md) gives a faster construction for arbitrary substrings. The Python sentinel mode reserves `None` for the terminal symbol and now rejects it in the input.
+
 There are two independent intervals. First choose a substring $T[l:r]$ of length $m>0$ and transform that substring. Then choose any interval $[x,y)$ **in its output**. Count the maximal equal-letter runs after clipping to that interval. Alternatively, ask for the endpoints and letter of the $j$-th run of the whole output. No earlier runs need to be reported.
 
 The algorithms cover [the same three conventions](substring-runs.md) as the whole-output counter. For sentinel BWT we append a new smallest symbol before transforming. It occupies an output slot and counts as a letter. All output run counts use the linear order, including for circular BWT. All indices and run numbers start at zero.

@@ -1,7 +1,7 @@
 """Run counts on output ranges of three substring transforms.
 
 See output-runs.md. All indices are zero-based, intervals are half-open,
-and the fresh sentinel is returned as None. No alphabet symbol is reserved.
+and the fresh sentinel is returned as None. In sentinel mode the input must exclude None.
 """
 from bisect import bisect_left, bisect_right
 
@@ -148,6 +148,14 @@ class Grid:
             eligible = [a < t <= b for a, b, _ in self.ordinals]
             self.table.append(row_table(labels, eligible, sources, step))
 
+    def _time(self, l):
+        return bisect_right(self.events, (l, self.hi-self.lo))
+
+    def _runs(self, s, u, expected):
+        sample = self.table[s//self.step][u//self.step]
+        assert length(sample) == expected
+        return sample[3] if sample else 0
+
     def _resolve(self, keys, view, l, r):
         """Correct a complete node in the order of the actual slice."""
         offset, end = view.lower(self.lo), view.lower(self.hi)
@@ -155,7 +163,7 @@ class Grid:
             return None
         edits = []
         # Prefix lengths may split simultaneous events in a sampled state.
-        t = bisect_right(self.events, (l, self.hi-self.lo))
+        t = self._time(l)
         y = bisect_left(self.sources, (r, 0))
         s, u = t-t % self.step, y-y % self.step
         touched = [p for _, p in self.events[s:t]]+[p for _, p in self.sources[u:y]]
@@ -165,7 +173,6 @@ class Grid:
             new = a < t <= b and i < y
             if old != new:
                 edits.append((self.lo+p, new))
-        sample = self.table[s//self.step][u//self.step]
         old, new = [], []
         for p, added in edits:
             gap = view.lower(p)-offset-len(new)
@@ -176,8 +183,7 @@ class Grid:
             return keys[view.select(offset+i+bisect_right(gaps, i))][1]
 
         n = end-offset-len(new)
-        assert n == length(sample)-len(old)
-        value = sample[3] if sample else 0
+        value = self._runs(s, u, n+len(old))
         runs = value-delta(n, old, color)+delta(n, new, color)
         return end-offset, keys[view.select(offset)], keys[view.select(end-1)], runs, False
 
@@ -230,8 +236,8 @@ def families(keys):
 
 
 class OutputBase(Catalog):
-    def __init__(self, text, mode, depth=None):
-        super().__init__(text, mode, depth)
+    def __init__(self, text, mode, depth=None, pivot=None):
+        super().__init__(text, mode, depth, pivot)
         self.groups = list(families(self.keys))
 
     def _exceptions(self, view):

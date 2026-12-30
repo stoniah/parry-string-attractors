@@ -2,6 +2,8 @@
 
 30 December 2026 · [Reduction](run_product.py) · [Tests](run_product_check.py) · [Lean core](RunProduct.lean) · [Upper bound](substring-runs.md) · [Research log](../../research/log/2026-12-30.md#2017-utc05--matrix-products-from-binary-run-counts)
 
+**31 December follow-up.** The [one-query encoding](one-query.md) needs just one scalar count per entry. The [algebraic index](algebra-grid.md) reduces preprocessing while keeping the square-root query exponent.
+
 The [dynamic lower bound](switch.md) treats arbitrary binary substitutions, including whole-word BBWT run counts, via the online matrix-vector multiplication conjecture.
 
 **Question.** How much faster could we count the runs in the transform of a specified substring? The [previous index](https://github.com/stoniah/parry-string-attractors/commit/73e78e69cd92a13e37e8ed8e866f000d7598557b) has preprocessing exponent $3/2$ and query exponent $1/2$, ignoring logarithms. Improving *both* exponents by any fixed positive amount would have a consequence for Boolean matrix multiplication.

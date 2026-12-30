@@ -2,6 +2,8 @@
 
 30 December 2026 · [Python](substring_runs.py) · [Checks](substring_runs_check.py) · [Lean core](SubstringRuns.lean) · [Log and priority review](../../research/log/2026-12-30.md#2002-utc05--substring-run-counts)
 
+**31 December follow-up.** The [algebraic grid](algebra-grid.md) gives a faster construction for arbitrary substrings. The Python sentinel mode reserves `None` for the terminal symbol and now rejects it in the input.
+
 **Question.** Preprocess a text $T$. Given any nonempty interval $[l,r)$, how many maximal equal-letter runs are in the transform of $T[l:r]$? Each interval gets its own transform. Count runs linearly, including any sentinel, with no merging of the first and last runs.
 
 **Proposed theorem.** Write $n=|T|\ge 1$, $m=r-l$ and $L_u=\log_2(2u)$. A deterministic index for each of the following conventions takes $O(n^{3/2}L_n^2)$ preprocessing time and $O(nL_n^4)$ words. It gives these worst-case query bounds.
@@ -97,7 +99,7 @@ words. With the default $B,D$, the whole window takes $O(N^{3/2}L^2)$ preprocess
 
 For each power of two $w$ through the first one at least $n$, build windows $[jw,\min(n,(j+2)w))$ for $0\le jw<n$. Choose the least $w\ge m$ and $j=\lfloor l/w\rfloor$. This window contains the query and has length at most $4m$. Each scale covers at most $2n$ positions with multiplicity. Space sums over $O(L_n)$ scales. Time sums geometrically as $O(n L_n^2\sum_w\sqrt w)$. This proves the claimed online bounds.
 
-**Batch variant.** For $q\ge1$ queries, use one whole-text window and $B=\max(1,\lfloor n/\lceil\sqrt{\min(n,q)}\rceil\rfloor)$ with unchanged $D$. Now $B=\Omega(\sqrt n)$ and there are $O(\sqrt{\min(n,q)}L_n)$ samples. Total time is $O(nL_n^3+n\sqrt q\,L_n^4+q\sqrt n\,L_n^5)$ with $O(nL_n^3+q)$ words, directly from the mark bound and the $O(L_n^4)$ cost per changed row. Repeated queries are allowed. A single query may be cheaper by direct construction.
+**Batch variant.** For $q\ge1$ queries, use one whole-text window and $B=\max(1,\lfloor n/\lceil\sqrt{\min(n,q)}\rceil\rfloor)$ with unchanged $D$. Now $B=\Omega(\sqrt n)$ and there are $O(\sqrt{\min(n,q)}L_n)$ samples. Total time is $O(nL_n^3+n\sqrt q\,L_n^4+q\sqrt n\,L_n^5)$ with $O(nL_n^3+q)$ words, directly from the mark bound and the $O(L_n^4)$ cost per changed row. Repeated queries are allowed. With word-size addressing, either take a polynomial number of queries or stream the requests and answers using only the saturated count $\min(n,q)$ to set the budget. A single query may be cheaper by direct construction.
 
 ## Evidence and limits
 

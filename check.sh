@@ -76,6 +76,8 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/Optimal.lean
 python3 -B BBWT/notes/optimal_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/RotationIndex.lean
 python3 -B BBWT/notes/rotation_index_check.py
+lake env lean -t0 -DwarningAsError=true Audit2026/Trailing.lean
+python3 -B Audit2026/rotation_fast_check.py
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/BBWT/notes/SubstringRuns.olean BBWT/notes/SubstringRuns.lean
 python3 -B BBWT/notes/substring_runs_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/RunProduct.lean

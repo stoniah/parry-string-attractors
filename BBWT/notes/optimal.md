@@ -4,6 +4,8 @@ Research draft, 30 December 2026 · [Algorithm](optimal.py) · [Interval ranks](
 
 > **Follow-up.** The [substring rank index](rotation-index.md#4-faster-optimal-rotation) improves the rotation time to $O(n^{3/2}\log^5(2n))$ using $O(n\log^2(2n))$ words. The proof here also handles more general interval edits.
 
+**31 December update.** [Badkobeh, Bannai, I and Köppl, journal extension §4, Theorem 4](https://link.springer.com/article/10.1007/s00224-025-10235-w) already give a height-dependent exact sweep, including a global eBWT with row lifetimes. With $h$ the larger Lyndon-tree height the alternatives are $O(nh\log n)$ time with linear space and $O(nh\log\log n)$ time with $O(nh)$ space. Linear height remains possible. See the [audit](../../Audit2026/rotations.md) and the [later direct sweep](rotation-fast.md), which gives a height-independent $O(n^{3/2}\log^{5/2}(2n))$ bound for rotations.
+
 How few runs can a bijective Burrows–Wheeler transform have if we choose where the word starts? [Badkobeh, Bannai and Köppl, §4](https://arxiv.org/pdf/2406.16475#page=6) ask for subquadratic time. [Bannai, Köppl and Lipták’s survey, §5.5 and open questions](https://drops.dagstuhl.de/storage/01oasics/oasics-vol131-manzinis-festschrift/html/OASIcs.Manzini.2/OASIcs.Manzini.2.html) asks this for primitive strings. Here is a proposed solution.
 
 **Theorem.** For a length-$n$ word $T$ over any totally ordered alphabet, compute all $n$ counts

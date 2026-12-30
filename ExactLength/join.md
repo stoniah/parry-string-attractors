@@ -2,6 +2,8 @@
 
 30 December 2026 · [Independent constructions](join_check.py) · [Collection index](collection.md)
 
+**31 December update.** [New product bounds](sharp.md) and [unequal sizes](scale.md) strengthen the estimates. The [literature review](../Audit2026/product-priority.md) explains how the weaker growing-alphabet separation for separate minima already follows from reversal asymmetry. The examples below control both directions.
+
 Let $e(T)$ count edges of the compact minimal automaton of the nonempty suffixes of $T$, with two distinct fresh outer markers added before building it. Write $e_{\min}(T)=\min(e(T),e(T^R))$. Does the [joint graph](collection.md) of two documents always cost linear space in the sum of their separate graph sizes?
 
 **No.** For every $m\ge2$ the following pair has these exact counts, in **either** orientation.

@@ -4,6 +4,8 @@
 
 The [last paragraph of Inenaga et al., IWOCA 2024](https://arxiv.org/pdf/2402.18090#page=11) asks about symmetric differences of minimal absent word sets. Here is a proposed answer for two texts, and more generally for a fixed number of texts. The same construction gives compressed preprocessing for the [exact-length question](README.md). These are hand proofs with an executable implementation.
 
+**Follow-up.** The [separate graph index](separate.md) gives the all-mask result for fixed document count in space linear in the sum of input graph sizes. Each document may use its own orientation.
+
 ## Statements
 
 Take $d\ge1$ documents $T_0,\ldots,T_{d-1}$, possibly empty or equal, over one alphabet. Pad the collection as

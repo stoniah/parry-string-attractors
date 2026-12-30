@@ -26,6 +26,9 @@ python3 -B Transversals/runner.py
 lake env lean -t0 -DwarningAsError=true Transversals/Basis.lean
 python3 -B Transversals/basis_check.py
 python3 -B Transversals/rare_check.py
+lake env lean -t0 -DwarningAsError=true Transversals/Compact.lean
+python3 -B Transversals/compact_check.py
+python3 -B Transversals/marked_check.py
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean
 python3 -B PeriodDoubling/check.py

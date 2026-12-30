@@ -72,7 +72,13 @@ class Slice:
         self.roots = roots
         self.width = width
 
-    def rank(self, j):
+    def lower(self, j):
+        """Number of active catalog positions strictly below j."""
+        if j == self.width:
+            return sum(size(t) for t in self.roots)
+        return self.rank(j, check=False)
+
+    def rank(self, j, check=True):
         roots, a, b, count = self.roots, 0, self.width, 0
         while b-a > 1:
             m = (a+b)//2
@@ -81,7 +87,7 @@ class Slice:
             else:
                 count += sum(size(t[1]) for t in roots)
                 roots, a = descend(roots, 2), m
-        assert a == j and len(roots) == 1
+        assert a == j and (not check or len(roots) == 1)
         return count
 
     def select(self, k):
@@ -136,13 +142,12 @@ def ceil_sqrt(n):
     return isqrt(n-1)+1 if n else 0
 
 
-class Window:
-    """One full window, with a sparse grid of run counts and minority lists."""
-    def __init__(self, text, mode='bbwt', step=None, depth=None):
+class Catalog:
+    """Temporary row lifetimes shared by the whole-output and range indexes."""
+    def __init__(self, text, mode='bbwt', depth=None):
         n = self.n = len(text)
-        self.step = step = ceil_sqrt(n) if step is None else step
         self.depth = ceil_sqrt(n) if depth is None else depth
-        if not n or step < 1 or self.depth < 1:
+        if not n or self.depth < 1:
             raise ValueError('nonempty text and positive parameters required')
         self.parent = TextIndex(text)
         if mode not in ('bbwt', 'circular', 'sentinel'):
@@ -158,15 +163,6 @@ class Window:
                         self.events[b].extend(range(l, r))
                     for i in range(l, r):
                         stored[i].append((a, b, l, r))
-        self.cuts, weight = [0], 0
-        for i in range(1, n):
-            cost = 1+len(self.events[i])
-            if weight+cost > step:
-                self.cuts.append(i)
-                weight = 0
-            else:
-                weight += cost
-
         # A position is raw between lifetimes of its materialized owners.
         records = []
         for i, intervals in enumerate(stored):
@@ -204,45 +200,30 @@ class Window:
             self.slots[row[0]].append((a, j))
             self.keys.append((context, label(text, row)))
 
+        for row_slots in self.slots:
+            row_slots.sort()
+
+    def records(self):
+        """Yield (catalog coordinate, birth, death, source) in source order."""
+        for i, entries in enumerate(self.slots):
+            for k, (a, j) in enumerate(entries):
+                b = entries[k+1][0] if k+1 < len(entries) else i+1
+                yield j, a, b, i
+
+    def _build_slices(self):
         # Distribute records in source order. Each node stores prefix roots.
         base = self.parent.base
         self.positions = [[] for _ in range(2*base)]
         self.versions = [[None] for _ in range(2*base)]
-        for row_slots in self.slots:
-            row_slots.sort()
-            for a, j in row_slots:
-                _, b, row = records[order[j]]
-                for p in cover(base, a, b):
-                    self.positions[p].append(row[0])
-                    roots = self.versions[p]
-                    roots.append(insert(roots[-1], 0, len(records), j))
-
-        self.ends = list(range(step, n, step))+[n]
-        self.samples = [self._sample(s) for s in self.cuts]
+        for j, a, b, i in self.records():
+            for p in cover(base, a, b):
+                self.positions[p].append(i)
+                roots = self.versions[p]
+                roots.append(insert(roots[-1], 0, len(self.keys), j))
 
     def _slot(self, s, i):
         entries = self.slots[i]
         return entries[bisect_right(entries, (s, len(self.keys)))-1][1]
-
-    def _sample(self, s):
-        active = Active(self.keys)
-        slots = [self._slot(s, i) for i in range(s, self.n)]
-        counts, pos = [], s
-        for r in self.ends:
-            while pos < r:
-                active.toggle(slots[pos-s])
-                pos += 1
-            counts.append(active.t[1][3] if pos > s else 0)
-        slots.sort()
-        exceptions, j = [], 0
-        while j < len(slots):
-            k = j+1
-            while k < len(slots) and self.keys[slots[k]][0] == self.keys[slots[j]][0]:
-                k += 1
-            middle = self.keys[slots[(j+k)//2]][1]
-            exceptions.extend(self.source[p] for p in slots[j:k] if self.keys[p][1] != middle)
-            j = k
-        return counts, exceptions
 
     def _slice(self, s, r):
         roots = []
@@ -255,14 +236,8 @@ class Window:
         assert sum(size(t) for t in roots) == r-s
         return Slice(roots, len(self.keys))
 
-    def count(self, l, r):
-        if not 0 <= l < r <= self.n:
-            raise IndexError((l, r))
-        cut = bisect_right(self.cuts, l)-1
-        end = (r-1)//self.step
-        s, upper = self.cuts[cut], self.ends[end]
-        counts, exceptions = self.samples[cut]
-        view = self._slice(s, upper)
+    def _edits(self, l, r, s, upper, view, exceptions):
+        """Make two lists of insertions into a common residual word."""
         sites = list(range(s, l))+list(range(r, upper))
         sites.extend(i for i in exceptions if l <= i < r)
         depth, idx = self.depth, self.parent.idx
@@ -311,12 +286,6 @@ class Window:
         if self.mode == 'sentinel':
             new.append((0, idx.text[r-1]))
         before = [(p-j, c) for j, (p, c) in enumerate(sorted(old))]
-        gaps = [g for g, _ in before]
-
-        def color(k):
-            # Skip all deletions at or before residual gap k.
-            return self.keys[view.select(k+bisect_right(gaps, k))][1]
-
         after, prev = [], None
         for j, (p, c) in enumerate(sorted(new, key=lambda pair: pair[0])):
             # Give reinserted rows priority over survivors in the same tie.
@@ -327,6 +296,65 @@ class Window:
                 assert after[-1][1] == c
             assert not after or g >= after[-1][0]
             after.append((g, c))
+        return length, before, after
+
+
+class Window(Catalog):
+    """One full window, with a sparse grid of run counts and minority lists."""
+    def __init__(self, text, mode='bbwt', step=None, depth=None):
+        super().__init__(text, mode, depth)
+        n = self.n
+        self.step = step = ceil_sqrt(n) if step is None else step
+        if step < 1:
+            raise ValueError('positive step required')
+        self._build_slices()
+        self.cuts, weight = [0], 0
+        for i in range(1, n):
+            cost = 1+len(self.events[i])
+            if weight+cost > step:
+                self.cuts.append(i)
+                weight = 0
+            else:
+                weight += cost
+
+        self.ends = list(range(step, n, step))+[n]
+        self.samples = [self._sample(s) for s in self.cuts]
+
+    def _sample(self, s):
+        active = Active(self.keys)
+        slots = [self._slot(s, i) for i in range(s, self.n)]
+        counts, pos = [], s
+        for r in self.ends:
+            while pos < r:
+                active.toggle(slots[pos-s])
+                pos += 1
+            counts.append(active.t[1][3] if pos > s else 0)
+        slots.sort()
+        exceptions, j = [], 0
+        while j < len(slots):
+            k = j+1
+            while k < len(slots) and self.keys[slots[k]][0] == self.keys[slots[j]][0]:
+                k += 1
+            middle = self.keys[slots[(j+k)//2]][1]
+            exceptions.extend(self.source[p] for p in slots[j:k] if self.keys[p][1] != middle)
+            j = k
+        return counts, exceptions
+
+    def count(self, l, r):
+        if not 0 <= l < r <= self.n:
+            raise IndexError((l, r))
+        cut = bisect_right(self.cuts, l)-1
+        end = (r-1)//self.step
+        s, upper = self.cuts[cut], self.ends[end]
+        counts, exceptions = self.samples[cut]
+        view = self._slice(s, upper)
+        length, before, after = self._edits(l, r, s, upper, view, exceptions)
+        gaps = [g for g, _ in before]
+
+        def color(k):
+            # Skip all deletions at or before residual gap k.
+            return self.keys[view.select(k+bisect_right(gaps, k))][1]
+
         return counts[end]-delta(length, before, color)+delta(length, after, color)
 
 

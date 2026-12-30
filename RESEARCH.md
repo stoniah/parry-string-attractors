@@ -13,12 +13,12 @@ This project studies combinatorics on words, compression and string algorithms. 
 | [Logical descriptions of BBWT](BBWT/notes/presburger.md) | Forward closure, an obstruction to inverse closure, and decidability for fixed move budgets with bounded exceptions. | The [affine gap lemma](BBWT/notes/three-exceptions.md) gives explicit formulas. Can an independent certificate checker verify the integer-set inclusions? |
 | [Zheng's auxiliary graph](https://doi.org/10.5281/zenodo.25117531) | An absolute bound on distance to an exposed vertex remains unresolved here. The linear construction bypasses this graph. | Check whether any vertex needs more than one edge, including all marked cuts and both directions. |
 | [String attractors](two-marks.md) | Optimal positions for all prefixes in the binary non-simple Parry family. An internal factor can need three marks. | Determine the worst-case minimum for internal factors and check the literature on factor attractor profiles. |
-| [Period-doubling prefixes](research/experiments/period_doubling.py) | [An automaton is known](https://arxiv.org/abs/2602.16152). An explicit eight-pair formula agrees with all prefixes of lengths 8 through 257. | Prove equality with the known automaton on every length, and check priority for the explicit formula. |
+| [Period-doubling prefixes](PeriodDoubling/README.md) | Six-row formula for all smallest pairs. [Lean proof](PeriodDoubling.lean) and exact agreement with the known automaton. An internal factor can need three marks. | Does three suffice on every internal factor? Try four projections with the two boundary letters optional. |
 | Open-problem search | New directions can begin independently of BBWT. | Look for explicit questions in current papers on compression measures, Lyndon factorization and repetitive strings. Record the exact formulation and existing bounds before attacking one. |
 
 ## Sessions
 
-* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, bounded paths, sharp forward bounds for two and three exceptions, and a period-doubling conjecture.
+* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, bounded paths, sharp forward bounds for two and three exceptions, and the period-doubling formula with a Lean proof.
 
 ## Keeping the record
 

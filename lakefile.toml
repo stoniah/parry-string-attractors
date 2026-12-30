@@ -1,6 +1,10 @@
 name = "parry"
 version = "1.0.0"
-defaultTargets = ["TwoMarks"]
+defaultTargets = ["TwoMarks", "BBWT"]
 
 [[lean_lib]]
 name = "TwoMarks"
+
+[[lean_lib]]
+name = "BBWT"
+leanOptions = { warningAsError = true }

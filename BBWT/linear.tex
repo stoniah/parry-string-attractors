@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{13314D}
+\definecolor{accent}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Linear two-way diameter for the bijective Burrows-Wheeler transform},
+  pdfauthor={Research draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rev}[1]{\overleftarrow{#1}}
+\newcommand{\bl}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\pagehead}[1]{\clearpage\section*{\color{ink}#1}}
+\newcommand{\word}[1]{\mathtt{#1}}
+\newcommand{\markw}[1]{{\color{accent}\mathtt{#1}}}
+\linespread{1.07}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{accent} COMBINATORICS ON WORDS \hfill 30 DECEMBER 2026}\par
+\vspace{2mm}
+\noindent{\huge\bfseries\color{ink} Linear two-way diameter for the\\bijective Burrows--Wheeler transform\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+We give a deterministic path between any two anagrams over an arbitrary ordered alphabet. If the word length is $n$ and its smallest letter occurs $k$ times, the path uses at most $4(n-k)$ applications of the bijective Burrows--Wheeler transform or its inverse, with cyclic shifts free. Each round puts one more letter of the sorted suffix in place. The key is to follow the inverse LF permutation from its greatest row. The bound is optimal up to a constant factor in the worst case.
+
+\bl{Problem.}
+Write $B$ for the bijective Burrows--Wheeler transform (BBWT), $I=B^{-1}$ and $R$ for a right cyclic shift by one. The \emph{two-way cost} counts each $B$ or $I$ as one, with arbitrary rotations free. The \emph{forward} problem permits only $B$ and $R$. These conventions agree with Zheng~\cite{zheng}.
+
+\begin{theorem}\label{main}
+Let $w$ be a nonempty word of length $n$, with $k$ occurrences of its smallest letter $a$. The following hold.
+\begin{enumerate}
+\item A deterministic algorithm takes $w$ to its nondecreasing rearrangement at two-way cost at most $2(n-k)$.
+\item Any two words with this content are connected at two-way cost at most $4(n-k)$. On a ranked integer alphabet an explicit path can be found in $O(n^2)$ time.
+\item Forward reachability is equivalent to equality of letter counts.
+\end{enumerate}
+\end{theorem}
+
+\bl{Context.}
+Part 3 is Conjecture~1 of Badkobeh, Bannai, I and Köppl~\cite{bad}. They prove the binary and all-distinct cases. The survey~\cite{survey} also asks the reachability question. \href{https://github.com/huberyshen1/bbwt-reachability}{Shen's draft} treats ternary words with a singleton letter. Zheng's preprint~\cite{zheng}, Theorem~1, proves Part 3 for all alphabets. His Theorems~2 and~11 give a polynomial diameter bound for a bounded number of repeated interior letters and a randomized expected-polynomial-time construction of a compact path description in general.
+
+The quantitative point here is the uniform linear bound on the number of transforms in an \emph{expanded} two-way path. The proof gives a deterministic polynomial-time construction even when the alphabet grows, addressing two questions in Section~7 of~\cite{zheng}. It gives no polynomial bound on forward-only cost.
+
+\bl{Idea.}
+Keep one minimum at the front. Build the sorted suffix from right to left. Moving that minimum to the end before inversion forces a long descending block inside a single Lyndon factor. A rotation and a forward transform turn the block into the next, longer sorted suffix.
+
+\pagehead{1. The descending block}
+
+A Lyndon word is strictly smaller than each of its nontrivial cyclic rotations. The BBWT sorts all rotations of the factors in the nonincreasing Lyndon factorization of a word, comparing rotations by their infinite periodic repetitions. Its output is the last column. Equal rows contribute the same letter. We number rows from 1.
+
+For a last column $L$, let $F$ be its sorted rearrangement. Write $\psi(i)$ for the position in $L$ of the occurrence of $F[i]$ having the same left-to-right rank among equal letters. This is the inverse LF permutation. In the standard inversion rule~\cite[Section 2]{survey}, each cycle is read in the direction of $\psi$, starting at its least row and spelling letters from $F$. Concatenating the resulting factors in decreasing order of their least rows gives $I(L)$.
+
+Two consequences will be useful. For any nonempty word $u$, the first letter of $B(u)$ is the last letter of $u$, since the cycle of row 1 is read last and ends with $L[1]$. Also
+\[
+                 B(cu)=B(u)c \quad \text{if } c\ge d\text{ for all letters }d\text{ of }u .
+                 \tag{1}
+\]
+Indeed, $c$ forms a singleton Lyndon factor and its constant periodic row sorts last, up to harmless ties. Hence, if $T$ is sorted and every letter of $T$ is at least every letter of $u$, repeated use of (1) gives $B(\rev{T}u)=B(u)T$, where the arrow denotes reversal.
+
+\begin{lemma}\label{step}
+Let $w=a v S$ with $a$ minimum and $S$ the length-$t$ suffix of the sorted target, possibly empty. Suppose the next target letter $x$ immediately to the left of $S$ satisfies $x>a$. Then $I(vSa)$ contains $a\rev{S}x$ as a contiguous substring.
+\end{lemma}
+
+\begin{proof}
+Set $L=vSa$. The last $t+1$ letters of $F$ are $xS$. The last $t$ letters of $F$ match the displayed copy of $S$ in $L$ by stable sorting. Indeed, $v$ precedes $S$, the final $a$ is smaller than every letter in $S$, and every letter of $v$ is at most every letter of $S$. This remains true when $v$ and $S$ share a letter. Thus
+\[
+          \psi(i)=i-1 \qquad(n-t+1\le i\le n).
+\]
+Let $j$ be the row with $\psi(j)=n$. As $L[n]=a$, we have $F[j]=a$. Following the cycle gives
+\[
+  \begin{array}{c|ccccc}
+   \text{row}& j& n& n-1&\cdots & n-t\\
+   \hline
+   \text{letter}& a&\multicolumn{4}{c}{\rev{S}\,x}
+  \end{array}
+\]
+For $t=0$ the two rows are just $j,n$. Each row after $j$ in this segment has letter strictly larger than $a$, so none can be the least row of this cycle. Starting the factor at its least row cannot cut the segment. This proves an ordinary substring occurrence, with no wraparound.
+\end{proof}
+
+\bl{A tie at the boundary.}
+In the third round of the example on page 4 we have $S=\word{cd}$ and $x=\word c$. The two copies of $\word c$ in $F$ match positions 4 and 5 in $L$, respectively.
+\[
+ \begin{array}{c|ccccccc}
+   i &1&2&3&4&5&6&7\\ \hline
+   F[i]&\word a&\markw a&\word b&\word b&\markw c&\markw c&\markw d\\
+   L[i]&\word b&\word b&\word a&\word c&\word c&\word d&\word a\\
+   \psi(i)&3&7&1&2&4&5&6
+ \end{array}
+\]
+The segment $2\to7\to6\to5$ spells $\word{adcc}$.
+
+\pagehead{2. Sorting and the diameter bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Rotate the word to start with any occurrence of $a$. Suppose it now has the form $a v S$ of Lemma~\ref{step}. If $t<n-k$, the letter $x$ to be placed next exceeds $a$. Write $T=xS$. Use the following whole-word moves, read from left to right.
+\[
+  a v S\ \xrightarrow{R^{-1}}\ v S a\ \xrightarrow{I}\
+  P a\rev{T} Q\ \xrightarrow{\text{rotate}}\
+  \rev{T} Q P a\ \xrightarrow{B}\ B(Q P a)\,T .
+\]
+The lemma guarantees the split. Any occurrence of $a\rev{T}$ works. The last equality follows from (1), since $T$ contains the largest $t+1$ letters with their multiplicities. Finally $B(QPa)$ starts with $a$. This restores the invariant with a longer suffix.
+
+Starting at $t=0$, after $n-k$ rounds only copies of $a$ remain outside the suffix. This costs $2(n-k)$ transforms, or fewer if we stop as soon as the word is sorted. Sorting both words and reversing the second path proves the diameter bound.
+
+For an algorithm, rank the letters once and maintain the sorted target. A round needs an inverse transform, a linear scan for the cut and one forward transform. The scan can simply record the position of row $n$ while decoding the cycles, and cut immediately before it. Inverse LF is obtained by stable counting sort. Linear-time forward BBWT algorithms are known~\cite[Theorem 5]{survey}. Thus $O(n^2)$ time suffices on a ranked integer alphabet, including output of the shifts and transforms.
+
+For forward reachability, $B$ permutes the finite set of words with the given counts. On a $B$-orbit of period $q$, replace an inverse by $B^{q-1}$. Every rotation is a nonnegative power of $R$. Both operations preserve counts, proving necessity as well. The empty word requires no moves.
+\end{proof}
+
+\bl{A stronger restriction on paths.}
+Each round, apart from an ordinary rotation, is a power of $B R B^{-1}$, with functions composed right to left. Thus $R$ and $B R B^{-1}$ alone generate a transitive action on each content class. Even after reversing the second sorting path, the transforms occur in successive pairs consisting of one inverse followed by one forward transform.
+
+\bl{Worst-case sharpness.}
+Put $m=n-k\ge2$ and take $k$ copies of $a$ and $m$ distinct larger letters. Every rotation class has size $n$, giving $(n-1)!/k!$ classes. As in the all-distinct count in~\cite{zheng}, each class has at most $2n$ neighbors. A ball of radius $d$ contains at most $(2n+1)^d$ classes. The diameter is therefore at least
+\[
+            \frac{\log((n-1)!/k!)}{\log(2n+1)}=\Omega(m).
+\]
+At least half of the $m-1$ factors in the numerator's product are at least $n/2$. This gives the stated order uniformly over $k$.
+
+\pagehead{3. Example and verification}
+
+\bl{The four-letter example.}
+Take $\word{aabbcdc}$. Both interior letters repeat. The table shows all four rounds, stopping early at the sorted target. The column $L$ is the current word shifted left by one. The split in $I(L)$ shows where to rotate, with the piece to the right of the bar moving to the front.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$T$ & $L$ & $I(L)$ & Rotated word & Output of $B$ \\
+\midrule
+$\word{d}$ & $\word{abbcdca}$ & $\word{ca}\mid\word{dcbba}$ & $\word{dcbbaca}$ & $\word{acbbacd}$\\
+$\word{cd}$ & $\word{cbbacda}$ & $\word{abba}\mid\word{dcc}$ & $\word{dccabba}$ & $\word{abbaccd}$\\
+$\word{ccd}$ & $\word{bbaccda}$ & $\word{a}\mid\word{dccbab}$ & $\word{dccbaba}$ & $\word{ababccd}$\\
+$\word{bccd}$ & $\word{babccda}$ & $\word{aa}\mid\word{dccbb}$ & $\word{dccbbaa}$ & $\word{aabbccd}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eight transforms give a certificate. Shorter paths can exist. For this word, the sequence $R^6,B,R^5,B,R^4$, read from left to right, sorts it using just two forward transforms.
+
+\bl{Executable checks.}
+The reference program \texttt{linear.py} locates the first occurrence of the required block and sorts periodic rotations directly for clarity. It does not implement the linear-time BBWT subroutine. The separate checker \texttt{verify\_linear.py} replays each path with an independent forward transform, including a forward check of every inverse. It passed all 7,685,706 order patterns through length 9, including 108,904 four-letter patterns with both interior letters repeated. The tests also cover 665,026 eligible cuts on a fixed four-letter alphabet through length 10. Enumeration is independent of the proof.
+
+\bl{Formal scope.}
+The \href{https://github.com/stoniah/parry-string-attractors/tree/main/BBWT}{Lean 4.19.0 development} proves the sorting and diameter bounds and the forward equivalence for BBWT defined by Lyndon factorization and periodic rotations. It derives stable matching, the cycle decoding rule, both inverse laws and all other transform properties used above. The only axiom dependencies are standard Lean foundations. The running time and counting lower bound are paper proofs. There is also separate work on \href{https://github.com/kanigsson/BWT}{verification of BBWT inversion in SPARK}.
+
+\bl{Status.}
+Research draft developed with OpenAI Codex. The priority of the quantitative result has not been established. The argument has not undergone independent peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{bad}
+G. Badkobeh, H. Bannai, T. I and D. Köppl.
+\href{https://doi.org/10.1007/s00224-025-10235-w}{Bijective BWT Based Compression Schemes}.
+\emph{Theory of Computing Systems} 70, article 42, 2026. See Section 5.
+\bibitem{survey}
+H. Bannai, D. Köppl and Z. Lipták.
+\href{https://doi.org/10.4230/OASIcs.Manzini.2}{A Survey of the Bijective Burrows-Wheeler Transform}.
+\emph{OASIcs} 131, 2:1--2:26, 2025.
+\bibitem{zheng}
+Y. Zheng.
+\href{https://doi.org/10.5281/zenodo.25117531}{Reachability by the bijective Burrows--Wheeler transform and cyclic shifts}.
+Zenodo preprint, 12 December 2026. DOI 10.5281/zenodo.25117531.
+\end{thebibliography}
+\end{document}

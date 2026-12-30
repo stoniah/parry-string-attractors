@@ -1,4 +1,15 @@
-# String attractors for every prefix of a binary non-simple Parry word
+# Stringology research notes
+
+Proofs, executable examples and Lean formalizations in combinatorics on words. These are research drafts. The results have not undergone independent peer review.
+
+| Topic | Main result | Materials |
+| --- | --- | --- |
+| [Bijective Burrows–Wheeler transform](BBWT/README.md) | Any two anagrams are connected by at most $4(n-k)$ forward or inverse transforms with rotations free, where $k$ counts the smallest letter. | [PDF](BBWT/output/pdf/linear.pdf) · [Lean](BBWT/Inversion.lean) · [Code](BBWT/linear.py) |
+| [String attractors](two-marks.md) | Exact minimum attractors for every prefix of a binary non-simple Parry word. | [Note](two-marks.md) · [Lean](TwoMarks.lean) · [Code](verify.py) |
+
+Run `sh check.sh` from the repository root to build both Lean developments, print the main declarations and axiom reports, and run regression tests. The [BBWT instructions](BBWT/README.md#reproduce-the-checks) cover the larger exhaustive batches.
+
+## String attractors for every prefix of a binary non-simple Parry word
 
 [Mathematical note](two-marks.md) · [Lean proof](TwoMarks.lean) · [Axiom audit](Audit.lean) · [Finite tests](verify.py)
 

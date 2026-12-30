@@ -22,7 +22,7 @@ For one edit, [Inenaga, Theorem 18](https://hexagonmath.org/pdf/2612.04353v1#pag
 
 Take the $k$-th power of each input. They differ in $k$ positions. Every circular BWT letter expands to $k$ consecutive copies, since each rotation contributes $k$ copies with unchanged order up to equal keys. Uniform expansion multiplies LCS length exactly by $k$. The lower bound follows by expanding a matching. Conversely, split an expanded matching by its pair index modulo $k$. In each part, matched positions increase by at least $k$ on both sides and therefore project to distinct increasing original slots. Each part is bounded by the original LCS length.
 
-Thus BW-distance also scales by $k$, giving $\Omega(\sqrt{nk})$ for $n=km$ along these families with a budget of $k$ edits. The run count itself does not scale under this operation. Closing the square-root logarithmic gap is open in this note.
+Thus BW-distance also scales by $k$, giving $\Omega(\sqrt{nk})$ for $n=km$ along these families with a budget of $k$ edits. The run count itself does not scale under this operation. The [follow-up proof](bw-distance.md) closes the gap with a weighted upper bound and a different lower construction for both conventions.
 
 ## Why source order matters
 

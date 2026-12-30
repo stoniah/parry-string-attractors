@@ -82,3 +82,5 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/RunProduct.lean
 python3 -B BBWT/notes/run_product_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/OutputRuns.lean
 python3 -B BBWT/notes/output_runs_check.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/BWDistance.lean
+python3 -B BBWT/notes/bw_distance_check.py

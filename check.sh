@@ -74,7 +74,9 @@ python3 -B BBWT/notes/check_affine.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Sparse.lean
 python3 -B BBWT/notes/diameter_check.py
 python3 -B BBWT/notes/four_finite.py --quick
-lake env lean -t0 -DwarningAsError=true BBWT/notes/Collisions.lean
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/BBWT/notes/Collisions.olean BBWT/notes/Collisions.lean
+lake env lean -t0 -DwarningAsError=true Audit2026/RawCuts.lean
+python3 -B Audit2026/four_scope.py
 python3 -B BBWT/notes/collisions.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/GapCode.lean
 python3 -B BBWT/notes/exception_check.py

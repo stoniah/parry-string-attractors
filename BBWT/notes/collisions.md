@@ -100,6 +100,27 @@ $$(k-1)(k-2)\ \ge\ (q(q-1)+2)n+4.$$
 
 For $k=q^2+4+d$ the left side minus the right side is $2q-6+(q^2+q+3)d+d^2$, nonnegative for $q\ge3$ and $d\ge0$. This gives the diameter claim. The fixed-$q$ fraction follows by taking the leading terms in the unreduced counting bound.
 
+## Extension including the boundary cuts
+
+Added 31 December 2026. Keep $q\ge3$, $p$ largest and the same $X,U,D$. For **every** $k\ge1$ the same ball estimate holds with $\binom{k+1}{2}$ in place of $\binom{k-1}{2}$. In particular the directed diameter is at least $q$ when $k\ge q^2+1$.
+
+All $U p^r b p^{k-r}$ for $0\le r\le k$ are first images up to rotation. Use $t=r+1$ for $r<k$ and $t=0$ for $r=k$, since $B(p^kX)=bUp^k$. For $r\ge0$, $s\ge1$, $z=k-r-s\ge0$ use second inputs
+
+$$V=p^z U p^r b p^s,\qquad W=p^{z+1}b p^{s-1} U p^r.$$
+
+These rotate the images indexed by $r$ and $k-s+1$ respectively. The first non-$p$ letter distinguishes the two types and their runs recover every parameter, so no schedule repeats.
+
+Let $I(A,C)$ interleave two words starting with $A$, appending any remaining tail. For $V$ the factors after leading singletons are the descending singleton letters of $D^R$ and $a p^r b p^s$. For $W$ they are $b p^{s-1}D^R$ and $a p^r$. Their minima and order are valid even at $r=0$ and $s=1$. Reading the depth-zero rows and then the positive depths, with ties by following letter, gives
+
+* $B(V)$ from $I(p^s b,p^r a)$ by inserting $D$ after two symbols and appending $p^z$,
+* $B(W)$ from $I(p^r a,p^{s-1} b)$ by inserting $D$ after one symbol and appending $p^{z+1}$.
+
+Indeed in $V$ the two streams lead into $a,b$. In $W$ they lead into $a,x_q$, with $D$ contributed by the intervening rows starting at $b,x_3,\ldots,x_{q-1}$. Removing the first $p$ of the first interleaving gives the second. Thus the outputs differ by one shift. This accounts for $\sum_{s=1}^k(k-s+1)=\binom{k+1}{2}$ disjoint pairs. For $k=q^2+1+d$ the sufficient margin becomes
+
+$$k(k+1)-(q(q-1)+2)n-4=q^2-q-4+(q^2+q+1)d+d^2>0.$$
+
+The [independent oracle](../../Audit2026/four_pairs.py) tests the new schedules. [Literal shift injectivity](../../Audit2026/RawCuts.lean) is formalized for the original positive compositions only.
+
 ## Reproduction and scope
 
 From the repository root run `sh check.sh` for the Lean certificates and small tests. For the larger runs use
@@ -111,4 +132,4 @@ c++ -O3 -std=c++17 BBWT/notes/four_distinct.cpp -o .lake/build/four-distinct
 .lake/build/four-distinct $(seq 1 35)
 ~~~
 
-The C++ columns are multiplicity, rank, vertex count and the two missing-pair counts after three and four calls. Its diagnostic uses `x` for the bulk letter and `a,b,c,d` for the exceptions in increasing order. The definition and inverse follow the [BBWT survey](https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.Manzini.2). See [the dated search and verification log](../../research/log/2026-12-30.md#1846-utc05--five-forward-calls-and-paired-cuts) for provenance. Finding a uniform upper bound for four exceptions and determining whether infinitely many multiplicities force five remain open here.
+The C++ columns are multiplicity, rank, vertex count and the two missing-pair counts after three and four calls. Its diagnostic uses `x` for the bulk letter and `a,b,c,d` for the exceptions in increasing order. The definition and inverse follow the [BBWT survey](https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.Manzini.2). See [the dated search and verification log](../../research/log/2026-12-30.md#1846-utc05--five-forward-calls-and-paired-cuts) for provenance. A [uniform upper bound](maximum.md) now also covers the largest bulk letter. The smallest bulk letter and whether infinitely many multiplicities force five remain open here.

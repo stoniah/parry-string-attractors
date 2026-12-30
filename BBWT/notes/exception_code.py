@@ -126,13 +126,13 @@ def decode(order, gaps, low):
 
     # Visit potential factor starts in token order. Each cycle starts
     # at its least token. Emit the cycles in reverse discovery order.
-    seen, cycles = set(), []
+    seen, cycles = [False]*q, []
     for x in chain(range(low), (low+j for j in hi)):
-        if x in seen:
+        if seen[x]:
             continue
         cycle = []
-        while x not in seen:
-            seen.add(x)
+        while not seen[x]:
+            seen[x] = True
             cycle.append(x)
             x = nxt[x]
         cycles.append(cycle)

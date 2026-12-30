@@ -35,7 +35,7 @@ theorem disjoint (q i h g j s t : Nat) (hs : 0 < s) :
   simp [codeA, codeB] at e
   omega
 
-/-- At fixed total the first two fields already determine the codes. -/
+/-- Offsets lie in range. See Audit2026/RawCuts.lean for literal cut injectivity. -/
 theorem valid (q i h g : Nat) (hq : 3 ≤ q)
     (hh : 0 < h) (hg : 0 < g) :
     (codeA q i h g).2.1 < q + (i+h+g) ∧ (codeB q i h g).2.1 ≤ q + (i+h+g) ∧

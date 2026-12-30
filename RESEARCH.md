@@ -14,12 +14,13 @@ This project studies combinatorics on words, compression and string algorithms. 
 | [Zheng's auxiliary graph](https://doi.org/10.5281/zenodo.25117531) | An absolute bound on distance to an exposed vertex remains unresolved here. The linear construction bypasses this graph. | Check whether any vertex needs more than one edge, including all marked cuts and both directions. |
 | [String attractors](two-marks.md) | Optimal positions for all prefixes in the binary non-simple Parry family. An internal factor can need three marks. | Determine the worst-case minimum for internal factors and check the literature on factor attractor profiles. |
 | [Period-doubling prefixes](PeriodDoubling/README.md) | Six-row formula for all smallest pairs. [Lean proof](PeriodDoubling.lean) and exact agreement with the known automaton. | Is there a comparable formula for bidirectional macro schemes? |
-| [Period-doubling factors](PeriodDoubling/factors.md) | [Lean proof](PeriodDoubling/Factors.lean) of a sharp three-mark bound, including simultaneous endpoint deletions. Four exceptional words determine the size at every scale. At most 44 minimum pairs. | Can we prove the [conjectured triple count](PeriodDoubling/triples.py) for the first family? Does the simultaneous bound extend to variable-length Parry substitutions? |
+| [Period-doubling factors](PeriodDoubling/factors.md) | [Lean proof](PeriodDoubling/Factors.lean) of a sharp three-mark bound, including simultaneous endpoint deletions. Four exceptional words determine the size at every scale. At most 44 minimum pairs. | Does simultaneous coverage extend to variable-length Parry substitutions? |
+| [Counting minimum triples](PeriodDoubling/triples.md) | The first count conjecture holds. Four exact counts, extension of attractors and a unique maximizer per dyadic length block. [364-state proof](PeriodDoubling/triple_counts.py). | How does the count change with intermediate flank lengths? Start with both flanks empty. Near a boundary the available padding must be tracked. |
 | Open-problem search | New directions can begin independently of BBWT. | Look for explicit questions in current papers on compression measures, Lyndon factorization and repetitive strings. Record the exact formulation and existing bounds before attacking one. |
 
 ## Sessions
 
-* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, bounded paths, sharp forward bounds for two and three exceptions, the period-doubling prefix formula and the sharp three-mark theorem for arbitrary factors.
+* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, bounded paths, sharp forward bounds for two and three exceptions, the period-doubling prefix formula, the sharp three-mark theorem for arbitrary factors and the maximum number of minimum triples.
 
 ## Keeping the record
 

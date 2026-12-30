@@ -10,6 +10,7 @@ lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.o
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean
 python3 -B PeriodDoubling/check.py
 python3 -B PeriodDoubling/factors.py
+python3 -B PeriodDoubling/triple_counts.py
 lake env lean -t0 -DwarningAsError=true BBWTAudit.lean
 python3 -B BBWT/verify_linear.py --max-length 7 --local-length 8 --random 100
 python3 -B BBWT/stress.py

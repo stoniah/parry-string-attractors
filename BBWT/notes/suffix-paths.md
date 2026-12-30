@@ -2,6 +2,8 @@
 
 30 December 2026 · [Online updater](prepend.py) · [Examples](suffix_paths.py) · [Packing tests](suffix_paths_check.py) · [Replay tests](prepend_check.py) · [Lean](SuffixPaths.lean) · [Log](../../research/log/2026-12-30.md#2147-utc05--suffix-paths-and-online-bbwt)
 
+The [implicit online index](deque-index.md) supports either end in polylogarithmic worst-case time, including access, rank and select. It can skip generating the individual edits studied here.
+
 Research draft. The proofs below are by hand, with the local separation argument also checked in Lean. Priority is provisional.
 
 ## Results

@@ -2,6 +2,8 @@
 
 30 December 2026 · [Implementation](rotation_index.py) · [Checks](rotation_index_check.py) · [Lean lifetime bound](RotationIndex.lean) · [Earlier rotation algorithm](optimal.md) · [Research log](../../research/log/2026-12-30.md#1947-utc05--indexing-every-substring)
 
+The [online follow-up](deque-index.md) uses weighted selection across progressions and supports edits at both ends. The construction below remains a separate static approach.
+
 A substring can have many Lyndon factors. To query its bijective Burrows–Wheeler transform, most of those factors can be accounted for by **subtracting two suffix counts**. Only the last factor touched by the substring needs to be factored again. Its prefix has at most logarithmically many distinct Lyndon factors.
 
 **Theorem 1 (proposed).** For a length-$n$ text $T$, let $\lambda=\log_2(2n)$, with $n\ge1$. A deterministic index built in $O(n\lambda^3)$ time and $O(n\lambda^2)$ words supports the following operations on the BBWT of **any** nonempty substring. The model uses constant-time letter comparisons and arithmetic on $O(\lambda)$-bit indices and counts.

@@ -11,7 +11,7 @@ Over a binary alphabet, the worst absolute change in the number of linear BBWT r
 * $\Theta(\sqrt n)$ when **appending** one character,
 * $\Theta(n/\sqrt{\log n})$ when **prepending** one character.
 
-The same orders hold for the insertion/deletion distance of the two output words as well. A substitution at the corresponding end has the same order. The larger input length is $n$. More generally, over an ordered alphabet of size at most $\sigma\ge2$ the prepend bound is $\Theta(J(n,\sigma))$ where
+The same orders hold for the insertion/deletion distance of the two output words as well. A substitution at the corresponding end has the same order. The larger input length is $n$. A [follow-up](oscillation.md) shows that square-root changes can recur every three appends along a single text. More generally, over an ordered alphabet of size at most $\sigma\ge2$ the prepend bound is $\Theta(J(n,\sigma))$ where
 
 $$
 J(m,\sigma)=m/\sqrt{1+\log_\sigma m}\quad(m\ge1),\qquad J(0,\sigma)=0.

@@ -6,9 +6,12 @@ lean -t0 -DwarningAsError=true TwoMarks.lean
 lake build
 lake env lean -t0 -DwarningAsError=true Audit.lean
 python3 -B verify.py
-lake env lean -t0 -DwarningAsError=true Parry/GapLift.lean
+mkdir -p .lake/build/lib/lean/Parry
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/Parry/GapLift.olean Parry/GapLift.lean
+lake env lean -t0 -DwarningAsError=true Parry/Delayed.lean
 python3 -B Parry/factors.py
 python3 -B Parry/shortest.py
+python3 -B Parry/delayed.py
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean
 python3 -B PeriodDoubling/check.py

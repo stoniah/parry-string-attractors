@@ -14,7 +14,7 @@ For a binary code $c$ put $W(a,c,b)=0^a1\varphi_1(c)0^b$. A `0` in $c$ gives a g
 | $2\in\{P,Q\}$ | $2p+2q+5$ | $W(0,1001,0)$ |
 | Otherwise | $2p+3q+6$ | $W(q+1,010,q+1)$ |
 
-Here codes in formulas are digit strings, including any leading zero. In the fixed-point case the second row applies after the first fails exactly when $q=2$. For example $(p,q)=(5,1)$ first needs three marks at length 11, $(4,2)$ at 17 and $(3,1)$ at 15. If the **first** difference is one and a later one is larger, [the obstruction still lifts](factors.md#4-sharpness-including-varying-parameters). This table makes no minimality claim in that situation.
+Here codes in formulas are digit strings, including any leading zero. In the fixed-point case the second row applies after the first fails exactly when $q=2$. For example $(p,q)=(5,1)$ first needs three marks at length 11, $(4,2)$ at 17 and $(3,1)$ at 15. If the **first** difference is one and a later one is larger, the [general formula](delayed.md) applies. Its threshold for the first row is one smaller.
 
 ## Lower bounds
 

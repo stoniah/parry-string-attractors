@@ -9,7 +9,7 @@ Proofs, executable examples and Lean formalizations in combinatorics on words. T
 | [Bijective Burrows–Wheeler transform](BBWT/README.md) | Any two anagrams are connected by at most $4(n-k)$ forward or inverse transforms with rotations free, where $k$ counts the smallest letter. | [PDF](BBWT/output/pdf/linear.pdf) · [Lean](BBWT/Inversion.lean) · [Code](BBWT/linear.py) |
 | [Ternary descent](BBWT/notes/descent.md) | A 26-letter counterexample to Shen’s Conjecture 3 and an infinite family needing three transforms. | [Lean for the finite case](BBWT/notes/Descent.lean) · [Check](BBWT/notes/descent.py) |
 | [Two exceptional letters](BBWT/notes/two-exceptions.md) | Exact forward-only diameter with free rotations, always at most two. | [All-cut test](BBWT/notes/two_exceptions.py) |
-| [Three exceptional letters](BBWT/notes/three-exceptions.md) | At most six forward calls with free rotations. Some pairs require at least three. | [Integer-set proof](BBWT/notes/three.py) · [Lower bound](BBWT/notes/three_lower.py) |
+| [Three exceptional letters](BBWT/notes/four-steps.md) | Five forward calls suffice. Exact diameter for $a b^k c d$, first reaching four at $k=21$. | [Integer-set proof](BBWT/notes/four_steps.py) · [Direct check](BBWT/notes/four_finite.py) |
 | [Bounded paths and logic](BBWT/notes/presburger.md) | Forward BBWT preserves Presburger-definable word families. The inverse can fail to do so. | [Finite checks](BBWT/notes/check_logic.py) |
 | [String attractors](two-marks.md) | Exact minimum attractors for every prefix of a binary non-simple Parry word. | [Note](two-marks.md) · [Lean](TwoMarks.lean) · [Code](verify.py) |
 

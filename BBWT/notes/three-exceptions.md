@@ -2,6 +2,8 @@
 
 Research draft, 30 December 2026. A computer-assisted upper bound and a hand lower bound. [Symbolic verifier](three.py) · [Lower-bound checks](three_lower.py) · [Research log and priority](../../research/log/2026-12-30.md)
 
+> **Follow-up.** The [four-call obstruction and improved bounds](four-steps.md) lower six to five in general and determine the exact diameter for $a b^k c d$. The gap lemma below underlies both proofs.
+
 Let $B$ be the bijective Burrows–Wheeler transform on a finite ordered alphabet. Count each call to $B$ as one move and allow arbitrary cyclic rotations for free. No inverse moves are permitted.
 
 **Theorem.** Fix $k\ge1$ copies of a letter $p$ and three further letters different from $p$, possibly equal to one another. Every ordered pair of words of this content is connected by at most **six** moves. For $a<b<c<d$ and content $a b^k c d$, the directed diameter is at least **three** for every $k\ge2$.

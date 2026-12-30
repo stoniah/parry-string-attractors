@@ -8,7 +8,7 @@ This project studies combinatorics on words, compression and string algorithms. 
 
 | Thread | Current evidence | Next question |
 | --- | --- | --- |
-| [Forward-only BBWT diameter](BBWT/notes/two-exceptions.md) | Exact for two exceptions. [At most six for three](BBWT/notes/three-exceptions.md), with an infinite family needing at least three. The [general linear theorem](BBWT/README.md) permits inverse steps. | Does three always suffice for three exceptions? Test larger multiplicities and look for reductions to a smaller set of gaps for four exceptions. |
+| [Forward-only BBWT diameter](BBWT/notes/two-exceptions.md) | Exact for two exceptions. [Five suffice for three](BBWT/notes/four-steps.md), with exact diameter for $a b^k c d$. The [general linear theorem](BBWT/README.md) permits inverse steps. | Can four replace five for bulk c with abb, a with bcd, and d with abc? Can the four-call obstruction be proved without integer-set software? |
 | [Ternary descent](BBWT/notes/descent.md) | A two-step obstruction, with an explicit three-step path and infinitely many examples. | Is three a universal bound for strict descent, or can one force a fourth move? |
 | [Logical descriptions of BBWT](BBWT/notes/presburger.md) | Forward closure, an obstruction to inverse closure, and decidability for fixed move budgets with bounded exceptions. | The [affine gap lemma](BBWT/notes/three-exceptions.md) gives explicit formulas. Can an independent certificate checker verify the integer-set inclusions? |
 | [Zheng's auxiliary graph](https://doi.org/10.5281/zenodo.25117531) | An absolute bound on distance to an exposed vertex remains unresolved here. The linear construction bypasses this graph. | Check whether any vertex needs more than one edge, including all marked cuts and both directions. |
@@ -17,7 +17,7 @@ This project studies combinatorics on words, compression and string algorithms. 
 
 ## Sessions
 
-* [30 December 2026](research/log/2026-12-30.md) · Earlier work, the finite obstruction, periodicity, two exceptional letters, bounded paths, and an all-length result for three exceptions.
+* [30 December 2026](research/log/2026-12-30.md) · Earlier work, periodicity, two exceptional letters, bounded paths, three exceptions and the first four-call obstruction.
 
 ## Keeping the record
 

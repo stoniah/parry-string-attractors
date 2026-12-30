@@ -57,7 +57,23 @@ def _cut(rules, inner):
         last.append(prev)
     if not edges:
         return first[inner:], None, None
+    return (None, *_partition(edges))
 
+
+def _flat(rules):
+    # On alternate phases charge only pairs explicit in the grammar.
+    # A missing edge here is not a stopping criterion for the wrappers.
+    edges = defaultdict(int)
+    for row in rules:
+        for i in range(1, len(row)):
+            a, b = row[i-1], row[i]
+            if min(a, b) >= 0:
+                assert a != b
+                edges[a, b] += 1
+    return _partition(edges) if edges else (None, None)
+
+
+def _partition(edges):
     # Greedy undirected cut, then use its heavier direction.
     graph = defaultdict(list)
     for (a, b), freq in edges.items():
@@ -73,7 +89,7 @@ def _cut(rules, inner):
     assert 4*max(lr, rl) >= sum(edges.values())
     if lr < rl:
         left, right = right, left
-    return None, left, right
+    return left, right
 
 
 def _pairs(rules, inner, size, left, right):
@@ -108,6 +124,12 @@ def equal_names(grammar, outputs):
             assert None not in answer
             return answer
         rules = _pairs(rules, inner, size, left, right)
+        # Recompress the literal part to keep rule sizes linear, even
+        # when the first partition only shrinks high-multiplicity items.
+        rules, size = _blocks(rules, inner)
+        left, right = _flat(rules)
+        if left is not None:
+            rules = _pairs(rules, inner, size, left, right)
 
 
 def center_names(graphs):

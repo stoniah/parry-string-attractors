@@ -2,6 +2,8 @@
 
 30 December 2026 · [Index](prescribed.py) · [Selected EBF lengths](selected.py) · [Checks](prescribed_check.py) · [Lean lemmas](Prescribed.lean) · [Conditional lower bound](ebf_ov.md)
 
+**31 December update.** [Alternating weights](separate.md#linear-working-space-by-alternating-weights) save a logarithm in the direct construction. The [rectangular reduction](rectangular.md) handles intermediate alphabet sizes.
+
 ## Result
 
 Supply one padded CDAWG per document, each in either orientation, as in the [separate graph model](separate.md#conventions-and-ingredients). Choose any nonempty set of $p$ **positive** documents at build time. The other $r$ documents are **negative**. A word must qualify in all positives and in no negative. This is the membership problem of [Okabe et al.](https://arxiv.org/abs/2307.01967v2) for minimal absent words (MAWs). We also study the same predicate on extended bispecial factors (EBFs).
@@ -10,8 +12,8 @@ Supply one padded CDAWG per document, each in either orientation, as in the [sep
 
 | Resource | Bound |
 | --- | --- |
-| Preparation | $O(E\log^2(N+2)+EB)$ |
-| Working words | $O(E\log(N+2)+EB)$ |
+| Preparation | $O(E\log(N+2)+EB)$ |
+| Working words | $O(EB)$ |
 | Retained words | $O(EB)$ |
 | Count by kind and exact length, or by kind alone | $O(1)$ |
 | Report $z$ answers | $O(1+z)$ time, $O(1)$ workspace |
@@ -22,7 +24,7 @@ Use the word RAM of [the earlier construction](separate.md), with addresses, a n
 
 ## Local information
 
-Number the positives first. Give all centers exact equality names by the [grammar and direct recompression construction](separate.md#1-identify-equal-centers-exactly), taking expected $O(E\log^2(N+2))$ time and $O(E\log(N+2))$ words for **all** documents together. This method never merges sorted lists pairwise. The total output expansion length is at most $EN$, independently of document count.
+Number the positives first. Give all centers exact equality names by the [grammar and direct recompression construction](separate.md#1-identify-equal-centers-exactly), taking expected $O(E\log(N+2))$ time and $O(E)$ words for **all** documents together. This method never merges sorted lists pairwise. The total output expansion length is at most $EN$, independently of document count.
 
 For a real non-singleton word $aXb$, a MAW bit means $aX$ and $Xb$ occur while $aXb$ does not. An EBF bit means $aXb$ occurs and $X$ has at least two distinct real extensions on each side. In either case $X$ is a local center, i.e. empty or a maximal repeat including terminal contexts. Ignore documents at centers they lack. Keep only the set $C$ of names that are centers in every positive, obtained by counting positive copies of each name.
 
@@ -84,9 +86,9 @@ Snapshot the bucket's running sum and anchor list length at each request boundar
 
 [Selected](selected.py) is a second algorithm. Specify $q$ lengths in advance, or take all lengths. Let $\sigma$ be the observed alphabet size. For **any** document count and target, expected preparation takes
 
-$$O(E\log^2(N+2)+q+E\min(q,\sigma))$$
+$$O(E\log(N+2)+q+E\min(q,\sigma))$$
 
-with $O(E\log(N+2)+q+E\min(q,\sigma))$ working words. For all lengths omit the additive $q$ and use $\sigma$ in the last term. The retained index stores individual successful EBFs in $O(1+z_{\rm total})$ words, with the same query bounds for indexed lengths.
+with $O(E+q+E\min(q,\sigma))$ working words. For all lengths omit the additive $q$ and use $\sigma$ in the last term. The retained index stores individual successful EBFs in $O(1+z_{\rm total})$ words, with the same query bounds for indexed lengths.
 
 During local DFS keep the active ancestors of selected lengths. At each path bottom walk this stack backward down to the floor, inspecting only covered selected vertices and at most one failed test. Strictly increasing lengths give at most $q$ hits per path. Alternatively, distinct row letters give at most $\sigma$ hits per center. Branching rows and cells take $O(E)$ in total. Count local left and right extensions and emit only present cells of real bispecial centers. Use the common center names with endpoints as dictionary keys. Keep a positive count and delete any key appearing in a negative. This proves both estimates without packed vectors.
 

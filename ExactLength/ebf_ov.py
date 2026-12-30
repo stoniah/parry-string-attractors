@@ -3,7 +3,7 @@
 Blocks are (marker, prefix length). Letters 0..width-1 form the spine.
 Graph construction operates on the block sequence, never the text.
 """
-from collections import defaultdict
+from Transversals.basis import _buckets
 
 from ExactLength.explicit import _global
 from ExactLength.index import _Ranges
@@ -42,54 +42,82 @@ def joined(docs):
     return out
 
 
+def _radix(items, key, base):
+    """Stable sort by keys in [0, base**2)."""
+    by_low = _buckets(items, lambda i: key(i) % base, base)
+    return _buckets(by_low, lambda i: key(i) // base, base)
+
+
 def compressed(blocks, width):
     """Return local CDAWG and its alphabet map.
 
-    One fixed prefix length per marker, with some full block present.
-    Two padding letters are added outside the block sequence.
+    Every occurrence may have its own expansion length. A full
+    block is required. Boundary letters are added outside the input.
     """
-    sizes = dict(blocks)
-    if min(sizes) < width or max(sizes.values()) != width or min(sizes.values()) < 0:
+    if (width <= 0 or not blocks or any(a < width or not 0 <= n <= width
+                                       for a, n in blocks)
+            or not any(n == width for _, n in blocks)):
         raise ValueError('invalid prefix lengths or markers')
-    if any(sizes[x] != n for x, n in blocks):
-        raise ValueError('one marker cannot expand two different ways')
-    alphabet = list(range(width))+sorted(sizes)
-    codes = {x: j for j, x in enumerate(alphabet)}
+    base = len(blocks)+width+3
+
+    def marker(i):
+        return blocks[i][0]
+
+    if max(map(marker, range(len(blocks)))) < base**2:
+        order = _radix(range(len(blocks)), marker, base)
+    else:
+        order = sorted(range(len(blocks)), key=marker)
+    alphabet = list(range(width))
+    letters = [0]*(len(blocks)+2)
+    for i in order:
+        if marker(i) != alphabet[-1]:
+            alphabet.append(marker(i))
+        letters[i+1] = len(alphabet)-1
     k = len(alphabet)
-    letters = [k]+[codes[x] for x, _ in blocks]+[k+1]
+    letters[0], letters[-1] = k, k+1
     lengths = [0]+[n for _, n in blocks]+[0]
     offset = [0]
     for n in lengths:
         offset.append(offset[-1]+1+n)
 
-    sa, lcp, _ = _global(letters)
+    # All markers rank above the spine. At ties, continuing on the
+    # spine sorts before a shorter prefix followed by another marker.
+    order = _buckets(range(len(letters)), lambda i: width-lengths[i], width+1)
+    ranks = [0]*len(letters)
+    prev, rank = None, -1
+    for i in _buckets(order, letters.__getitem__, k+2):
+        token = letters[i], lengths[i]
+        if token != prev:
+            rank += 1
+            prev = token
+        ranks[i] = rank
+    sa, lcp, _ = _global(ranks)
     rmq = _Ranges(lcp)
-    groups = defaultdict(list)
+    groups = [[] for _ in range(width+1)]
     for i, start in enumerate(sa):
         if start and lengths[start-1]:
             groups[lengths[start-1]].append(i)
 
     # Leaf equivalence and exact keys for non-unary states.
     dag, count, shortest = [[]], [1], [0]
-    lookup = {(1, 0): 0}
 
-    def intern(row):
-        number = sum(count[u] for _, u, _ in row)
-        rest = min(shortest[u]+w for _, u, w in row)
-        if (number, rest) not in lookup:
-            lookup[number, rest] = len(dag)
-            dag.append(row)
-            count.append(number)
-            shortest.append(rest)
-        return lookup[number, rest]
+    def record(row):
+        count.append(sum(count[u] for _, u, _ in row))
+        shortest.append(min(shortest[u]+w for _, u, w in row))
+        dag.append(row)
+        return len(dag)-1
 
     def trie(order):
-        # Induced compact trie. All depths here are block counts.
+        # Induced compact trie. Depths are in expanded letters.
         depth, pos, children, spine = [0], [None], [[]], [0]
         for j, rank in enumerate(order):
             i = sa[rank]
             if j:
-                h = rmq.rmq(order[j-1]+1, rank+1)[0]
+                common = rmq.rmq(order[j-1]+1, rank+1)[0]
+                v, w = i+common, sa[order[j-1]]+common
+                h = offset[v]-offset[i]
+                if letters[v] == letters[w]:
+                    h += 1+min(lengths[v], lengths[w])
                 while depth[spine[-1]] > h:
                     spine.pop()
                 if depth[spine[-1]] < h:
@@ -101,7 +129,7 @@ def compressed(blocks, width):
                     pos.append(i)
             children[spine[-1]].append(len(depth))
             children.append([])
-            depth.append(len(letters)-i)
+            depth.append(offset[-1]-offset[i])
             pos.append(i)
         visit = [0]
         for v in visit:
@@ -113,11 +141,12 @@ def compressed(blocks, width):
             row = []
             for u in children[v]:
                 i = pos[u]
-                start = i+depth[v]
-                row.append((letters[start], dest[u], offset[i+depth[u]]-offset[start]))
+                start = offset[i]+depth[v]
+                # A negative initial encodes an unresolved position.
+                row.append((~start, dest[u], depth[u]-depth[v]))
             if not v:
                 return row
-            dest[v] = intern(row)
+            dest[v] = record(row)
 
     root = trie(range(len(sa)))
     for n in range(width, 0, -1):
@@ -127,8 +156,32 @@ def compressed(blocks, width):
         if len(row) == 1:
             _, dest, length = row[0]
         else:
-            dest, length = intern(row), 0
+            dest, length = record(row), 0
         root.append((n-1, dest, length+1))
-    assert intern(root) == len(dag)-1
-    last = len(dag)-1
-    return [[(a, last-u, w) for a, u, w in row] for row in reversed(dag)], alphabet, False
+    last = record(root)
+    assert count[last] == offset[-1]
+
+    # Resolve all initial-letter queries with one sorted merge.
+    queries = [(~a, v, j) for v, row in enumerate(dag)
+               for j, (a, _, _) in enumerate(row) if a < 0]
+    block = 0
+    for start, v, j in _radix(queries, lambda q: q[0], base):
+        while offset[block+1] <= start:
+            block += 1
+        delta = start-offset[block]
+        _, u, w = dag[v][j]
+        dag[v][j] = (letters[block] if not delta else delta-1, u, w)
+
+    # Count strictly decreases along every edge after unary suppression.
+    # This order simultaneously minimizes and numbers topologically.
+    by_tail = _radix(range(len(dag)), shortest.__getitem__, base)
+    representative, ids = [], [0]*len(dag)
+    prev = None
+    for v in reversed(_radix(by_tail, count.__getitem__, base)):
+        key = count[v], shortest[v]
+        if key != prev:
+            representative.append(v)
+            prev = key
+        ids[v] = len(representative)-1
+    return [[(a, ids[u], w) for a, u, w in dag[v]]
+            for v in representative], alphabet, False

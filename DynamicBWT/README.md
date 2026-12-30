@@ -83,7 +83,7 @@ $$
 O\!\left(kD+e_D\right)=O\!\left(kD+\frac{n\log(2n)}{D+1}\right).
 $$
 
-Take $D=\max(1,\lfloor\sqrt{n\log_2(2n)/k}\rfloor)$. Since $k=O(n)$, the script has size $O(\sqrt{nk\log(2n)})$. The processing time is $\widetilde O(\sqrt{nk})$. A sharper combinatorial distance bound in the [earlier sensitivity note](../BBWT/notes/bw-distance.md) does not by itself give an algorithm for finding a script.
+Take $D=\max(1,\lfloor\sqrt{n\log_2(2n)/k}\rfloor)$. Since $k=O(n)$, the script has size $O(\sqrt{nk\log(2n)})$. The processing time is $\widetilde O(\sqrt{nk})$. A sharper combinatorial distance bound in the [earlier sensitivity note](../BBWT/notes/bw-distance.md) does not by itself give an algorithm for finding a script. The [two-depth follow-up](batch.md#3-a-short-script-for-the-whole-decorated-transform) gives such an algorithm including the depth fields.
 
 ### Adapting the depth to the old text
 

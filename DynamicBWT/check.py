@@ -34,7 +34,12 @@ def verify(t, s, stats):
         assert count == t.distinct(k), (s, k, count, t.distinct(k))
         delta = max(delta, Fraction(count, k))
         stats['lengths'] += 1
-    assert delta == t.delta == Fraction(t.distinct(t.witness), t.witness)
+    assert delta == t.delta
+    if s:
+        assert 1 <= t.witness <= len(s)
+        assert delta == Fraction(t.distinct(t.witness), t.witness)
+    else:
+        assert t.witness is None
     stats['states'] += 1
     stats['nonintegral'] += int(delta.denominator > 1)
 

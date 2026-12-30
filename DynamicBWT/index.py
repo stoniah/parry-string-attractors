@@ -66,7 +66,7 @@ class Curve:
         return 1-k+self.value(k)
 
     def maximum(self):
-        """Return delta and one witnessing length, also for the empty text."""
+        """Optimize over the extended profile. The Index handles empty text."""
         q = self.scale
         lo, hi = 0, (self.hi+1)*q
         while hi-lo > 1:
@@ -179,7 +179,10 @@ class Index:
                     self.curve.add(row.gap+1, -1)
             last[c] = r
         self.dirty.clear()
-        self.delta, self.witness = self.curve.maximum()
+        if len(self.rows) == 1:  # Only the sentinel, no positive length.
+            self.delta, self.witness = Fraction(0), None
+        else:
+            self.delta, self.witness = self.curve.maximum()
 
     def exceptions(self, d):
         """Enumerate nonmodal rows without scanning across long constant stretches."""

@@ -11,6 +11,8 @@ Let $B$ be the bijective Burrows–Wheeler transform, $I=B^{-1}$ and $R$ a one-p
 * The dependence on $n-k$ is optimal up to constants in the worst case when $n-k\ge 2$. Take all letters above the minimum to be distinct. The note gives the counting argument.
 * Using only $B$ and $R$, two words are mutually reachable exactly when they are anagrams. Substituting forward powers for inverse steps can be expensive. The linear bound concerns two-way cost.
 
+**31 December update.** A [multiplicity-sensitive bound](jumps.md) gives $O(q(1+\log(n/q)))$ two-way cost for $q>0$ letters outside the most frequent symbol. See the [Lean recurrence](Jump.lean) and [independent audit](../Audit2026/diameter.md).
+
 See the [follow-up results](notes/README.md) on two-step descent, restricted forward diameter and definability of bounded paths.
 
 ## The proof in brief
@@ -28,6 +30,8 @@ On the finite set of anagrams the transform is a permutation. If the orbit of a 
 Badkobeh, Bannai, I and Köppl posed the problem as [Conjecture 1 in Section 5](https://link.springer.com/article/10.1007/s00224-025-10235-w). The [survey of Bannai, Köppl and Lipták](https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.Manzini.2) describes inversion in Section 2, linear-time construction in Theorem 5, and reachability in Conjecture 21.
 
 Yitao Zheng's [12 December 2026 preprint](https://doi.org/10.5281/zenodo.25117531) already proves reachability for every alphabet in Theorem 1. His Theorems 2 and 11 bound two-way diameter for a bounded number of repeated interior letters and give a randomized polynomial expected-time algorithm for a compact path description. His Section 7 asks for deterministic polynomial-time construction for fixed alphabets and an expanded two-way polynomial bound with exponent independent of alphabet size.
+
+**Attribution clarification.** Zheng's Equation (1) on p. 3 implies both elementary letter identities. His Proposition 10 on p. 7 already uses the descending inverse cycle for one marker and a fully sorted higher word. The step here works with an arbitrary unsorted remainder and ties across the partial suffix boundary. The volume lower bound extends his all-distinct count.
 
 The descending construction addresses both of those questions. We found no prior statement of this uniform linear bound in the searches on 30 December 2026. The checks included the [Zenodo record](https://zenodo.org/records/25117531), OpenAlex citations of the conference paper, journal article, survey and preprint, DataCite title searches, arXiv and Crossref searches, and public GitHub and web searches for BBWT reachability, rotations, anagrams and diameter. Recent work may be absent from these indexes. Priority remains unconfirmed. This construction bypasses Zheng's auxiliary graph and does not settle the suggested constant distance bound in that graph or a polynomial bound on forward-only paths.
 

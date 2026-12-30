@@ -4,7 +4,7 @@ Frozen at [the original revision](https://github.com/stoniah/parry-string-attrac
 
 | Source line | Original topic | Status |
 | --- | --- | --- |
-| [README.md 9](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/README.md#L9) | [Bijective Burrows–Wheeler transform](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/BBWT/README.md) | Pending |
+| [README.md 9](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/README.md#L9) | [Bijective Burrows–Wheeler transform](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/BBWT/README.md) | [Reviewed](diameter.md) |
 | [README.md 10](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/README.md#L10) | [Optimal BBWT rotation](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/BBWT/notes/rotation-index.md#4-faster-optimal-rotation) | [Reviewed with revisions](rotations.md) |
 | [README.md 11](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/README.md#L11) | [BBWT of any substring](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/BBWT/notes/rotation-index.md) | [Reviewed with revisions](rotations.md) |
 | [README.md 12](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/README.md#L12) | [Substring run counts](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/BBWT/notes/substring-runs.md) | [Reviewed with qualifications](static-runs.md) |

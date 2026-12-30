@@ -90,3 +90,6 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/EditWindow.lean
 python3 -B BBWT/notes/edit_window_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Oscillation.lean
 python3 -B BBWT/notes/oscillation_check.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/SuffixPaths.lean
+python3 -B BBWT/notes/suffix_paths_check.py
+python3 -B BBWT/notes/prepend_check.py

@@ -4,6 +4,8 @@
 
 Research draft. The main proofs are by hand. The literature comparison is provisional.
 
+The [suffix follow-up](suffix-paths.md) treats reading one letter at a time from the right. The three conventions have different orders in that direction.
+
 ## 1. Proposed bounds
 
 For a list of words $X_0,\ldots,X_b$ and a transform $T$, let $r_i$ count linear runs in $T(X_i)$. Consider the two sums

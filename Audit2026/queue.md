@@ -30,9 +30,10 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed product review.** [Audit](product.md) · [Stronger bounds and unbalanced binary sizes](https://github.com/stoniah/parry-string-attractors/commit/28adfdb73a8ff09035630736a8793dda1b16e8ee). Open directions include output-sensitive construction and sharp constants. Check earlier work on compact graph union before submission.
 
-**Next review.** Separate input indexes and conditional hardness.
+**Completed separate-input review.** [Audit](separate.md) · [Optimized-mode fix, alternating cuts and polynomial alphabet scales](https://github.com/stoniah/parry-string-attractors/commit/9008521e0625c08f289d2e117ca6df62cfa7fd06). Revisit unverified literature and possible deterministic upper bounds. The membership predicate and alternating weights have precedents.
 
-1. Review ExactLength/separate.md, prescribed.md and ebf_ov.md. Check whether partition keys transfer to these settings. Charge for spelling output separately from reporting descriptors.
-2. Review Sturmian, period-doubling and Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
+**Next review.** Start with Sturmian attractors, then continue one family at a time.
+
+1. Review Sturmian, period-doubling and Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

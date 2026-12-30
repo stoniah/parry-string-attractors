@@ -103,3 +103,5 @@ python3 -B BBWT/notes/cut_index_check.py
 python3 -B BBWT/notes/fragment_sa_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Tradeoff.lean
 python3 -B BBWT/notes/tradeoff_check.py
+lake env lean -t0 -DwarningAsError=true DynamicBWT/Profile.lean
+python3 -B DynamicBWT/check.py

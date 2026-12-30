@@ -66,6 +66,7 @@ python3 -B BBWT/notes/four_cross.py
 python3 -B BBWT/notes/descent.py
 python3 -B BBWT/notes/period.py
 python3 -B BBWT/notes/check_period.py
+python3 -B Audit2026/gap_rank_check.py
 python3 -B BBWT/notes/two_exceptions.py 32
 python3 -B BBWT/notes/check_logic.py
 python3 -B BBWT/notes/three_lower.py

@@ -2,6 +2,8 @@
 
 Research draft, 30 December 2026. See the [priority review](../../research/log/2026-12-30.md). This addresses [Erjun Shen, Conjecture 3](https://github.com/huberyshen1/bbwt-reachability/blob/1ce64b75276779de5cc824f6cdb5d9a98160c55e/en/manuscript.md#L379-L383) in the 26 November draft. We use its [Corollary 1](https://github.com/huberyshen1/bbwt-reachability/blob/1ce64b75276779de5cc824f6cdb5d9a98160c55e/en/manuscript.md#L98-L112) and its cost convention for this conjecture. This is separate from the unrestricted reachability theorem. Priority is subject to correction.
 
+**31 December update.** [Audit](../../Audit2026/descent.md) · [Forward cost eleven versus one inverse](strict.md) · [Polynomial bounds for fixed patterns](slice.md). The last two results are separate from the original conjecture.
+
 ## The finite counterexample
 
 Take $a<b<c$ and write $z=\mathtt{bbbcbccccbcb}$. For $m\ge1$ put $x_m=a^m z$. There is just one rotation with all $m$ copies of $a$ at the beginning, so this is the least rotation. It has the required obstruction form $a^m b^3 c\,w\, b$ with $w=\mathtt{bccccbc}$. The first mismatch against sorted order follows the third $b$, and the word ends in $b$.
@@ -18,7 +20,7 @@ For the lower bound allow both $B$ and $I=B^{-1}$ and free rotations. Starting w
 
 The least *different* class within two transforms is $a^{14}\mathtt{bbbccbbcbccc}$, which exceeds $x_{14}$. Level two includes returns to the start. We make no minimal-length claim for this counterexample.
 
-For the upper bound, rotate the initial $a^m$ to the end and apply $B$. Each of the trailing copies of $a$ supplies a singleton factor and its row precedes every other row, giving $B(u a^m)=a^m B(u)$ whenever all letters of $u$ exceed $a$. The three successive suffixes are
+For the upper bound, rotate the initial $a^m$ to the end and apply $B$. Each of the trailing copies of $a$ supplies a singleton factor and its row precedes every other row, giving $B(u a^m)=a^m B(u)$ whenever all letters of $u$ exceed $a$. This identity is [Shen, Theorem 2(2)](https://github.com/huberyshen1/bbwt-reachability/blob/1ce64b75276779de5cc824f6cdb5d9a98160c55e/en/manuscript.md#L112-L126). Part (1) also gives the uncut least-run case of F below. The three successive suffixes are
 
 $$
 \mathtt{bbbcbccccbcb}
@@ -39,7 +41,7 @@ The result starts with five copies of $b$ after the $a$-run. This path works for
 
 Distances are between rotation classes. Two classes are at distance at most two exactly when their **closed** one-step neighborhoods meet, since both directions of every edge are allowed. A member of either neighborhood is specified by a circular order of its $q$ high letters (the letters greater than $a$) together with the $q$ gaps immediately **before** them, containing in total $m$ copies of $a$. Equality is tested by considering every cyclic alignment of the high letters, including all alignments if there are repeats.
 
-Here is a complete description of each closed neighborhood. Each choice below gives a fixed high order and a family of permitted gap vectors. Write $e_i$ for the unit vector at coordinate $i$ and $\mathbf1$ for the all-ones vector.
+Assume $m\ge q+2$ throughout the descriptions and comparison. Here is a complete description of each closed neighborhood. Each choice below gives a fixed high order and a family of permitted gap vectors. Write $e_i$ for the unit vector at coordinate $i$ and $\mathbf1$ for the all-ones vector.
 
 **F.** The input itself, forward cuts, and one inverse cut are covered by flexible vectors
 
@@ -96,6 +98,12 @@ There are 47 earlier suffixes $t$ with six copies each of $b,c$. The comparison 
 | 12 | 0, 3, 5, 7 |
 
 All other rows are empty. This leaves 182 residue classes modulo 3,960 requiring three transforms. The first failures starting at $m=14$ are $14,23,37,47,69,95,109$. These also agree with independent direct path enumeration at every $14\le m\le150$.
+
+### Two sharpness checks added 31 December
+
+**Least eventual period.** For the two-way predicate that the minimum cost of descent is three, 3,960 is minimal. For primes $p=2,3,5,11$ respectively, take failures $m=14,37,14,23$. Adding $3960/p$ gives successes $1994,1357,806,383$ by rows 8, 9, 10, 11 respectively. Each difference persists arbitrarily far by periodicity. Any other eventual period induces a translation preserving the residue set modulo 3,960. If its gcd with 3,960 were proper, the subgroup it generates would contain $3960/p$ for some such prime. The four tests exclude this.
+
+**Uniform threshold.** The onset $q+2$ cannot be replaced by $q+1$ for every $q\ge4$ in the pairwise theorem. With $a<b<c<d<e$, take $q=4$, $z=\mathtt{dbec}$, $t=\mathtt{dcbe}$. At $m=5$ the images $B(\mathtt{aaadbecaa})=\mathtt{aacaadeab}$ and $I(\mathtt{cbeaaaaad})=\mathtt{aadeabaac}$ are rotations. At $m=17$ the two closed one-step neighborhoods are disjoint by [exhaustion](../../Audit2026/descent_check.py). The difference is $\operatorname{lcm}(1,2,3,4)=12$. This sharpness example concerns pairs, without implying sharpness for descent or for larger $q$.
 
 ## Verification and limits
 

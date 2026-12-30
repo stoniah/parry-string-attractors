@@ -1,6 +1,6 @@
 # The maximum number of attractors with one mark per letter
 
-30 December 2026 · [All choices criterion](recognition.md) · [Enumeration by alphabet size](counting.md) · [Code](transversals.py) · [Tests](check.py) · [Lean lemmas](Coverage.lean)
+30 December 2026 · [All choices criterion](recognition.md) · [Minimal failures](basis.md) · [CDAWG test](rare.md) · [Enumeration by alphabet size](counting.md) · [Code](transversals.py) · [Tests](check.py) · [Lean lemmas](Coverage.lean)
 
 A string attractor is a set of positions meeting some occurrence of every nonempty substring. Write $M_k(n)$ for the maximum number of size-$k$ attractors in a word of length $n$ using exactly $k$ distinct letters. Each such attractor is minimum. A word requiring more than $k$ marks contributes zero. The [earlier result](../Sturmian/extrema.md) covers two residues of $n$ modulo $k$.
 

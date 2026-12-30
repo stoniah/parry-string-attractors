@@ -4,6 +4,10 @@
 
 This project studies combinatorics on words, compression and string algorithms. The notes are research drafts. The history below separates the evidence for correctness from the evidence about who obtained a result first. A successful search for related work can reveal prior results. A search that finds nothing cannot establish priority.
 
+## Active review
+
+The [first audit](Audit2026/README.md) covers the common context bound and the joint dynamic BWT theorem at the [frozen revision](https://github.com/stoniah/parry-string-attractors/tree/8b4ed35e61150421ddb1f35dd9f5d742b9e74452). [Repairs](https://github.com/stoniah/parry-string-attractors/commit/78889797440935cab1f21f0a93c2a23590d19182) address the empty witness, input encoding and external interface. Follow the [audit queue](Audit2026/queue.md) alongside research. Next check both all-rotation proofs independently. The [latest session](research/log/2026-12-30.md#2347-utc05--context-and-dynamic-bwt-audit) also records the pending support construction.
+
 ## Research threads
 
 | Thread | Current evidence | Next question |

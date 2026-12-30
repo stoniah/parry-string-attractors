@@ -2,7 +2,7 @@
 
 Proofs, executable examples and Lean formalizations in combinatorics on words. These are research drafts. The results have not undergone independent peer review.
 
-[Research directions and dated log](RESEARCH.md) · [Current literature review](research/log/2026-12-30.md)
+[Independent audit and corrections](Audit2026/README.md) · [Research directions and dated log](RESEARCH.md) · [Current literature review](research/log/2026-12-30.md)
 
 | Topic | Main result | Materials |
 | --- | --- | --- |

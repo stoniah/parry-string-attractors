@@ -7,7 +7,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ExactLength.check import literal
-from ExactLength.explicit import ExplicitIndex, _contexts, _split
+from ExactLength.explicit import ExplicitIndex, _contexts
+from ExactLength.stars import _plan
 from Transversals.basis_check import words
 
 
@@ -91,7 +92,8 @@ def main(extended):
         sigma = rng.randrange(2, 10)
         d = rng.randrange(1, 11)
         docs = [tuple(rng.randrange(sigma) for _ in range(rng.randrange(16))) for _ in range(d)]
-        check(docs, [[0], list(range(d)), rng.sample(range(d), rng.randrange(1, d+1))])
+        _, s = check(docs, [[0], list(range(d)), rng.sample(range(d), rng.randrange(1, d+1))])
+        splits += s
     # Make the intersection large enough for the split route. Repeated
     # separator *letters* also exercise nonempty centers and exceptions.
     for _ in range(250 if extended else 25):
@@ -105,11 +107,15 @@ def main(extended):
     assert splits
     print('split centers', splits)
     for l, r, q in product(range(1, 8), range(1, 8), range(11)):
-        for holes in (0, 3, 10, 87, 1241):
-            u = _split(l, r, q, holes)
-            got = holes if u is None else l*2**(q-u)+r*2**u
-            if q:
-                assert got == min([holes]+[l*2**(q-i)+r*2**i for i in range(q+1)])
+        cost, j, h, k = _plan(l, r, q)
+        assert 4*j+h+k == q
+        assert cost == (l*2**k+r*2**h)*3**j
+        assert cost <= min(l*2**(q-i)+r*2**i for i in range(q+1))
+    # len(range(...)) has a signed-size limit, but the count need not.
+    from itertools import islice
+    idx = ExplicitIndex([()]*512, range(512), extra=512**7)
+    assert idx.count() == idx.count(1) == 512**7
+    assert list(islice(idx.report(1), 2)) == [(0,), (1,)]
     # Very long targets without building a document bit vector.
     d = 10000 if extended else 300
     a = (0, 1, 2, 0, 2, 0, 1)

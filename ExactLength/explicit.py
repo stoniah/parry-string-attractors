@@ -1,6 +1,6 @@
 """An exact MAW or EBF membership target on explicit documents.
 
-See explicit.md. Input letters are dense starting at 0. No packed vector
+See explicit.md and stars.md. Input letters are dense starting at 0. No packed vector
 over the documents is needed. The output middle refers to one positive text.
 """
 from dataclasses import dataclass
@@ -8,6 +8,7 @@ from itertools import groupby
 
 from ExactLength.index import _Ranges
 from ExactLength.target import _subsets
+from ExactLength.stars import Shared, digit_lists, plan_rows
 from Transversals.basis import _buckets, _suffix_array
 
 
@@ -123,16 +124,31 @@ def _radix(items, size, fields):
     return items
 
 
-def _split(left, right, q, holes):
-    """Best worst-case copy bound, capped by the direct cost."""
-    if not q or q > 2*holes.bit_length():
-        return None
-    best, choice = holes, None
-    for u in range(q+1):
-        cost = (left << (q-u))+(right << u)
-        if cost < best:
-            best, choice = cost, u
-    return choice
+def _sorted_events(events, n):
+    # The tile code may exceed n, but is smaller than (n+1)^3.
+    base = n+1
+    for j in (5, 4):
+        events = _buckets(events, lambda row: row[j]+1, n+2)
+    power = 1
+    last = max((row[3] for row in events), default=0)
+    while power <= last:
+        events = _buckets(events, lambda row: row[3]//power % base, base)
+        power *= base
+    return _radix(events, n, 3)
+
+
+def _direct(rows, cells, workspace):
+    slots, _, seen = workspace
+    for aa, bb, pairs in rows:
+        for a, b in pairs:
+            slots[a].append(b)
+        for a in aa:
+            for b in slots[a]:
+                seen[b] = 1
+            cells[a].extend((b, -1) for b in bb if not seen[b])
+            for b in slots[a]:
+                seen[b] = 0
+            slots[a].clear()
 
 
 class ExplicitIndex:
@@ -159,7 +175,7 @@ class ExplicitIndex:
             raise ValueError('expected dense letters starting at zero')
         self.table = [[] for _ in range(len(docs[self.pivot])+3)]
         self.counts = [0]*len(self.table)
-        self.direct = self.split = 0
+        self.direct = self.split = self.mixed = self.tiled = 0
         centers = _contexts(docs, sigma)
         anchor = [None]*n
         for x, rows in enumerate(centers):
@@ -194,14 +210,14 @@ class ExplicitIndex:
             self.table[1] = [singles]
             if extra and p == len(docs):
                 self.table[1].append(range(sigma, sigma+extra))
-            self.counts[1] = sum(map(len, self.table[1]))
+            self.counts[1] = len(singles) + (extra if p == len(docs) else 0)
             events = self._events(centers, required, p, sigma)
             rank = [0]*sigma
-            for (x, _, _), group in groupby(_radix(events, n, 5), lambda t: t[:3]):
+            for (x, _, _, _), group in groupby(_sorted_events(events, n), lambda t: t[:4]):
                 cols = []
                 letter = -1
                 lo = 0
-                for _, _, _, a, b in group:
+                for _, _, _, _, a, b in group:
                     if a == -1:
                         rank[b] = len(cols)
                         cols.append(b)
@@ -226,6 +242,8 @@ class ExplicitIndex:
         lp, rp, lm, rm = ([0]*sigma for _ in range(4))
         cells = [[] for _ in range(sigma)]
         values = [None]*sigma
+        workspace = ([[] for _ in range(sigma)], [0]*sigma, [0]*sigma)
+        shared = Shared(len(centers))
         events = []
         self._exceptions = []
         for x, records in enumerate(centers):
@@ -244,7 +262,6 @@ class ExplicitIndex:
                 return [(a, b) for a, b in row.pairs if lp[a] == rp[b] == p]
 
             neg = []
-            holes = 0
             for row in records:
                 if required[row.doc]:
                     continue
@@ -253,63 +270,62 @@ class ExplicitIndex:
                 pairs = relevant(row)
                 missing = len(aa)*len(bb)-len(pairs)
                 if missing:
-                    holes += missing
                     neg.append((aa, bb, pairs))
-            q = len(neg)
-            u = _split(len(left), len(right), q, holes)
+            folded, direct, plan = plan_rows(neg, len(left), len(right), workspace)
+            j, u, v = plan
+            self.direct += int(not folded)
+            self.split += int(bool(folded))
+            self.mixed += int(bool(folded and direct))
+            self.tiled += int(j > 0)
+
+            # Positive occurrences and direct vetoes both force rejection.
+            _direct(direct, cells, workspace)
             for row in pos:
                 for a, b in relevant(row):
-                    cells[a].append((b, 1 if u is None else -1))
+                    cells[a].append((b, -1))
             for row in pos:
                 for a in row.left:
                     lp[a] = 0
                 for b in row.right:
                     rp[b] = 0
-            if u is None:
-                self.direct += 1
-                # One penalty per negative MAW, by signed cancellation.
-                for aa, bb, pairs in neg:
-                    for a in aa:
-                        cells[a].extend((b, 1) for b in bb)
-                    for a, b in pairs:
-                        cells[a].append((b, -1))
-                u, h, k = 0, 0, 0
-            else:
-                self.split += 1
-                h, k = (1 << u)-1, (1 << (q-u))-1
-                for i, (aa, bb, pairs) in enumerate(neg):
-                    bit = 1 << i
-                    for a in aa:
-                        lm[a] |= bit
-                    for b in bb:
-                        rm[b] |= bit
-                    for a, b in pairs:
-                        cells[a].append((b, bit))
+            for i, (aa, bb, pairs) in enumerate(folded):
+                bit = 1 << i
+                for a in aa:
+                    lm[a] |= bit
+                for b in bb:
+                    rm[b] |= bit
+                for a, b in pairs:
+                    cells[a].append((b, bit))
 
-            # -1 is the column or row header in the corresponding field.
+            # Split the low u+v bits. The other 4j bits use digit lists.
+            h = (1 << u)-1
+            k = (1 << v)-1
+            shift = u+v
             for b in right:
-                for s in _subsets(h & ~rm[b]):
-                    events.append((x, s, rm[b] >> u, -1, b))
+                col = rm[b]
+                for code in digit_lists(col >> shift, j, True):
+                    for z in _subsets(h & ~col):
+                        events.append((x, z, (col >> u) & k, code, -1, b))
             for a in left:
-                for t in _subsets(k & ~(lm[a] >> u)):
-                    events.append((x, lm[a] & h, t, a, -1))
+                row = lm[a]
+                for code in digit_lists(row >> shift, j, False):
+                    for t in _subsets(k & ~(row >> u)):
+                        events.append((x, row & h, t, code, a, -1))
                 touched = []
                 for b, value in cells[a]:
                     if values[b] is None:
                         touched.append(b)
                         values[b] = 0
-                    if k or h:
-                        # -1 overrides all negative masks for positive occurrence.
-                        values[b] |= value
-                    else:
-                        values[b] += value
+                    values[b] |= value
                 for b in touched:
-                    overlap = lm[a] & rm[b]
+                    col = rm[b]
+                    overlap = row & col
                     if overlap:
                         if values[b] == overlap:
                             self._exceptions.append((x, a, b))
                     elif values[b]:
-                        events.append((x, lm[a] & h, rm[b] >> u, a, b))
+                        code = shared.common(row >> shift, col >> shift, j)
+                        events.append((x, row & h, (col >> u) & k, code, a, b))
                     values[b] = None
                 cells[a].clear()
                 lm[a] = 0

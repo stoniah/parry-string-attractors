@@ -4,7 +4,11 @@
 
 [Okabe et al., Problem 1 and §7](https://arxiv.org/pdf/2307.01967#page=12) ask for an output-sensitive algorithm on a collection of strings with a prescribed membership vector, including when there are more than logarithmically many strings. The [known conditional barrier](masks.md) concerns unrestricted vectors. Here is a positive result for a range of vectors that includes the intersection of **all** the MAW sets with no restriction on the number of documents. It also gives an adaptive algorithm for general vectors.
 
-## Result
+**31 December update.** [The revised theorem](stars.md) gives deterministic $O(N+(m+1)1.2^r)$ time and space using Ye's partition theorem. The implementation uses $O(N+(m+1)3^{r/4})$ and a stronger local bound via vertex covers. It also repairs an overflow when counting a very large interval of missing symbols. The proof below preserves the earlier split algorithm for comparison, including its original selection criterion. The local tables and length queries still apply.
+
+**Attribution.** [SPIRE 2018, Theorems 3, 6 and 10](https://kclpure.kcl.ac.uk/portal/files/99484331/extended_special_factors.pdf#page=5) already provides the principal single-text ingredients and a two-text intersection formula. Treat the all-positive and EBF cases as direct extensions. See the [referee report](../Audit2026/explicit.md).
+
+## Original result
 
 Let $P$ be the nonempty set of positive documents, $p=|P|$, and $r$ the number of other documents. A word qualifies if it is a minimal absent word (MAW) in every positive and is **not a MAW** in any negative. In particular a negative document may lack the word nonminimally. Put $N=\sum_i(1+|T_i|)$ and $m=\min_{i\in P}|T_i|$. Empty and identical documents are allowed. Specify $P$ at construction.
 
@@ -20,7 +24,7 @@ Count answers in constant time, or report the $z$ answers in $O(1+z)$ time and $
 
 **EBF variant.** For extended bispecial factors (EBFs), the same query bounds hold with $O(N)$ preprocessing and space for **every** prescribed membership vector with a positive bit.
 
-Use a word RAM with polynomial integer alphabet, addresses and positions fitting a word and constant-word arithmetic on polynomial counts. Alphabet compression by radix sorting takes linear time for fixed polynomial degree. The code expects observed symbols numbered densely from zero. It can also name an interval of extra letters missing from all documents. The exponential expression is an upper bound. The algorithm never constructs a mask as long as an arbitrarily large document list.
+Use a word RAM with polynomial integer alphabet, addresses and positions fitting a word and constant-word arithmetic on polynomial counts. Alphabet compression by radix sorting takes linear time for fixed polynomial degree. The code expects observed symbols numbered densely from zero. It can also name an interval of extra letters missing from all documents. For an original universe of consecutive integers keep an inverse map for the observed codes and the nonempty gaps in sorted observed order, at most one more gap than observed codes. Charge for reading any separately supplied alphabet. The exponential expression is an upper bound. The algorithm never constructs a mask as long as an arbitrarily large document list.
 
 ## Local tables of total linear size
 

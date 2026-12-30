@@ -54,6 +54,9 @@ python3 -B PeriodDoubling/flank_check.py
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Interaction.lean
 python3 -B PeriodDoubling/interaction.py
 lake env lean -t0 -DwarningAsError=true BBWTAudit.lean
+lake env lean -t0 -DwarningAsError=true Audit2026/ProofBridge.lean
+lake env lean -t0 -DwarningAsError=true BBWT/Jump.lean
+python3 -B Audit2026/jump_check.py
 python3 -B BBWT/verify_linear.py --max-length 7 --local-length 8 --random 100
 python3 -B BBWT/stress.py
 mkdir -p .lake/build/lib/lean/BBWT/notes

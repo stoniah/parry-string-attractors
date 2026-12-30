@@ -35,7 +35,10 @@ python3 -B ExactLength/collection_check.py
 python3 -B ExactLength/masks_check.py
 python3 -B ExactLength/explicit_check.py
 python3 -B ExactLength/join_check.py
-lake env lean -t0 -DwarningAsError=true ExactLength/Contexts.lean
+python3 -B ExactLength/product_check.py
+mkdir -p .lake/build/lib/lean/ExactLength
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/ExactLength/Contexts.olean ExactLength/Contexts.lean
+lake env lean -t0 -DwarningAsError=true ExactLength/Product.lean
 lake env lean -t0 -DwarningAsError=true ExactLength/Orthogonal.lean
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean

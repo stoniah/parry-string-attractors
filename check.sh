@@ -56,7 +56,10 @@ python3 -B PeriodDoubling/interaction.py
 lake env lean -t0 -DwarningAsError=true BBWTAudit.lean
 python3 -B BBWT/verify_linear.py --max-length 7 --local-length 8 --random 100
 python3 -B BBWT/stress.py
-lake env lean -t0 -DwarningAsError=true BBWT/notes/Descent.lean
+mkdir -p .lake/build/lib/lean/BBWT/notes
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/BBWT/notes/Descent.olean BBWT/notes/Descent.lean
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Five.lean
+python3 -B BBWT/notes/four_cross.py
 python3 -B BBWT/notes/descent.py
 python3 -B BBWT/notes/period.py
 python3 -B BBWT/notes/check_period.py
@@ -65,3 +68,5 @@ python3 -B BBWT/notes/check_logic.py
 python3 -B BBWT/notes/three_lower.py
 python3 -B BBWT/notes/check_affine.py
 python3 -B BBWT/notes/four_finite.py --quick
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Collisions.lean
+python3 -B BBWT/notes/collisions.py

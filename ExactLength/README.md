@@ -2,6 +2,8 @@
 
 30 December 2026 · [Reference index](index.py) · [Independent checks](check.py) · [Research log](../research/log/2026-12-30.md#1714-utc05--exact-length-queries-and-occurrence-counts)
 
+**Follow-up.** The [joint graph construction](collection.md) builds the index directly from compressed input and handles symmetric differences for a fixed number of documents. The literal builder below remains available as a reference.
+
 **Question.** Inenaga, Mieno, Arimura, Funakoshi and Fujishige give output-sensitive queries on either side of a length threshold in [Theorem 4 of their IWOCA 2024 paper](https://arxiv.org/pdf/2402.18090#page=9). Their [first future-work question](https://arxiv.org/pdf/2402.18090#page=11) asks for length *exactly* $\ell>1$ in the same space. Here is a proposed solution.
 
 **Theorem.** A finite word $S$ admits an index of $O(1+e_{\min})$ words reporting either all minimal absent words or all extended bispecial factors of a supplied length $\ell\ge2$ in $O(1+\mathrm{output})$ worst-case time and $O(1)$ query workspace. Here $e_{\min}=\min(e_r,e_l)$ is the smaller CDAWG edge count of $S$ and its reversal. We use a word RAM with word-sized text positions. Each result is one constant-size descriptor, with no duplicates.

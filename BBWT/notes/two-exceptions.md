@@ -11,7 +11,7 @@ Fix $k\ge 1$ copies of a letter $p$ and two exceptional letters $x\le y$ with $p
 | $p<x<y$ | 1 for $k\le 2$, otherwise 2 |
 | $x<p<y$ | 1 for $k=1$, otherwise 2 |
 
-This treats a special case of the forward question in [Zheng, Section 7](https://doi.org/10.5281/zenodo.25117531). For $x<p<y$, [Shen, proof of Theorem 4(a)](https://github.com/huberyshen1/bbwt-reachability/blob/1ce64b75276779de5cc824f6cdb5d9a98160c55e/en/manuscript.md#L256-L275) gives inverse formulas that also imply the corresponding one-step relation below. Shen's Section 6.3 counts individual shifts as steps. The diameter here counts only BBWT calls.
+This treats a special case of the forward question in [Zheng, Section 7](https://doi.org/10.5281/zenodo.25117531). For $x<p<y$, [Shen, proof of Theorem 4(a)](https://github.com/huberyshen1/bbwt-reachability/blob/1ce64b75276779de5cc824f6cdb5d9a98160c55e/en/manuscript.md#L256-L275) gives inverse formulas that immediately imply the one-step relation and diameter below. We include the direct calculation for completeness. The projection in part (b) also reduces the equal-low-letter case to the distinct-low-letter case. See the [audit](../../Audit2026/sparse.md). Shen's Section 6.3 counts individual shifts as steps. The diameter here counts only BBWT calls.
 
 ## Encoding
 

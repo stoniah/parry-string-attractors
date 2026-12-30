@@ -71,6 +71,8 @@ python3 -B BBWT/notes/two_exceptions.py 32
 python3 -B BBWT/notes/check_logic.py
 python3 -B BBWT/notes/three_lower.py
 python3 -B BBWT/notes/check_affine.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Sparse.lean
+python3 -B BBWT/notes/diameter_check.py
 python3 -B BBWT/notes/four_finite.py --quick
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Collisions.lean
 python3 -B BBWT/notes/collisions.py

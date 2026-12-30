@@ -20,7 +20,7 @@ $$
 
 In particular the diameter can decrease as the multiplicity increases. At $k=21$ exactly one of the $506^2$ ordered pairs needs four calls.
 
-**Theorem 2.** For $k\ge1$ copies of any letter $p$ together with three other letters different from $p$, which may coincide with each other, **five** calls always suffice. **Four** suffice in nine of the twelve order types, including every case with exceptions on both sides of $p$. Four is sharp over that last group. Whether five is ever necessary remains open here.
+**Theorem 2.** For $k\ge1$ copies of any letter $p$ together with three other letters different from $p$, which may coincide with each other, **five** calls always suffice. **Four** suffice in nine of the twelve order types, including every case with exceptions on both sides of $p$. Four is sharp over that last group. The [subsequent proof](sharp.md) rules out five in the remaining types.
 
 Each row uses consecutive letter ranks. The exceptions in column two specify a multiset. The proof checks every ordering of its letters.
 
@@ -94,6 +94,8 @@ For the universal-center rows, there is only one canonical exceptional order. We
 In these coverage checks the procedure can omit expensive parts of a covering set. Such omissions only enlarge the remainder. Each successful check requires an empty remainder.
 
 ### Lower bound from multiplicity 42 onward
+
+The [parity theorem](parity.md) now gives a separate hand proof for these pairs, including a four-step path.
 
 Write $k=3m+r$ with $0\le r\le2$. Consider
 

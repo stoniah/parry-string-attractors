@@ -4,7 +4,7 @@ Research draft, 30 December 2026. [Symbolic checker](sharp.py) · [Finite enumer
 
 Count forward applications of the bijective Burrows–Wheeler transform on words over a totally ordered alphabet. Allow cyclic rotations for free at any stage. For each fixed content, take the maximum shortest distance over **ordered pairs** of its rotation classes.
 
-**Theorem.** Choose $k\ge1$ copies of one letter $p$ and three exceptional letters different from $p$, allowing repetitions among the exceptions. Four calls always suffice. More precisely, the maximum $M(k)$ of these diameters over all choices of letters is
+**Theorem.** Choose $k\ge1$ copies of one letter $p$ and three exceptional letters different from $p$, allowing repetitions among the exceptions. Four calls always suffice. More precisely, the maximum $M(k)$ of these diameters over all twelve order types (equivalently over a fixed alphabet of at least four letters) is
 
 $$
 M(k)=\begin{cases}
@@ -15,6 +15,8 @@ M(k)=\begin{cases}
 $$
 
 The content $a b^k c d$ with $a<b<c<d$ attains this maximum for **every** $k$. The diameter can drop as the repeated letter becomes more frequent. This is a worst-case formula. Individual contents can have smaller diameters, even zero.
+
+**31 December update.** [Audit and priority](../../Audit2026/sparse.md) · [Parity law](parity.md). A direct calculation now gives an infinite family with exact distance alternating between three and four, including a positive fraction at four. The all-pairs upper bound below still uses symbolic verification.
 
 ## Proof structure
 

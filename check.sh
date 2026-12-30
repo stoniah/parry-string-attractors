@@ -18,6 +18,8 @@ python3 -B Sturmian/tight.py
 lake env lean -t0 -DwarningAsError=true Sturmian/Partners.lean
 python3 -B Sturmian/partner_check.py
 python3 -B Sturmian/extrema.py
+lake env lean -t0 -DwarningAsError=true Transversals/Coverage.lean
+python3 -B Transversals/check.py
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean
 python3 -B PeriodDoubling/check.py

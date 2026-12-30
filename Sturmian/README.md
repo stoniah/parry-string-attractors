@@ -25,6 +25,8 @@ assert standard([1]*12).count == 544
 
 Intervals supplied to the program are zero-based and half-open. Output positions are one-based relative to the interval, zero mark first. Selection indices start at zero. The program assumes the stated input class. It is not a recognition algorithm.
 
+Further results include [eleven possible partner graphs and constant-delay enumeration](partners.md), a [product formula on complete standard words](complete.md) and [sharp maximum counts](extrema.md).
+
 ## 1. Decompose at the ones
 
 Exchange the two letters if necessary to avoid `11`. By balance, a Sturmian factor cannot contain both `00` and `11`. Write the word as

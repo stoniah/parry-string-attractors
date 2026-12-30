@@ -1,0 +1,6 @@
+name = "parry"
+version = "1.0.0"
+defaultTargets = ["TwoMarks"]
+
+[[lean_lib]]
+name = "TwoMarks"

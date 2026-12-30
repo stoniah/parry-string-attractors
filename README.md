@@ -1,0 +1,60 @@
+# String attractors for every prefix of a binary non-simple Parry word
+
+[Mathematical note](two-marks.md) · [Lean proof](TwoMarks.lean) · [Axiom audit](Audit.lean) · [Finite tests](verify.py)
+
+A **string attractor** marks positions in a finite word so that every distinct nonempty substring has at least one occurrence crossing a mark. How many marks are needed as the word grows?
+
+Start with $0$ and repeatedly replace $0$ by $0^p1$ and $1$ by $0^q1$, where $p>q\ge 1$ are integers. For the resulting infinite word $x$, **one mark suffices through length $p$, and exactly two are needed for every longer prefix**.
+
+For example, when $p=3$ and $q=1$, the word begins with `00010001000101`. Positions 5 and 12 work for every prefix of length 14 through 23. Positions 2 and 14 work for lengths 23 through 47. Both pairs work at length 23. Positions are counted from one.
+
+The [construction](two-marks.md#1-construction-and-example) gives optimal positions for every length and extends to parameters that vary from level to level. The conclusion depends on taking prefixes. An internal substring of the same example needs three marks.
+
+**Research status** · This note and its Lean formalization were developed with OpenAI Codex. The results have not undergone independent peer review. The case $p=q+1$ and the sizes at complete substitution iterates were already known. The [literature review](#literature-and-priority) explains which extensions may be new. Priority remains open to correction.
+
+## Reproducibility
+
+Use Lean 4.19.0, pinned in `lean-toolchain`, and Python 3.11. The proof imports only Lean's standard library. The finite checks use only the Python standard library. From the repository root run
+
+```sh
+sh check.sh
+```
+
+This [script](check.sh) checks the proof with warnings treated as errors, builds the project, prints the theorem statements and axiom dependencies, and runs an independent enumeration. Two labelled negative controls deliberately test pairs just outside their valid intervals. A successful run ends with `All checks passed`.
+
+## What was checked
+
+The Lean namespace is `Parry`. In the mathematical note levels start at 1. In Lean `a c n`, `b c n`, `e c n`, `T c n`, `c.p n` and `c.q n` refer to level $n+1$. The lengths `L c n` and `M c n` retain the paper's indexing.
+
+| Lean declaration | Meaning |
+|---|---|
+| `Same`, `Hit`, `Attractor` | Each occurrence of a nonempty factor has an equal occurrence in the same prefix meeting a mark. A zero-based offset $r$ and length $k$ cover one-based marks $r<z\le r+k$. |
+| `Minimum` | There is a list of the stated length and no shorter list works. Duplicate marks cannot improve a minimum, since removing a duplicate leaves every witness available. The pairs constructed here have distinct positions. |
+| `literalBlocks`, `limitPrefix` | The indexed word model agrees with actual lists of letters obtained by composing the indicated substitutions. Every finite block is a prefix of the stream. |
+| `parryLimit`, `Lbig` | Ordinary iteration of a single substitution gives the same prefixes. Iteration $i$ has length greater than $i$, so the fallback in the optional list lookup in the next theorem is never used. |
+| `substitutionTheorem` | Direct statement for literal iteration of $0\mapsto0^p1$ and $1\mapsto0^q1$. |
+| `allPrefixes` | Minimum for every positive length, even when the parameters vary by level in the stated recursion. |
+| `earlyPair`, `latePair` | Explicit attractors throughout the two intervals, including all permitted extra shifts. |
+| `earlyFails`, `lateFails`, `onlyOverlap` | For levels at least two the two specified pairs work simultaneously in the level only at $T_n$. |
+
+Lean accepted the listed results. The axiom report contains only standard Lean principles drawn from `propext`, `Classical.choice` and `Quot.sound`. There are no proof placeholders or project axioms. The operation count in the note, the literature review and the extra finite scope examples are outside the universal Lean proof.
+
+## What changed after trying to break the proof
+
+1. **Suffix inheritance needed a second argument.** A suffix of the previous block is not automatically a suffix of the current one. The revised proof maintains both suffixes simultaneously. The formal lemma `suffixMatch` proves equality of the required positions using periods and the two final letters.
+2. **The very first level needs a qualification.** The common suffix is empty there. The two windows exclude the positions immediately to their left. The base case handles this separately.
+3. **The first-range argument is shorter.** At the previous level the first pair covers the entire prefix through $a_n-1$. Shift its witness by one or by $p_n-1$ copies of the previous block, according to which mark it meets. This avoids reasoning about all possible occurrences at the right boundary.
+4. **Sharpness belongs to the two displayed pairs.** At $p=3,q=1$, the pair $\lbrace 6,14\rbrace$ covers lengths 22, 23 and 24. A universal requirement to move a mark at length 23 would be false.
+5. **The prefix restriction matters.** A 15-letter internal factor in the same example has minimum three. The disjoint witnesses and a matching upper bound are in the note and in `verify.py`.
+
+## Literature and priority
+
+**Review dated 30 December 2026.** The search found no earlier proof of the all-prefix result for $p\ge q+2$, the extension to varying parameter pairs or the exact boundary for the displayed choices. The search was necessarily incomplete. References to earlier or related results are welcome.
+
+* Dvořáková and Moravcová, [Attractors of sequences coding β-integers](https://doi.org/10.46298/dmtcs.16852), [journal PDF, pp. 24–28](https://dmtcs.episciences.org/en/articles/16852/download#page=24). Definition 37 gives this family. Remark 39 identifies the already known Sturmian case $p=q+1$. Theorem 42 gives the first pair at complete iterates. Section 6 identifies the partial scope of the non-simple result. The paper also treats all prefixes of **simple** Parry words, which use a different last-letter substitution. The journal [records](https://dmtcs.episciences.org/en/articles/16852) acceptance on 28 October and online publication on 24 November 2026. A [preprint](https://arxiv.org/abs/2511.00650) appeared in 2025.
+* Gheeraert, Romana and Stipulanti, [String attractors of some simple-Parry automatic sequences](https://arxiv.org/abs/2302.13647). Their Conjecture 42 concerns a different family. In the binary case its last letter maps to a string of zeros. The present note's last letter maps to zeros followed by a one.
+* Dvořáková, [String attractors of episturmian sequences](https://www.sciencedirect.com/science/article/pii/S0304397523006540). The binary Sturmian overlap is substantial and already covered, even for factors. For $p\ge q+2$ one sees both $0^{q+2}$ and $10^q1$ in the fixed point. They have the same length and their one-counts differ by two, violating Sturmian balance.
+* Restivo, Romana and Sciortino, [String Attractors and Infinite Words](https://arxiv.org/pdf/2206.00376#page=6), Theorems 2 and 5, and Cassaigne et al., [New string attractor-based complexities for infinite words](https://www.sciencedirect.com/science/article/pii/S009731652400075X). General boundedness results for linearly recurrent or primitive morphic sequences leave the exact minimum and matching positions to be determined. Both images contain both letters here, so the constant-parameter morphism is primitive.
+* Schaeffer and Shallit, [String Attractors for Automatic Sequences](https://arxiv.org/abs/2012.06840), address the period-doubling example and other automatic sequences. The [bi-infinite setting](https://arxiv.org/abs/2403.13449) asks about one set of marks on a two-sided word. In this problem the marks may change with the prefix length.
+
+**Search scope.** Web and arXiv full-text searches included binary non-simple Parry words, β-integers, prefix attractor profiles, size-two attractors, varying substitutions and S-adic words. The review also covered author and thesis searches, Crossref publication metadata, OpenAlex title and text queries, and the [OpenAlex forward citations](https://api.openalex.org/works?filter=cites:W4415938433) for the paper. The three records returned concerned [alternate bases](https://arxiv.org/abs/2603.17819), [codings of B-integers](https://www.mdpi.com/2073-8994/18/3/538), and [critical exponents for simple Parry numbers](https://arxiv.org/abs/2612.03610). Screening these records and available abstracts or text did not reveal the all-prefix result. Semantic Scholar's API denied the request. Recent, differently named or unpublished work may be absent from these indexes. No authors were contacted.

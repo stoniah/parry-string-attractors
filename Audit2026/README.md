@@ -4,6 +4,8 @@
 
 **31 December follow-up.** [BBWT rotations and substring queries](rotations.md) · [Reproduction and prior work](rotation-evidence.md)
 
+[BW-distance, breakpoints and many edits](sensitivity.md) · [Sensitivity sources and tests](sensitivity-evidence.md)
+
 ## 1. What survives
 
 **Revise and narrow the originality claim.** I would defend the joint maintenance theorem in the [revised manuscript](../DynamicBWT/README.md) as a deterministic data structure existence result, conditional on the published suffix array primitive. I found an empty-input defect, a batch encoding loophole and a gap in the explanation of the external interface. None changes the headline exponent after the repairs below. There is no measured sublinear implementation here. The reviews involved separate model instances, not outside peer review.

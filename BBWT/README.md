@@ -11,6 +11,8 @@ Let $B$ be the bijective Burrows–Wheeler transform, $I=B^{-1}$ and $R$ a one-p
 * The dependence on $n-k$ is optimal up to constants in the worst case when $n-k\ge 2$. Take all letters above the minimum to be distinct. The note gives the counting argument.
 * Using only $B$ and $R$, two words are mutually reachable exactly when they are anagrams. Substituting forward powers for inverse steps can be expensive. The linear bound concerns two-way cost.
 
+See the [follow-up results](notes/README.md) on two-step descent, restricted forward diameter and definability of bounded paths.
+
 ## The proof in brief
 
 Rotate to put a minimum first. Suppose the current word is $avS$, where $S$ is the length-$t$ suffix of the sorted target. Start with $t=0$. Let $x>a$ be the next letter to place immediately to the left of $S$. Write $T=xS$.

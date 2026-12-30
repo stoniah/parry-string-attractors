@@ -9,3 +9,9 @@ python3 -B verify.py
 lake env lean -t0 -DwarningAsError=true BBWTAudit.lean
 python3 -B BBWT/verify_linear.py --max-length 7 --local-length 8 --random 100
 python3 -B BBWT/stress.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Descent.lean
+python3 -B BBWT/notes/descent.py
+python3 -B BBWT/notes/period.py
+python3 -B BBWT/notes/check_period.py
+python3 -B BBWT/notes/two_exceptions.py 32
+python3 -B BBWT/notes/check_logic.py

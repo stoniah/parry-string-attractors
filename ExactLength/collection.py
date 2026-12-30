@@ -3,7 +3,6 @@
 Build directly from edges (initial, destination, length) of the padded
 collection. See collection.md. No text or suffix-link input is required.
 """
-from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -49,9 +48,31 @@ def _prefix_tree(g):
     return parent, level, child, order
 
 
+def _sink_documents(g, docs, sigma, reverse):
+    """Scan sink blocks in text order. Each non-marker block is monochrome."""
+    high = {g.depth[u]+t: (u, b, t) for u, b, t in g.inc[-1]}
+    sizes = [0]*docs
+    colors = {}
+    cursor, doc = g.n, -1
+    while cursor:
+        u, b, t = high[cursor]
+        width = g.depth[u]-g.minimum[u]+1
+        if not u and b >= sigma:
+            doc += 1
+        else:
+            assert 0 <= doc < docs
+            index = docs-1-doc if reverse else doc
+            colors[u, b] = 1 << index
+            sizes[index] += width
+        cursor -= width
+    assert doc == docs
+    return tuple(sizes), colors
+
+
 class CollectionIndex:
-    def __init__(self, edges, lengths, *, reverse=False, extra=0, target=None):
-        """Lengths are in original order. Reverse the entire joined text if
+    def __init__(self, edges, lengths=None, *, documents=None, reverse=False, extra=0, target=None):
+        """Supply the document count or the lengths in original order.
+        Lengths are recovered as self.lengths. Reverse the entire joined text if
         reverse=True. The real alphabet is dense before all separator codes.
         Optionally include extra letters absent from the entire collection.
         With a nonzero target, only MAWs with that mask are indexed.
@@ -71,35 +92,28 @@ class CollectionIndex:
         sink = len(edges)-1
         self.n = g.n-2
         self.reverse = reverse
-        docs = len(lengths)
+        docs = len(lengths) if documents is None and lengths is not None else documents
+        if not docs or docs < 1 or docs >= g.sigma or extra < 0:
+            raise ValueError('incompatible document count, alphabet or padding')
         self.full = (1 << docs)-1
         sigma = g.sigma-docs-1
         if target is not None and not 1 <= target <= self.full:
             raise ValueError('invalid MAW mask')
-        boundaries = [0]
-        for n in (reversed(lengths) if reverse else lengths):
-            boundaries.append(boundaries[-1]+n+1)
-        if not docs or sigma < 0 or boundaries[-1] != g.n-1 or extra < 0:
-            raise ValueError('incompatible document lengths, alphabet or padding')
+        self.lengths, ending = _sink_documents(g, docs, sigma, reverse)
+        if lengths is not None and tuple(lengths) != self.lengths:
+            raise ValueError('document lengths disagree with the sink partition')
 
-        def doc(position):
-            i = bisect_right(boundaries, position)-1
-            assert boundaries[i] < position < boundaries[i+1]
-            return 1 << (docs-1-i if reverse else i)
-
-        # A sink edge forces the remainder of the word. At an internal node
-        # a boundary edge identifies a document by its preceding position.
         colors = [0]*sink
         rights = [{} for _ in range(sink)]
         for u in reversed(range(sink)):
             for b, v, size in edges[u]:
                 if b < sigma:
-                    m = colors[v] if v != sink else doc(g.n-size)
+                    m = colors[v] if v != sink else ending[u, b]
                     rights[u][b] = m
                     colors[u] |= m
                 elif u:
                     assert v == sink
-                    colors[u] |= doc(g.n-size-1)
+                    colors[u] |= ending[u, b]
 
         # Store only productive batches, keyed by problem, mask and length.
         self.table = defaultdict(dict)

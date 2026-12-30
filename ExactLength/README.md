@@ -2,7 +2,7 @@
 
 30 December 2026 · [Reference index](index.py) · [Independent checks](check.py) · [Research log](../research/log/2026-12-30.md#1714-utc05--exact-length-queries-and-occurrence-counts)
 
-**Follow-up.** The [joint graph construction](collection.md) builds the index directly from compressed input and handles symmetric differences for a fixed number of documents. The literal builder below remains available as a reference.
+**Follow-up.** The [joint graph construction](collection.md) builds the index directly from compressed input and handles symmetric differences for a fixed number of documents. See also the [explicit-input algorithm](explicit.md) for arbitrarily many positive documents and the [separation between separate and joint graph sizes](join.md). The literal builder below remains available as a reference.
 
 **Question.** Inenaga, Mieno, Arimura, Funakoshi and Fujishige give output-sensitive queries on either side of a length threshold in [Theorem 4 of their IWOCA 2024 paper](https://arxiv.org/pdf/2402.18090#page=9). Their [first future-work question](https://arxiv.org/pdf/2402.18090#page=11) asks for length *exactly* $\ell>1$ in the same space. Here is a proposed solution.
 

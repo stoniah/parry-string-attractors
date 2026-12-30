@@ -42,7 +42,8 @@ def check(docs, rng, extra=0):
         edges, _ = graph(text[::-1] if reverse else text, lengths=True)
         for row in edges:
             rng.shuffle(row)
-        idx = CollectionIndex(edges, list(map(len, docs)), reverse=reverse, extra=extra)
+        idx = CollectionIndex(edges, documents=len(docs), reverse=reverse, extra=extra)
+        assert idx.lengths == tuple(map(len, docs))
         assert set(idx.counts) == set(expected), (docs, reverse, idx.counts, expected)
         for (mode, mask, length), want in expected.items():
             items = idx.report(mask, length, absent=mode)
@@ -66,7 +67,8 @@ def large():
         scale = 1 << h
         n = 3*scale-1
         edges = padded((0, 1, 2, 1, 0), h)
-        idx = CollectionIndex(edges, [n, n])
+        idx = CollectionIndex(edges, documents=2)
+        assert idx.lengths == (n, n)
         # The distinguishing words have opposite endpoints and a
         # shared middle equal to one copy of the Zimin padding.
         assert idx.count(1, 2) == idx.count(2, 2) == 0
@@ -102,7 +104,8 @@ def variable(rng, trials):
         reverse = bool(rng.randrange(2))
         edges, _ = graph(text[::-1] if reverse else text, lengths=True)
         for target in {1, (1 << size)-1, rng.choice(list(masks.values())), rng.randrange(1, 1 << size)}:
-            idx = CollectionIndex(edges, list(map(len, docs)), target=target, reverse=reverse)
+            idx = CollectionIndex(edges, documents=size, target=target, reverse=reverse)
+            assert idx.lengths == tuple(map(len, docs))
             want = sorted(w for w, m in masks.items() if m == target)
             got = [x if len(x) == 1 else (x[0],)+text[x[1]:x[2]]+(x[3],) for x in idx.report(target)]
             assert sorted(got) == want and len(want) == idx.count(target)

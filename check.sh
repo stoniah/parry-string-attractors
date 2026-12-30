@@ -33,6 +33,9 @@ python3 -B Transversals/containment_check.py
 python3 -B ExactLength/check.py
 python3 -B ExactLength/collection_check.py
 python3 -B ExactLength/masks_check.py
+python3 -B ExactLength/explicit_check.py
+python3 -B ExactLength/join_check.py
+lake env lean -t0 -DwarningAsError=true ExactLength/Contexts.lean
 lake env lean -t0 -DwarningAsError=true ExactLength/Orthogonal.lean
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean

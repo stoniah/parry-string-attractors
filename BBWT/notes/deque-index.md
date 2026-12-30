@@ -2,6 +2,8 @@
 
 30 December 2026 · [Implementation](deque_index.py) · [Independent checks](deque_check.py) · [Lean lemmas](DequeIndex.lean) · [Dated log](../../research/log/2026-12-30.md#2202-utc05--online-bbwt-index-at-both-ends)
 
+The [internal edit follow-up](switch.md) gives a conditional separation. Under OMv even access on the entire BBWT precludes polylogarithmic times for both arbitrary substitutions and queries.
+
 Research draft. The construction and complexity proofs are by hand. The priority review is provisional.
 
 ## 1. Statement

@@ -95,3 +95,6 @@ python3 -B BBWT/notes/suffix_paths_check.py
 python3 -B BBWT/notes/prepend_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/DequeIndex.lean
 python3 -B BBWT/notes/deque_check.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Switch.lean
+python3 -B BBWT/notes/switch_check.py
+python3 -B BBWT/notes/cut_check.py

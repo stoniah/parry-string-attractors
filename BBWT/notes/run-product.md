@@ -2,6 +2,8 @@
 
 30 December 2026 · [Reduction](run_product.py) · [Tests](run_product_check.py) · [Lean core](RunProduct.lean) · [Upper bound](substring-runs.md) · [Research log](../../research/log/2026-12-30.md#2017-utc05--matrix-products-from-binary-run-counts)
 
+The [dynamic lower bound](switch.md) treats arbitrary binary substitutions, including whole-word BBWT run counts, via the online matrix-vector multiplication conjecture.
+
 **Question.** How much faster could we count the runs in the transform of a specified substring? The [previous index](https://github.com/stoniah/parry-string-attractors/commit/73e78e69cd92a13e37e8ed8e866f000d7598557b) has preprocessing exponent $3/2$ and query exponent $1/2$, ignoring logarithms. Improving *both* exponents by any fixed positive amount would have a consequence for Boolean matrix multiplication.
 
 **Proposed reduction.** Let $A$ be a $k\times h$ bit matrix and $B$ an $h\times k$ bit matrix, $k\ge1$, $h\ge2$. The ordinary integer product $AB$ can be recovered from $2k^2$ nonadaptive run counts on **one binary text** of length $N=O(kh\log(2kh))$. Work outside the oracle takes $\widetilde O(kh+k^2)$ time. Every queried word is Lyndon. The same reduction works with any one fixed convention below.

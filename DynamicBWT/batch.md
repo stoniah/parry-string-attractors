@@ -4,6 +4,8 @@
 
 **Research draft.** Let $d_j(T)$ be the number of distinct factors of length $j$ in $T$, with $d_0=0$ and zero beyond the end. Write $\kappa_j=d_{j-1}-2d_j+d_{j+1}$ for $j\ge1$. For a collection use the union of its factor sets. A change $\Delta$ is final minus initial. All logs are base two.
 
+**31 December correction.** The [frozen proof](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/DynamicBWT/batch.md#L127-L176) allowed an edited first record, which can add a whole-document contribution to the exact join formula. Require a helper first, as in the generator. A repeated factor can enter the serial field when it branches on just one side. The exclusion below now applies only to two-sided branching. See the [audit](../Audit2026/sensitivity.md), [capped charge](../Audit2026/Capped.lean) and [extension to many changed indices](spread.md).
+
 ## 1. Proposed bounds
 
 Let $n$ be the larger length and $1\le k\le n$ the edit budget. Set
@@ -86,7 +88,7 @@ at positive lengths, where $T$ now denotes the concatenation. At depths $m\ge1$ 
 
 ## 3. A short script for the whole decorated transform
 
-Here is a second upper proof and a way to find the script without listing every near position. Use the [dynamic index model](README.md#3-finding-a-short-edit-script-for-the-output) and its disjoint-piece batch description, with $O(k)$ pieces and unmatched letters. The suffix oracle supports character access, LCE, SA, inverse SA and the edits in polylogarithmic time. Keep a balanced sequence of BWT slots with subtree boundary maxima and per-letter neighbor trees.
+Here is a second upper proof and a way to find the script without listing every near position. Use the [dynamic index model](README.md#3-finding-a-short-edit-script-for-the-output) and its disjoint-piece batch description, with $O(k)$ pieces and unmatched letters. Count every descriptor in the budget or omit empty literals. Use the capacity and word-size assumptions of that index, with a polynomial-size integer alphabet for the oracle. The suffix oracle supports character access, LCE, SA, inverse SA and the edits in polylogarithmic time. Keep a balanced sequence of BWT slots with subtree boundary maxima and per-letter neighbor trees.
 
 **Two depths.** Use the [parameters and weighted proof for BW-distance](../BBWT/notes/bw-distance.md#2-a-weighted-count-of-matched-edges). For clarity take $S=n/(kL)$. When $S<16$, replacing the entire output costs $O(F)$ and $\widetilde O(\sqrt{nk})$ time. Otherwise take
 
@@ -129,7 +131,7 @@ Let $h=2^b\ge4$, $d\ge1$, $1\le f<h$, and $K'=fh^{d-1}$. Make $f$ bundles with $
 * one helper for every vector $x$ of $d$ digits from $0,\ldots,h-1$, with left and right vectors both $x$,
 * one edited record for every vector $z$ of $d-1$ digits, with left vector $(z,h-1)$ and right vector $(0,z)$.
 
-A record is the reverse of its left arm, then a marker, then its right arm. Begin and end the word with a separator and put a single separator between consecutive records. The ordinary separator is `01111110` and the ordinary marker is `011100`. Helpers always use the ordinary marker. In the edited records use one of the following transitions.
+A record is the reverse of its left arm, then a marker, then its right arm. Place a helper first, with the remaining records in any fixed order. Begin and end the word with a separator and put a single separator between consecutive records. The ordinary separator is `01111110` and the ordinary marker is `011100`. Helpers always use the ordinary marker. In the edited records use one of the following transitions.
 
 | Operation | Before | After |
 | --- | --- | --- |
@@ -159,7 +161,7 @@ $$
 
 Complete separators fix an occurrence because a full serial tag is visible on at least one side. The run of six or seven ones fixes the alignment. To the left of the first separator any full tag-sized field is all zeros and hence distinct from every serial. Factors in the initial padding that do not contain a full separator have unchanged extension sets. Indeed a length-$m$ factor there consists of zeros and possibly a terminal proper separator prefix, and such a long zero stretch occurs nowhere else. Elsewhere $m$ exceeds an arm length plus two token lengths. Thus a repeated factor of interest contains a complete marker and no separator. It has a unique marker alignment from the run of three or four ones. Reaching an end of a word near a split would require passing a separator. Both sides therefore extend at every occurrence.
 
-**Counting branches.** Nonzero order requires branching on both sides. A branch on side $i$ must be at a bundle bit, a digit position, or after all digits. A repeated factor cannot reach a serial field on one side at this depth. More explicitly, branching on the other side needs at least $H_{3-i}-2b$ letters. This leaves less than $H_i+4hd$ letters, since $2b<2h$. Nor can a bundle bit branch, because the other side would then have to branch beyond its last digit position. For a marker of length seven the available sum decreases by one, and any actual bundle bit lies at least two letters before $H_i$, so the exclusion still holds.
+**Counting branches.** Nonzero order requires branching on both sides. A branch on side $i$ must be at a bundle bit, a digit position, or after all digits. A repeated factor branching on both sides cannot reach a serial field on either side at this depth. More explicitly, branching on the other side needs at least $H_{3-i}-2b$ letters. This leaves less than $H_i+4hd$ letters, since $2b<2h$. Nor can a bundle bit branch, because the other side would then have to branch beyond its last digit position. For a marker of length seven the available sum decreases by one, and any actual bundle bit lies at least two letters before $H_i$, so the exclusion still holds.
 
 For the ordinary length-six marker the two branching offsets must sum to $4h(d-1)+2(h-1)$. The offsets within a block sum to at most $4(h-1)<4h$. Hence the two completed-block counts sum to $d-1$ and the two tested digits are the same value $v$. An old length-seven marker cannot contribute by parity.
 

@@ -132,7 +132,9 @@ def script(text, pieces, thresholds=None, stats=None):
     old = Suffixes(text)
     new = Suffixes(''.join(parts))
     a, b = records(old), records(new)
+    # Nonempty literals are paid for by length. Charge empty descriptors too.
     k = 1+len(common)+len(text)+size-2*sum(r-l for l, r, _ in common)
+    k += sum(not word for word in parts)
     D, U = thresholds or scales(max(len(a), len(b)), k)
     if not 1 <= D <= U:
         raise ValueError('invalid scales')

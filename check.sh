@@ -84,7 +84,8 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/RunProduct.lean
 python3 -B BBWT/notes/run_product_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/OutputRuns.lean
 python3 -B BBWT/notes/output_runs_check.py
-lake env lean -t0 -DwarningAsError=true BBWT/notes/BWDistance.lean
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/BBWT/notes/BWDistance.olean BBWT/notes/BWDistance.lean
+lake env lean -t0 -DwarningAsError=true Audit2026/Capped.lean
 python3 -B BBWT/notes/bw_distance_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/BijectiveSensitivity.lean
 python3 -B BBWT/notes/bijective_check.py
@@ -113,4 +114,6 @@ python3 -B -m DynamicBWT.cut_queries_check
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Batch.lean
 python3 -B DynamicBWT/batch_check.py
 python3 -B DynamicBWT/bands_check.py
+lake env lean -t0 -DwarningAsError=true DynamicBWT/Spread.lean
+python3 -B DynamicBWT/spread_check.py
 lake env lean -t0 -DwarningAsError=true Audit2026/Context.lean

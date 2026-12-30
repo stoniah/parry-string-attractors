@@ -32,8 +32,10 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed separate-input review.** [Audit](separate.md) · [Optimized-mode fix, alternating cuts and polynomial alphabet scales](https://github.com/stoniah/parry-string-attractors/commit/9008521e0625c08f289d2e117ca6df62cfa7fd06). Revisit unverified literature and possible deterministic upper bounds. The membership predicate and alternating weights have precedents.
 
-**Next review.** Start with Sturmian attractors, then continue one family at a time.
+**Completed Sturmian review.** [Audit and original order counterexample](sturmian.md) · [Minimum, orbit counts and periodic bridge formalization](https://github.com/stoniah/parry-string-attractors/commit/91ab6d1653478b65a89eeba6bd7247f63afcc58a). Before submission check the uniform adder comparison and Japanese enumeration lead. Formalize the trimmed gap equivalence. The full maximum has a second proof. Stability and general transversal algorithms remain in the queue.
 
-1. Review Sturmian, period-doubling and Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
+**Next review.** Start with period-doubling prefixes and factors, then continue one family at a time.
+
+1. Review period-doubling and Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

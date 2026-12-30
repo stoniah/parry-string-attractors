@@ -9,7 +9,7 @@ Fix $n\ge k\ge1$. Count length-$n$ words on **exactly** $k$ distinct letters tha
 For $k\le n<2k$ write $r=n-k$ and $g=2k-n+1$. Then
 
 $$
-C=[x^r]C_g(x),\qquad F=[x^r](1+x)^{g\bmod 2}B_{\lfloor g/2\rfloor}(x)
+C=[x^r]C_g(x),\qquad F=[x^r]\,(1+x)^{g\bmod 2}B_{\lfloor g/2\rfloor}(x)
 $$
 
 where $C_0=B_0=1$, $C_1=1+x$, $B_1=1+x^2+x/(1-x)$, and for indices at least two

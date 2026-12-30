@@ -4,9 +4,9 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed first review.** [The shared context lemma and joint dynamic BWT index](README.md) with [repairs](https://github.com/stoniah/parry-string-attractors/commit/78889797440935cab1f21f0a93c2a23590d19182). The published dynamic suffix oracle is an external dependency. Efficient implementation remains open.
 
-**Next review.** Audit [optimal.md](../BBWT/notes/optimal.md) and [rotation-index.md](../BBWT/notes/rotation-index.md) together. Is the all-rotations $O(n^{3/2}\log^5(2n))$ bound valid for powers, ties, long periodic factors, clipped factors and a single large change? Check lifetime sums, strict rank primitive, construction, rebuilds, exception ordering and all logarithms. Preserve the earlier $O(n^{5/3}\log^4(2n))$ theorem separately.
+**Completed rotation review.** [Both all-rotations proofs and the substring index](rotations.md), [prior art and checks](rotation-evidence.md), and [subsequent proof repair and direct sweep](https://github.com/stoniah/parry-string-attractors/commit/32f5cfcdabea86c62154b826ead4a7532fb22bf7). The main formal gap is the dyadic rank correction. Recheck priority before any submission.
 
-Then proceed in dependency order.
+**Next review.** Begin with item 1. Finish its dependency checks before extending the support construction.
 
 1. Audit [corners](../DynamicBWT/corners.md) and [batch](../DynamicBWT/batch.md) separately, with the weighted argument of [BW-distance](../BBWT/notes/bw-distance.md) as a dependency. Distinguish the support of a change from its absolute sum. Stress the cancellation counts, local thresholds and projection of ranks. The new support investigation is conditional on this audit.
 2. Review [deque index](../BBWT/notes/deque-index.md), [switch](../BBWT/notes/switch.md), [cut index](../BBWT/notes/cut-index.md) and [tradeoff](../BBWT/notes/tradeoff.md). Separate the OMv encoding from the upper bounds. Verify marker isolation, decoding, tiling, error model, preprocessing, amortization, sparse anchors, periodic crossings, candidate filtering, selection and costs of the omitted backend. Compare only matching operations. Treat whole-output run counting and its matrix product reductions separately.

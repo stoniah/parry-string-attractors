@@ -2,12 +2,12 @@
 
 Proofs, executable examples and Lean formalizations in combinatorics on words. These are research drafts. The results have not undergone independent peer review.
 
-[Independent audit and corrections](Audit2026/README.md) · [Research directions and dated log](RESEARCH.md) · [Current literature review](research/log/2026-12-30.md)
+[Independent audit and corrections](Audit2026/README.md) · [Research directions and dated log](RESEARCH.md) · [Latest research log](research/log/2026-12-31.md)
 
 | Topic | Main result | Materials |
 | --- | --- | --- |
 | [Bijective Burrows–Wheeler transform](BBWT/README.md) | Any two anagrams are connected by at most $4(n-k)$ forward or inverse transforms with rotations free, where $k$ counts the smallest letter. | [PDF](BBWT/output/pdf/linear.pdf) · [Lean](BBWT/Inversion.lean) · [Code](BBWT/linear.py) |
-| [Optimal BBWT rotation](BBWT/notes/rotation-index.md#4-faster-optimal-rotation) | Proposed solution to the [subquadratic rotation question](https://arxiv.org/pdf/2406.16475#page=6). Compute every run count in $O(n^{3/2}\log^5(2n))$ total time over any ordered alphabet. | [Algorithm](BBWT/notes/rotation_index.py) · [Earlier partition proof](BBWT/notes/optimal.md) · [Checks](BBWT/notes/rotation_index_check.py) |
+| [Optimal BBWT rotation](BBWT/notes/rotation-fast.md) | Proposed solution to the [uniform subquadratic question](https://link.springer.com/article/10.1007/s00224-025-10235-w). All rotation run counts in $O(n^{3/2}\log^{5/2}(2n))$ time and $O(n\log(2n))$ words over any ordered alphabet. | [Algorithm](BBWT/notes/rotation_fast.py) · [Earlier partition proof](BBWT/notes/optimal.md) · [Audit](Audit2026/rotations.md) |
 | [BBWT of any substring](BBWT/notes/rotation-index.md) | A single index uses $O(n\log^2(2n))$ words for polylogarithmic access, rank and select on every substring's transform. | [Index](BBWT/notes/rotation_index.py) · [Lean lifetime lemma](BBWT/notes/RotationIndex.lean) |
 | [Substring run counts](BBWT/notes/substring-runs.md) | Count runs in the transform of any length-$m$ substring in $O(\sqrt m\log^5(2m))$ time for BBWT and $O(\sqrt m\log^4(2m))$ for circular or sentinel BWT. | [Index](BBWT/notes/substring_runs.py) · [Lean core](BBWT/notes/SubstringRuns.lean) · [Checks](BBWT/notes/substring_runs_check.py) |
 | [Run selection and sliding windows](BBWT/notes/output-runs.md) | Count runs in any output interval or select a run by number. Fixed widths admit near-linear preprocessing and logarithmic counts after opening a view. | [Index](BBWT/notes/output_runs.py) · [Lean core](BBWT/notes/OutputRuns.lean) · [BW-distance](BBWT/notes/multiple-edits.md) |

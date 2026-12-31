@@ -47,6 +47,8 @@ For each letter $a$ let $d_a$ be the minimum of $|t|-1$ over internal candidates
    f(P_v)+M>2f(t).
    $$
 
+An edge starting with the right sentinel cannot pass the distinct-endpoint test since its count and the sentinel frequency are one. The left sentinel is unique at the start. Only real candidates need the row argument below.
+
 Group the second set of lookups by $z$. Fill a table of outgoing counts once per node with a timestamp for missing letters. This takes $O(e)$ total time. The answer consists of **all minimum-length flags**. Longer flags need not be minimal failures.
 
 ### Local proof
@@ -81,6 +83,8 @@ $D_z-D_v-L$, where $D$ denotes maximum length from the source. A source edge con
 There is no need to sort these blocks. To read a character, follow the containing block. To count letters and obtain one position per letter on an interval, descend only through partially intersected blocks. Each depth of either boundary path has at most one such node per boundary. Accumulate completely included copies by node, remembering one base position. Propagate these multiplicities and representatives once in reverse topological order. This visits every edge only constantly many times.
 
 **A tail in a set difference.** At a locus represent the remaining suffixes by a node and the length of the forced continuation before reaching it. Given nested continuation languages with strict count difference, find the length of a tail in the larger only. Optionally exclude one initial at the first step, requiring a strict gap after exclusion.
+
+If the larger side has a forced first character, the strict residual gap implies this character is allowed. Discard the exclusion in that case. The [original helper](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/Transversals/compact.py#L158) rejected this redundant exclusion, including on `0101` after `0` versus `010` with `0` excluded. Neither certificate call needs that case.
 
 Skip the common forced part. The larger language must branch no later than the smaller, because it contains the smaller. At two explicit nodes, group the smaller outgoing counts by initial and descend into a larger branch with a strict count advantage, ignoring the excluded initial if needed. If the branch is absent on the smaller side, finish with any longest tail there on the larger side. Otherwise repeat on the resulting nested languages. Each walk visits a node at most once on its own side.
 

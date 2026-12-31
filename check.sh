@@ -38,6 +38,11 @@ lake env lean -t0 -DwarningAsError=true Transversals/Online.lean
 python3 -B Transversals/online_check.py
 lake env lean -t0 -DwarningAsError=true Transversals/Compact.lean
 python3 -B Transversals/compact_check.py
+lake env lean -t0 -DwarningAsError=true Transversals/Joint.lean
+python3 -B Audit2026/compact_check.py
+python3 -B Audit2026/tails.py
+python3 -B Audit2026/redundant.py
+python3 -B Audit2026/tail_mutations.py
 python3 -B Transversals/marked_check.py
 python3 -B Transversals/containment_check.py
 python3 -B ExactLength/check.py

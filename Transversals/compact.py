@@ -152,6 +152,9 @@ class _Index:
         """
         v, p = large
         u, q = small
+        if p:
+            # A strict residual gap implies the shared forced initial is allowed.
+            forbid = None
         matched = 0
         lookup = [(-1, None)]*self.sigma
         while True:

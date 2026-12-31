@@ -48,6 +48,8 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed compact review.** [Audit](compact.md) · [Four transversals and helper correction](https://github.com/stoniah/parry-string-attractors/commit/47e9e7d0eb3f577e32697b69b93c8c8ccddd176d). Can four rows for the full substring basis be produced from compressed input?
 
-**Next review.** The occurrence circuit in `Transversals/containment.md`, including inverse coefficient growth and suffix-link recovery. Then `marked.md` with the DCC comparison in [the source report](co-priority.md). Reconcile the remaining inventory including Zheng's auxiliary graph.
+**Completed occurrence review.** [Audit](occurrences.md) · [Inverse bounds and weighted queries](https://github.com/stoniah/parry-string-attractors/commit/a202aa92e3de3cdd8878087c11fcd0b9ab6d98f5). Revisit binary sharpness.
+
+**Next review.** Arbitrary marks in `Transversals/marked.md` with the DCC comparison, then Zheng's auxiliary graph and inventory reconciliation.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

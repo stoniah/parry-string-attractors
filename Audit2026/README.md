@@ -108,3 +108,5 @@ git archive "$base" DynamicBWT BBWT/notes/Optimal.lean | tar -xf - -C "$scratch"
 **Formal boundary.** Clean builds of all three Lean files passed. The original `minority` assumed positive shrinking masses, halving and refinement. The new `AuditContext.modalBound` proves them from a finite state list whose image under shift is a permutation, with natural-number labels and any modal predictor. `existsModal` supplies one. A word partition is encoded by states at every letter and cyclic successor inside each block. This encoding and median sorting are informal. The proof uses only `propext`, `Classical.choice` and `Quot.sound` in its axiom report. [Profile.lean](../DynamicBWT/Profile.lean) assumes the two multiset permutations and distinct-count identity. Its bridge and staircase theorems are local arithmetic. There is no end-to-end Lean proof of the LF interpretation, dynamic update or asymptotic bounds.
 
 [Compressed shortest certificates and four simultaneous witnesses](compact.md) · [Proof ledger](co-proof.md) · [Extension review](co-extend.md)
+
+[Edge occurrence review, inverse growth and interval queries](occurrences.md)

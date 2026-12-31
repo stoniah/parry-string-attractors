@@ -52,6 +52,8 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed arbitrary marks review.** [Scalar theorem and evidence](marked.md), [balanced index and bounded deletions](https://github.com/stoniah/parry-string-attractors/commit/e8e6c8804b60ac0a63ddf82d7efd2acc5f53c015). Query sets are static. Formalize capped DAG aggregation separately.
 
-**Next review.** Zheng's [auxiliary graph](https://doi.org/10.5281/zenodo.25117531), then reconcile the inventory, outstanding dependencies and severity before closing the audit. Keep research active.
+**Completed auxiliary graph review.** [Audit and graph oracle](exposure.md) and [two constant-distance families](https://github.com/stoniah/parry-string-attractors/commit/3bce05dfbb2ecc060b0c29e8d552fcc45d095bbd). No general bound by an absolute constant has been established here.
+
+**Next review.** Reconcile all 98 original rows against actual theorem coverage, outstanding dependencies and severity. Mark any omitted evidence explicitly and keep the queue active until reconciled. Continue research with the sparse exposure observations, fixed-exception arithmetic and the open forward questions.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

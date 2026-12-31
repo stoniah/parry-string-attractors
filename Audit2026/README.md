@@ -112,3 +112,5 @@ git archive "$base" DynamicBWT BBWT/notes/Optimal.lean | tar -xf - -C "$scratch"
 [Edge occurrence review, inverse growth and interval queries](occurrences.md)
 
 [Arbitrary marks, linear-size balancing and bounded mark deletions](marked.md)
+
+[Zheng's exposure question and two restricted bounds](exposure.md)

@@ -13,6 +13,8 @@ Let $B$ be the bijective Burrows–Wheeler transform, $I=B^{-1}$ and $R$ a one-p
 
 **31 December update.** A [multiplicity-sensitive bound](jumps.md) gives $O(q(1+\log(n/q)))$ two-way cost for $q>0$ letters outside the most frequent symbol. See the [Lean recurrence](Jump.lean) and [independent audit](../Audit2026/diameter.md).
 
+For [Zheng's auxiliary graph](notes/exposure.md) we obtain distance at most three to exposure for a binary high alphabet and four when the maximum forms one run. The unrestricted question remains open here.
+
 See the [follow-up results](notes/README.md) on two-step descent, restricted forward diameter and definability of bounded paths.
 
 ## The proof in brief

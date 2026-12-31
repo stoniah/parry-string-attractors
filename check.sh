@@ -45,6 +45,9 @@ python3 -B Audit2026/redundant.py
 python3 -B Audit2026/tail_mutations.py
 python3 -B Transversals/marked_check.py
 python3 -B Transversals/containment_check.py
+lake env lean -t0 -DwarningAsError=true Transversals/Inverse.lean
+python3 -B Audit2026/oc_links.py
+python3 -B Audit2026/occurrences.py
 python3 -B ExactLength/check.py
 python3 -B ExactLength/collection_check.py
 python3 -B ExactLength/separate_check.py

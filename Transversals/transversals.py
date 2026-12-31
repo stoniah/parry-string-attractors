@@ -20,7 +20,10 @@ def all_work(word):
     Direct implementation of the distinct-block reduction. An empty input
     is accepted vacuously. No ordering of the input alphabet is required.
     """
-    blocks = {tuple(word)} if word else set()
+    # Use the same dictionary equality as the other recognizers even for
+    # nonreflexive values (e.g. repeated references to a single NaN).
+    w = canonical(word)
+    blocks = {w} if w else set()
     while blocks:
         freq = Counter(c for w in blocks for c in w)
         x = min(freq, key=freq.get)

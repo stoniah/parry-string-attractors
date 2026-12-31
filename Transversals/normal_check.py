@@ -10,19 +10,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Sturmian.extrema import words
 from Transversals.check import grammar
 from Transversals.fast import recognize
-from Transversals.linear import Grammar, certify, certify_dense
+from Transversals.linear import Failure, Grammar, certify, certify_dense
 from Transversals.runs import recognize_runs, inflation_counts
 from Transversals.shapes import counts, shapes, table, quaternary, normalized
-from Transversals.transversals import canonical, binary, ternary
+from Transversals.transversals import all_work, canonical, binary, ternary
 
 
 def verify(w, cert):
     if isinstance(cert, Grammar):
-        assert tuple(cert.expand()) == canonical(w)
+        ids = canonical(w)
+        freq = Counter(ids)
+        assert len(cert.rules) == len(freq)
+        assert 0 <= cert.root < len(freq) if ids else cert.root == -1
+        for x, (left, right, power) in enumerate(cert.rules):
+            assert 1 <= power <= len(w) and (power == 1 or left == right)
+            for y in (left, right):
+                assert y == -1 or (0 <= y < len(freq) and (freq[x], x) < (freq[y], y))
+        # Strict rank makes expansion acyclic. Equality ensures reachability.
+        assert tuple(cert.expand()) == ids
         return True
     assert 0 <= cert.start < cert.stop <= len(w)
     assert len(cert.marks) == len(set(w))
-    assert {w[p] for p in cert.marks} == set(w)
+    assert all(0 <= p < len(w) for p in cert.marks)
+    assert tuple(w[p] for p in cert.marks) == tuple(dict.fromkeys(w))
     t = w[cert.start:cert.stop]
     for i in range(len(w)-len(t)+1):
         if w[i:i+len(t)] == t:
@@ -99,6 +109,14 @@ def roundtrip(row, ds):
 
 def run(extended):
     total = valid = 0
+    assert all_work((float('nan'),))
+    for w, bad in [('abab', Failure(0, 1, (-2, -1))),
+                   ('ab', Grammar(((-1, -1, 1), (0, -1, 1)), 1))]:
+        try:
+            verify(w, bad)
+        except AssertionError:
+            continue
+        raise AssertionError('malformed certificate accepted')
     assert certify_dense(()) == Grammar((), -1)
     for k, lim in [(1, 15), (2, 15), (3, 11), (4, 10), (5, 9)]:
         for n in range(k, (lim if extended else min(lim, 7))+1):

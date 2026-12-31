@@ -26,6 +26,7 @@ lake env lean -t0 -DwarningAsError=true Transversals/Bridge.lean
 lake env lean -t0 -DwarningAsError=true Transversals/Coverage.lean
 python3 -B Transversals/check.py
 lake env lean -t0 -DwarningAsError=true Transversals/Runner.lean
+lake env lean -t0 -DwarningAsError=true Transversals/Ternary.lean
 python3 -B Transversals/normal_check.py
 python3 -B Transversals/runner.py
 lake env lean -t0 -DwarningAsError=true Transversals/Basis.lean

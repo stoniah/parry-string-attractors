@@ -60,6 +60,10 @@ Use the smaller of the last available index and $\lfloor(p-s)/d\rfloor$. The [Le
 
 Singletons hold automatically. The counts are below first place in the stated ranges.
 
+## A boundary case for both upper bounds
+
+If either directed transition is missing, the word is $0^a1^b$ up to renaming. A successful pair must touch the unique `01`. This suffices since every mixed factor contains it and any position of a run can hit some copy of each of its pure factors. Thus there are $n-1$ pairs, below $n^2/8$ for $n\ge8$ and below the equal-content targets for $m\ge8$. For smaller equal multiplicities the finite check includes this case. Below, both directed transitions are present.
+
 ## 2. Fixed equal multiplicities
 
 It suffices to prove the claim for $m\ge8$, since [direct enumeration](runner.py) handles $2\le m\le7$. Exclude alternating words. If `11` is absent, separation of the $m$ ones leaves exactly one spare zero. It must create a unique double, forcing at most $2m$ pairs, strictly below the table. Reflect the argument under letter exchange.
@@ -82,10 +86,14 @@ $$
 
 For $g\ge3$, the first inequality gives $gub\le g(n+1)^2/(8(g-1))\le3(n+1)^2/16$. This falls strictly below the table for $h\ge9$ in each residue. Hence $g=2$. Then $u\le\lfloor(n+1)/3\rfloor$ and the upper bound $2ub\le u(n+1-u)$ increases throughout this range.
 
-For $r=2$, equality with the target requires $u=h+1,b=h$. Every gap, including both ends, is full. For $r=0,1$, taking $u\le h-2$ falls strictly short. For $u=h-1$, only $b=h+1$ could compete. For $u=h$ the candidates are $b=h$ and, if $r=1$, also $b=h+1$.
+For $r=2$, $u\le h-1$ falls short by at least four. If $u=h$, reaching the target requires $b=h+1$. There are $h$ double gaps, one singleton gap and one empty gap. Only an exterior gap can be empty, so reverse if needed to start with a one. That one paired with the first zero of any double misses `01`. Thus equality fails. For $u=h+1$, the inequalities force $b=h$. Every gap, including both ends, is full.
+
+For $r=0,1$, taking $u\le h-2$ falls strictly short. For $u=h-1$, only $b=h+1$ could compete. For $u=h$ the candidates are $b=h$ and, if $r=1$, also $b=h+1$.
 
 In these remaining cases any singleton internal zero forces the test `101` to use the marked one. At most $b+1-u\le3$ gaps can be singletons. Thus at most six ones could work, giving at most $12h$ pairs, strictly below the target. Without internal singletons, $u\ge b-1$, excluding $u=h-1,b=h+1$. The remaining possibilities have only doubles between consecutive ones. The exterior lengths are forced up to reversal and give precisely the table.
 
 ## Verification
 
 Run `python3 -B Transversals/runner.py --extended` and `lean -t0 -DwarningAsError=true Transversals/Runner.lean`. The finite proof considers 831,894 words with just one of the two doubled letters through length 26 from length eight. It prunes only by the longest-run bound when strictly below the proposed answer. The extended check directly enumerates 17,863 of those cases, including all through length 18, and 33,088 equal-content competitors through multiplicity nine up to letter exchange. It also checks the periodic constructions up to length 200. The upper bounds are hand arguments and finite checks. The Lean part covers the arithmetic sufficiency of the witness patterns. [Literature record](../research/log/2026-12-30.md).
+
+**31 December correction.** The [frozen proof review](../Audit2026/uni-proof.md) records the missing one-transition case and the second candidate at residue two. Both tables are unchanged.

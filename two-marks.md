@@ -26,7 +26,7 @@ The lower bound follows from the one-letter factors. The proof gives the positio
 
 Dvořáková and Moravcová, [*Attractors of sequences coding β-integers*](https://doi.org/10.46298/dmtcs.16852), *Discrete Mathematics & Theoretical Computer Science* 28(3), article 20 (2026), Definition 37 and Theorem 42, give a minimum pair for each complete block $\varphi^n(0)$ with $n\ge1$. Their [Section 6](https://dmtcs.episciences.org/en/articles/16852/download#page=28) discusses the remaining problem for arbitrary prefixes of non-simple Parry sequences. They also note that the case $p=q+1$ is Sturmian and its prefix sizes were already known.
 
-The first pair below is theirs on complete blocks, with indices shifted to start at one. The extension gives two overlapping ranges covering **every** length in the binary case, with a matching obstruction for each of the two indicated pairs. The proof is self-contained and makes no claim about non-simple Parry sequences on larger alphabets.
+The first pair below is theirs on complete blocks, with indices shifted to start at one. As the [31 December comparison](Audit2026/pa-priority.md) explains, their result also gives the first range for constant parameters by a short overlap argument. The new proof obligation for all lengths includes the second pair at the switch. The extension gives two overlapping ranges covering **every** length in the binary case, with a matching obstruction for each of the two indicated pairs. The proof is self-contained and makes no claim about non-simple Parry sequences on larger alphabets.
 
 ## 1. Construction and example
 

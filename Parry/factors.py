@@ -110,14 +110,17 @@ def check_witness(seq):
 
 
 def exact_language(cap, largest):
-    """All windows through cap over all directives with p <= largest.
+    """All length-cap windows over all directives with p <= largest.
 
     At each depth keep only needed lengths. For n >= 4 a window meets
     at most floor(n/2)+1 images since all but its outer two are complete.
-    For lengths <= 3 all five words without 11 occur over these directives.
+    At length three exclude 000 when only p=2 is allowed.
     """
+    if cap < 1 or largest < 2:
+        raise ValueError('require positive cap and largest >= 2')
     if cap <= 3:
-        return {w for w in ('000', '001', '010', '100', '101') if len(w) == cap}
+        return {w[:cap] for w in ('000', '001', '010', '100', '101')
+                if largest >= 3 or w != '000'}
     out = set()
     for parent in exact_language(cap//2+1, largest):
         for p in range(2, largest+1):
@@ -154,6 +157,11 @@ def longer_windows():
 
 def tests(extended):
     cap, largest = (40, 6) if extended else (20, 4)
+    assert exact_language(1, 4) == {'0', '1'}
+    assert exact_language(2, 4) == {'00', '01', '10'}
+    assert exact_language(3, 2) == {'001', '010', '100', '101'}
+    assert marks('101001') == {1, 3, 5}
+    check('101001')
     words = exact_language(cap, largest)
     cases = 0
     for n in range(cap, 0, -1):

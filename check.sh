@@ -12,6 +12,8 @@ lake env lean -t0 -DwarningAsError=true Parry/Delayed.lean
 python3 -B Parry/factors.py
 python3 -B Parry/shortest.py
 python3 -B Parry/delayed.py
+lake env lean -t0 -DwarningAsError=true Parry/PairCells.lean
+python3 -B Parry/pair_check.py
 lake env lean -t0 -DwarningAsError=true Sturmian/Edge.lean
 python3 -B Sturmian/check.py
 python3 -B Sturmian/tight.py

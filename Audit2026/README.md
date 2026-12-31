@@ -2,7 +2,7 @@
 
 [Original revision](https://github.com/stoniah/parry-string-attractors/tree/8b4ed35e61150421ddb1f35dd9f5d742b9e74452) · [Repair and verification code](https://github.com/stoniah/parry-string-attractors/commit/78889797440935cab1f21f0a93c2a23590d19182) · [Literature comparison](priority.md) · [Inventory](inventory.md) · [Queue](queue.md)
 
-**31 December follow-up.** [BBWT rotations and substring queries](rotations.md) · [Reproduction and prior work](rotation-evidence.md) · [Priority correction](rotation-priority-update.md)
+**31 December follow-up.** [BBWT rotations and substring queries](rotations.md) · [Reproduction and prior work](rotation-evidence.md) · [Priority correction](rotation-priority-update.md) · [Four-thirds proof review](rotation/README.md)
 
 [BW-distance, breakpoints and many edits](sensitivity.md) · [Sensitivity sources and tests](sensitivity-evidence.md)
 

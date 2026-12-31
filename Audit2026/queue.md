@@ -64,7 +64,7 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Seven minima.** [Audit](seven.md) · [Proof and periodic separator](https://github.com/stoniah/parry-string-attractors/commit/88f0ab6aabaa6433480ac2929617ad5ff7fed25b). A split alone can fail. The reverse edge reduces the last two positions of the double to the third, where a second reduction cannot recur. At eight minima, study when there can be two surviving low pairs. Start with `bcbdbbbcdbbcb`.
 
-**Priority correction.** [Evidence](rotation-priority-update.md) · [Revised verdicts](https://github.com/stoniah/parry-string-attractors/commit/892ac83349be90c1ce2e1d4b91ea782c1c8e4898). Withdraw the earlier submission recommendation. Review the external four-thirds claim at `c73973208cc47845b2bacf803278dcfd7756830a` next. Start with its compressed occurrence bounds, Lemma 3 and the batching proof. Check the claimed static index interface independently and retain the separation from the arbitrary-substring and dynamic results.
+**Priority correction.** [Evidence](rotation-priority-update.md) · [Revised verdicts](https://github.com/stoniah/parry-string-attractors/commit/892ac83349be90c1ce2e1d4b91ea782c1c8e4898). Withdraw the earlier submission recommendation. The [four-thirds review](rotation/README.md) supports the external reduction at `c73973208cc47845b2bacf803278dcfd7756830a`. [Proof, correction and verifiers](https://github.com/stoniah/parry-string-attractors/commit/5e2df7d9056b1adbf89e7b9deb68c15ace350fc8). The cyclic base table needs a terminal convention. A full static index audit and integrated implementation remain open. The arbitrary-substring and dynamic results have separate interfaces.
 
 ## Remaining work in priority order
 

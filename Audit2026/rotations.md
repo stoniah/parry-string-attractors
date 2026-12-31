@@ -6,7 +6,7 @@ The baseline is [8b4ed35e61150421ddb1f35dd9f5d742b9e74452](https://github.com/st
 
 ## Decision
 
-**Revised decision, 31 December.** [The priority correction](rotation-priority-update.md) supersedes the recommendation to prepare the all-rotation exponent for submission. A manuscript in a 27 December Git revision claims $\widetilde O(n+d^{4/3})$ time where $d$ is the primitive-root length. We retain the mathematical assessment of the explicit two-stack sweep and the separate substring index. Audit the external proof before ranking the methods. These are internal adversarial reviews, without external peer review.
+**Revised decision, 31 December.** [The priority correction](rotation-priority-update.md) supersedes the recommendation to prepare the all-rotation exponent for submission. A manuscript in a 27 December Git revision claims $\widetilde O(n+d^{4/3})$ time where $d$ is the primitive-root length. We retain the mathematical assessment of the explicit two-stack sweep and the separate substring index. The [subsequent audit](rotation/README.md) supports the stronger asymptotic time under its static index assumptions. These are internal adversarial reviews, without external peer review.
 
 Use $L=\log_2(2n)$ for nonempty input, comparison access to a totally ordered alphabet, and arithmetic on sufficiently large $O(L)$-bit words. Each output counts ordinary linear runs. For substring operations the representation of a key is an interval and a start. Writing out all rotated outputs is a different task.
 

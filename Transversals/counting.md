@@ -13,6 +13,8 @@ $$
 
 where the logarithm is natural. In particular $T_3(n)\sim n$ and $T_4(n)\sim 2n\log n$. The binary count is the number of positive divisors of $n+1$ for $n\ge3$.
 
+The [secondary terms](secondary.md) refine these estimates for every fixed $k\ge4$. For $k=0$ we count only the empty word, so $T_0(0)=1$.
+
 ## Exact small alphabets
 
 Write $\tau(N)$ for the divisor count and $D_j(N)$ for the number of divisors $d$ with $j\le d<N$. For $n\ge3$ the binary words with a singleton at an end give two classes. All others have form $a^i(xa^i)^p$ with $i,p\ge1$. Indeed the reduction at a single $x$ requires the two nonempty unary sides to agree, and for $p\ge2$ use the least frequent letter. Thus the remaining classes correspond to $(i+1)(p+1)=n+1$ with both factors at least two. This gives $\tau(n+1)$ in total. Also $T_2(2)=1$.
@@ -111,4 +113,4 @@ uniformly for $3\le u\le n$. To check the estimate, sum the decreasing function 
 
 ## Verification and limitations
 
-The [independent generator](check.py) enumerates forward rules, identifies words up to renaming and compares them with direct substring tests on small inputs. It checks the binary and ternary formulas through lengths 120 and 64 respectively, and the lower-bound families for four and five letters through 30 and 12. The asymptotic estimates are hand proofs. They concern fixed alphabet size as length grows. [Search record](../research/log/2026-12-30.md).
+The [independent generator](check.py) enumerates forward rules, identifies words up to renaming and compares them with direct substring tests on small inputs. It checks the binary and ternary formulas through lengths 120 and 64 respectively, and aggregate lower bounds for four and five letters through 30 and 12. The [independent audit](../Audit2026/counts.md) also checks individual witnesses. The asymptotic estimates are hand proofs. They concern fixed alphabet size as length grows. [Search record](../research/log/2026-12-30.md).

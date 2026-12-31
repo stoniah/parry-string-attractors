@@ -28,6 +28,8 @@ python3 -B Transversals/check.py
 lake env lean -t0 -DwarningAsError=true Transversals/Runner.lean
 lake env lean -t0 -DwarningAsError=true Transversals/Ternary.lean
 python3 -B Transversals/normal_check.py
+lake env lean -t0 -DwarningAsError=true Transversals/Ranked.lean
+python3 -B Transversals/shape_check.py
 python3 -B Transversals/runner.py
 lake env lean -t0 -DwarningAsError=true Transversals/Basis.lean
 python3 -B Transversals/basis_check.py

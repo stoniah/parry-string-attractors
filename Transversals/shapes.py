@@ -33,7 +33,9 @@ def shapes(k):
             for extended in node(done, budget):
                 yield extended, len(extended)-1
 
-    if k > 0:
+    if k == 0:
+        yield ()
+    elif k > 0:
         for rows in node((), k):
             if len(rows) == k and normalized(rows):
                 yield rows
@@ -43,7 +45,8 @@ def lengths(rows, limit):
     """Yield each word length up to limit once for each assignment."""
     def visit(i, values):
         if i == len(rows):
-            yield values[-1]-1
+            if values[-1]-1 <= limit:
+                yield values[-1]-1
             return
         r = rows[i]
         a = values[r[0]+1]

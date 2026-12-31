@@ -20,6 +20,8 @@ $$
 
 Thus even after subtracting the leading $2N\log N$, the remainder divided by $N$ has no constant limit. Along primes $\sigma(N)/N$ tends to one, while along factorials it is at least the harmonic sum over the initial divisors.
 
+**31 December update.** [Counting the shapes directly](sources.md) uses cubic arithmetic cost through size $K$. See also [the second terms for larger alphabets](secondary.md), [ranked reconstruction in Lean](Ranked.lean) and the [audit](../Audit2026/counts.md). For $k=0$ the empty shape contributes the constant 1 at adjusted length $N=1$. The original generator omitted this boundary case.
+
 ## Constructing the list
 
 Each rule is either an addition $UxV$ or a repetition $U(xU)^p$ with $p\ge2$ and a fresh $x$. Generate rooted ordered graphs of $k$ such rules. Starting at the root, recursively fill inputs in left-to-right order. For an input, choose empty, reuse a completed vertex, or create a new rule within the remaining budget. Number vertices when completed. Reject a left child of an addition if it is itself an addition with just one incoming reference. This is precisely the [canonical grammar condition](linear.md#a-unique-description-up-to-renaming).

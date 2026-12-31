@@ -56,6 +56,8 @@ These rows or blocks are disjoint. Computing the common prefix, comparing with t
 
 ## A unique description up to renaming
 
+The [Lean reconstruction theorem](Ranked.lean) proves uniqueness of the unfolded tree given a common rank strictly increasing into its children. The argument below establishes the rank hypothesis and recovers sharing.
+
 Refer to the rule introducing one separator as an addition and to the repeated-separator rule as a multiplication. Regard the rules as a rooted ordered directed acyclic graph, with arcs from a rule to the earlier rules it uses. Count two references to the same child of an addition twice. Empty inputs have no vertex. Every vertex must be reachable.
 
 **Normal form.** Forbid a left child of an addition that is itself an addition with just one incoming reference. The remaining grammars, with every exponent specified, are in bijection with accepted nonempty words up to renaming. Graphs are identified up to ordered rooted isomorphism.

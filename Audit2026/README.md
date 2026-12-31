@@ -38,6 +38,8 @@
 
 [Universal success, binary repairs and ternary second scores](universal.md) · [Proof review](uni-proof.md) · [Priority](uni-priority.md)
 
+[Minimal failures, appends and stream memory](basis.md) · [Prior work](bas-priority.md)
+
 ## 1. What survives
 
 **Revise and narrow the originality claim.** I would defend the joint maintenance theorem in the [revised manuscript](../DynamicBWT/README.md) as a deterministic data structure existence result, conditional on the published suffix array primitive. I found an empty-input defect, a batch encoding loophole and a gap in the explanation of the external interface. None changes the headline exponent after the repairs below. There is no measured sublinear implementation here. The reviews involved separate model instances, not outside peer review.

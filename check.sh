@@ -172,6 +172,11 @@ python3 -B BBWT/notes/fragment_sa_check.py
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Tradeoff.lean
 python3 -B BBWT/notes/tradeoff_check.py
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Profile.lean
+lake env lean -t0 -DwarningAsError=true DynamicBWT/Replay.lean
+python3 -B DynamicBWT/epochs_check.py
+python3 -B DynamicBWT/lengths_check.py
+python3 -B DynamicBWT/attainment.py
+python3 -B DynamicBWT/controls.py
 python3 -B DynamicBWT/check.py
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Corners.lean
 python3 -B DynamicBWT/corners_check.py

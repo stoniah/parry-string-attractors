@@ -106,6 +106,61 @@ theorem suffixOrder {a l u b v : Word} {fs : List Word}
   · rwa [← eq]
   · exact less.trans right
 
+/-- Rank b as zero. In A = a ++ fs.flatten the first factor a has
+    positive letters. If H ≤ A, the H row followed by b falls below the
+    first periodic row, which itself lies below every row starting above q. -/
+theorem firstSeparates {q y : Nat} {u H : Word} {fs : List Word} {s t : Stream}
+    (chain : Chain ((q :: u) :: fs)) (pos : ∀ i ∈ q :: u, 0 < i)
+    (low : ¬ Before (linear ((q :: u) ++ fs.flatten)) (linear H))
+    (stop : s 0 = 0) (high : q < y) :
+    Before (pre H s) (rep (q :: u)) ∧ Before (rep (q :: u)) (pre [y] t) := by
+  let a := q :: u
+  have hp (i : Nat) : 0 < rep a i := by
+    have le : i % a.length < a.length := Nat.mod_lt _ (by simp [a])
+    rw [rep,List.getElem?_eq_getElem le]
+    exact pos _ (List.getElem_mem le)
+  have bound : ¬ Before (rep a) (linear (a ++ fs.flatten)) := by
+    unfold linear
+    rw [pre_app,← fixed a,preOrd]
+    exact chainBound chain
+  have no : ¬ Before (rep a) (linear H) := by
+    intro bad
+    rcases tri (linear (a ++ fs.flatten)) (linear H) with lt|eq|gt
+    · exact low lt
+    · exact bound (by rw [eq]; exact bad)
+    · exact bound (bad.trans gt)
+  have sep : Before (linear H) (rep a) := by
+    rcases tri (linear H) (rep a) with lt|eq|gt
+    · exact lt
+    · have h := hp H.length
+      rw [← eq,linear,← Nat.add_zero H.length,pre_after] at h
+      exact False.elim (Nat.lt_irrefl _ h)
+    · contradiction
+  constructor
+  · obtain ⟨i,h,e⟩ := sep
+    have le : i ≤ H.length := by
+      apply Nat.le_of_not_gt
+      intro g
+      have z := h H.length (by omega)
+      rw [linear,← Nat.add_zero H.length,pre_after] at z
+      exact (Nat.ne_of_lt (hp _)) z
+    refine ⟨i,?_,?_⟩
+    · intro j hj
+      have l : j < H.length := by omega
+      have z := h j hj
+      rw [linear,pre_inside _ _ _ l] at z
+      rw [pre_inside _ _ _ l]
+      exact z
+    · rcases Nat.eq_or_lt_of_le le with eq|lt
+      · subst i
+        rw [← Nat.add_zero H.length,pre_after,stop]
+        exact hp _
+      · rw [pre_inside _ _ _ lt]
+        rw [linear,pre_inside _ _ _ lt] at e
+        exact e
+  · exact ⟨0,fun j l => by omega,by simpa [rep,pre] using high⟩
+
+#print axioms firstSeparates
 #print axioms mismatch
 #print axioms suffixOrder
 end LinearBBWT.RowOrder

@@ -186,7 +186,12 @@ python3 -B DynamicBWT/batch_check.py
 python3 -B DynamicBWT/bands_check.py
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Spread.lean
 python3 -B DynamicBWT/spread_check.py
-lake env lean -t0 -DwarningAsError=true Audit2026/Context.lean
+mkdir -p .lake/build/lib/lean/Audit2026
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/Audit2026/Context.olean Audit2026/Context.lean
+lake env lean -t0 -DwarningAsError=true DynamicBWT/Rare.lean
+python3 -B DynamicBWT/rare_check.py
+python3 -B DynamicBWT/gaps_check.py
+python3 -B DynamicBWT/tiles_check.py
 lake env lean -t0 -DwarningAsError=true Audit2026/rotation/Blocks.lean
 python3 -B Audit2026/rotation/marks.py
 python3 -B Audit2026/rotation/slots.py

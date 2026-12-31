@@ -60,6 +60,8 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Exposure through six minima.** [Audit](blocks.md) · [Proof and Lean comparison](https://github.com/stoniah/parry-string-attractors/commit/0a0a1c4dfcf01086d4b0086592f4962d458a016d). The earlier four-minimum obstruction is resolved. Beyond six, try the cuts just before and inside every maximal repeated run of the minimum. Start with `bcbdbbcdbbdb` and longer instances having multiple such runs. Check marker wrap explicitly. Do not equate failure of the candidate list with a lower bound on distance.
 
+**Repeated minima.** [Audit and comparisons](minimum-runs.md) · [Three-edge proofs, wrap theorem and oracles](https://github.com/stoniah/parry-string-attractors/commit/5011a9a56ae5ccd1e6f21761b3f1958e01fa08c5). The seven-minimum example above now follows from Theorem 2. Try to prove that a split inside a repeated run works for the [remaining seven-minimum cases](seven_runs.py) after the earlier tests. Start with `bcdcbebbcebbdb` and `bdbfffcebbbeefffcebcfffceb`. The obstruction with one minimum immediately before the marker requires a separate argument. The full LF count and the choice of cut are open Lean targets.
+
 ## Remaining work in priority order
 
 1. **Dynamic backend.** The [external scan correction](marks.md) also reaches decorated edit-script discovery. [Review the affected bounds](inv-bwt.md) as reductions. Close the implementation gap with an interface-level allocation, rollback and worst-case cost audit. Avoid inferring a backend from scanning models.

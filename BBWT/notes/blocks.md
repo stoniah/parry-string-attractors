@@ -4,7 +4,7 @@
 
 **Theorem.** In [Zheng's auxiliary graph, §7](https://doi.org/10.5281/zenodo.25117531), suppose the minimum $b$ occurs $k$ times and there are $h\ge1$ larger letters, counting occurrences. If $k\le6$, the distance to exposure is at most **four**, or **two** when $h$ is even. The same bounds hold for any $k$ when there are at most three maximal contiguous blocks above $b$. With no consecutive copies of $b$, **two** edges always suffice.
 
-This answers restricted cases of a question about linear arrangements of a fixed multiset. The path is undirected. No bound independent of both parameters has been proved here.
+This answers restricted cases of a question about linear arrangements of a fixed multiset. The path is undirected. No bound independent of both parameters has been proved here. The [next proof](minimum-runs.md) gives three edges under restrictions on repeated runs, including some words with arbitrarily many high blocks and minima.
 
 ## Two marker tests
 

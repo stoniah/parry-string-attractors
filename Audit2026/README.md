@@ -115,4 +115,4 @@ git archive "$base" DynamicBWT BBWT/notes/Optimal.lean | tar -xf - -C "$scratch"
 
 [Zheng's exposure question and two restricted bounds](exposure.md)
 
-[Exposure through six minima](blocks.md) · [Largest rows and parity](tail.md) · [One-edge certificates](slots.md) · [BWT reconciliation](inv-bwt.md) · [Compressed indexes and attractors reconciliation](inv-other.md)
+[Repeated minimum runs](minimum-runs.md) · [Exposure through six minima](blocks.md) · [Largest rows and parity](tail.md) · [One-edge certificates](slots.md) · [BWT reconciliation](inv-bwt.md) · [Compressed indexes and attractors reconciliation](inv-other.md)

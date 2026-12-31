@@ -8,6 +8,8 @@
 
 **Attribution update, 31 December.** The [rotation comparison](../Audit2026/rotation-priority-update.md) documents a direct precedent for the minority bound on cyclic contexts and enumeration of exceptions. The dynamic index also requires the edit, boundary and gap arguments below.
 
+**31 December follow-up.** The [sparse support tree](lengths.md) indexes every maximizing length. The [sharp tie bound](attainment.md) includes constructions at prescribed integer density. The [rebuild schedule](epochs.md) gives a live-space variant and explicit replay budgets.
+
 ## 1. Statement
 
 Let $T$ be a string over an ordered integer alphabet of polynomial size in a capacity $N\ge1$. The capacity bounds the number of characters, excluding a unique least sentinel. Use a word RAM with sufficiently large $\Theta(\log(2N))$-bit words. Write $\widetilde O$ for bounds ignoring powers of $\log(2N)$.

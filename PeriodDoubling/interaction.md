@@ -94,6 +94,8 @@ $$
 
 These comparisons determine all available parent intervals and all hits, as in the [earlier threshold proof](flanks.md#which-of-the-leading-cells-survive). The comparisons in the lists use the same order data. For example, $x+1\ge z$ compares $(\lfloor x/h\rfloor+1)h-\theta$ with $L$ minus the last mark. Keep also $1,h-1$ for the end cases and for substituting zero or $M$ for a flank. Any failure of **both** bulleted tests has simultaneous witnesses $x,y$. The very same order realizes both witnesses. Each open half has seven integer slots at spacing sixteen, enough to preserve the weak order of all these values. The designated values 1 and $h-1$ remain at the outermost slots. This argument also covers spacing four, where several values can coincide.
 
+More explicitly, write $a=Ah+r_1$ and $L-z=Qh+r_3$. Rearrange the row 2 inequalities as $x+1+a\ge2h$, $y+1\ge a$, $x+1\ge z$ and $y+1+z\ge2h$. Once the integer parts are fixed, equality of the coarse parts reduces these to $r_1\ge\theta$, $\eta\ge r_1$, $r_3\ge\theta$ and $\eta\ge r_3$, respectively. Row 4 replaces $2h$ by $4h$ in the two sums. The endpoint case $\eta=h$ can also give equality across a one-step coarse difference if the other residue is zero. Both endpoints are distinguished. This uses only the single weak order above.
+
 The checker expands every possible position in the maximal top cells at sixteen, then tests the two boundary equalities for unlisted candidates and all $31^2$ flank pairs for listed candidates. The candidate counts below precede the smaller-scale tests.
 
 | Row | Unlisted | Listed |

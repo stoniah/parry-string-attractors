@@ -23,7 +23,7 @@ $$
 
 The **core** is $F_i(h,0,0)$. The flanks are the $x$ and $y$ added letters. Write $N_i(k,x,y)=N(F_i(h,x,y))$.
 
-**Theorem 1.** Given a start and length $n$ in $D$, `minimum_count` computes $N$ using $O(1+\log n)$ operations on indices, counts and bounded-size tables. No prefix or input-sized substring is constructed. This counts word operations, including bit-length operations. Costs on arbitrarily long integers depend on the representation.
+**Theorem 1.** Given a start and length $n$ in $D$, `minimum_count` computes $N$ using $O(1+\log n)$ operations on indices, counts and bounded-size tables. The initial reduction constructs words of at most 32 letters. At small lengths it can construct the complete factor. This counts word operations, including bit-length operations. Costs on arbitrarily long integers depend on the representation.
 
 **Theorem 2.** Within each row the unique minimum of $N_i$ occurs at the core. For $k\ge1$ put $\epsilon=(-1)^k$ and $g=2^{\lfloor k/2\rfloor}$. Six times the minimum equals
 
@@ -209,6 +209,8 @@ $$
 For maximal flanks all $8b_i$ starting triples contribute fully. The [exact maximum in each row](triples.md#four-families) gives $8b_iY_{k-2}=6b_i h k^2+O(hk)$. Substitution gives the first estimate in Theorem 3. For the second, the core counts give a uniform lower bound of order $hk$. When $(x+y)k^2$ exceeds a sufficiently large constant times $hk$, the first estimate supplies the other lower bound. This proves both estimates.
 
 ## Reproduction and scope
+
+**31 December correction.** The original [Theorem 1](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/PeriodDoubling/flanks.md#L26) excluded even short complete factors. For example `minimum_count(1,2)` spells `01`. The operation bound is unchanged. See the [audit](../Audit2026/triples.md) for a separate automatic-sequence derivation of the asymptotic operation count.
 
 From the repository root with Python 3.11 or later run
 

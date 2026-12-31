@@ -64,7 +64,9 @@ python3 -B PeriodDoubling/factors.py
 python3 -B PeriodDoubling/spectrum.py
 python3 -B PeriodDoubling/triple_counts.py
 python3 -B PeriodDoubling/flank_check.py
-lake env lean -t0 -DwarningAsError=true PeriodDoubling/Interaction.lean
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling/Interaction.olean PeriodDoubling/Interaction.lean
+lake env lean -t0 -DwarningAsError=true PeriodDoubling/Peak.lean
+python3 -B PeriodDoubling/peaks.py
 python3 -B PeriodDoubling/interaction.py
 lake env lean -t0 -DwarningAsError=true BBWTAudit.lean
 lake env lean -t0 -DwarningAsError=true Audit2026/ProofBridge.lean

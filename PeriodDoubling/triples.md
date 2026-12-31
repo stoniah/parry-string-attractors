@@ -50,6 +50,8 @@ For $h=1$ we simply enumerate the four words. Assume $h\ge2$ in what follows. In
 
 ### Extension inside one family
 
+The [independent repeat argument](../Audit2026/triples.md#an-alternative-proof-of-extension) gives a shorter proof of this step for arbitrary sets of marked positions. It includes a [Lean implication](Peak.lean).
+
 It suffices to show that in a larger interval every test contains, as a subset of its union of positions, the union for some test word occurring in the core. An attractor for the smaller interval already meets that latter union in the larger interval, using an occurrence in the smaller one.
 
 At every scale below $h$, all the listed words with any padding occur in the core. Indeed `000` has a center at each index $4\bmod 8$, and the core spans at least 32 grid spacings at those scales. At the top scale a singleton parent zero can likewise be placed strictly inside the seed.

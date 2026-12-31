@@ -113,6 +113,90 @@ theorem markerBlock (d : Nat) (u : Word) (hd : 1 < d)
   rw [← w,h,List.map_append,List.map_append]
   simp [value,xa,xb,xp]
 
+/-- The first LF step determines both trailing letters of the inverse. -/
+private theorem endsWith (j : Nat) (u : Word)
+    (one : (j :: u).countP (fun n => n = 0) = 1) :
+    ∃ r, inverse (1 :: j :: u) = r ++ [j,1] := by
+  let L : Word := 1 :: j :: u
+  have a : lf L 0 = 1 := by
+    change lf ([] ++ 1 :: j :: u) ([] : Word).length = 1
+    rw [lfAt]
+    simpa [rank] using one
+  obtain ⟨F,s,c,w⟩ := decode L
+  obtain ⟨t,r,h,cyc,_,_⟩ := leastCycle c.book ((c.mem 0).mpr (by simp [L])) (by simp)
+  have read : value F 1 = 1 := by
+    simp [value,show F[1]? = some 1 by simpa [a] using c.labels 0 1 rfl]
+  have next : value F (lf L 1) = j := by simp [value,c.labels 1 j rfl]
+  cases t with
+  | nil => simp [Loop,a] at cyc
+  | cons k t =>
+    have : k = 1 := (List.cons.inj cyc).1.symm.trans a
+    subst k
+    unfold Loop at cyc
+    rw [← w,h,← cyc]
+    refine ⟨r.reverse.map (value F) ++ t.reverse.map (value F ∘ lf L),?_⟩
+    simp [a,read,next,List.append_assoc]
+
+/-- If the marker wraps and the input to BBWT ends in two minima,
+    the projected inverse again ends in those two minima. -/
+theorem wrappedPair (w u : Word) (one : w.countP (fun n => n = 0) = 1)
+    (wrap : bbwt (w ++ [1,1]) = u ++ [0]) :
+    ∃ r, inverse (0 :: u) = r ++ [1,1,0] := by
+  have perm := preserves (w ++ [1,1])
+  rw [wrap] at perm
+  have zero := perm.countP_eq (p := fun n => n = 0)
+  simp [List.countP_append,one] at zero
+  have len := perm.length_eq
+  simp at len
+  obtain ⟨v,hv⟩ := firstLetter (w ++ [1]) 1
+  simp [wrap] at hv
+  match u with
+  | [] => simp at len
+  | [i] => simp at len; simp [len] at one
+  | i :: j :: t =>
+    simp at hv
+    have hi := hv.1
+    subst i
+    have count : (j :: (t ++ [0])).countP (fun n => n = 0) = 1 := by
+      change ((j :: t) ++ [0]).countP (fun n => n = 0) = 1
+      rw [List.countP_append]
+      simpa using zero
+    obtain ⟨r,e⟩ := endsWith j _ count
+    have eq : w ++ [1,1] = r ++ [j,1] := by
+      rw [← leftInverse (w ++ [1,1]),wrap]
+      exact e
+    have eq' : [1,1] = [j,1] := List.append_inj_right eq (by simpa using congrArg List.length eq)
+    simp at eq'
+    subst j
+    simp at zero
+    let L : Word := 0 :: 1 :: 1 :: t
+    have z : lf L 0 = 0 := by
+      change lf ([] ++ 0 :: 1 :: 1 :: t) ([] : Word).length = 0
+      rw [lfAt]
+      simp [rank]
+    have a : lf L 1 = 1 := by
+      change lf ([0] ++ 1 :: 1 :: t) [0].length = 1
+      rw [lfAt]
+      simpa [rank] using zero
+    have b : lf L 2 = 2 := by
+      change lf ([0,1] ++ 1 :: t) [0,1].length = 2
+      rw [lfAt]
+      simpa [rank] using zero
+
+    obtain ⟨F,s,c,out⟩ := decode L
+    obtain ⟨x,hx,lx,bx⟩ := pop c.book ((c.mem 0).mpr (by simp [L])) (by simp) z
+    have m1 := (c.mem 1).mpr (by simp [L])
+    have m2 := (c.mem 2).mpr (by simp [L])
+    obtain ⟨y,hy,ly,by'⟩ := pop bx (m := 1) (by simpa [hx] using m1) lx a
+    obtain ⟨v,hv,_,_⟩ := pop by' (m := 2) (by simpa [hx,hy] using m2) ly b
+    have l0 : F[0]? = some 0 := by simpa [z] using c.labels 0 0 rfl
+    have l1 : F[1]? = some 1 := by simpa [a] using c.labels 1 1 rfl
+    have l2 : F[2]? = some 1 := by simpa [b] using c.labels 2 1 rfl
+    refine ⟨v.reverse.map (value F),?_⟩
+    rw [← out,hx,hy,hv]
+    simp [value,l0,l1,l2]
+
+#print axioms wrappedPair
 #print axioms twoFixed
 #print axioms markerBlock
 end LinearBBWT.Exposure

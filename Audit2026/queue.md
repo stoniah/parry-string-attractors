@@ -56,6 +56,8 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **31 December reconciliation.** All 98 original topic rows have reports. Read the [47 BWT rows](inv-bwt.md) and [51 other rows](inv-other.md) for what those reports actually establish. This closes the inventory pass. It does not certify every theorem. The [new one-edge audit](slots.md) and [proof](https://github.com/stoniah/parry-string-attractors/commit/642bf75183084af4963491dfe20d6254ce7f752f) are subsequent research.
 
+**Largest-row follow-up.** [Audit](tail.md) · [Proof and Lean decoder](https://github.com/stoniah/parry-string-attractors/commit/3df9e2fb91e8415b2012dc21d1f22ffc6be8e91a). Focus on the residual four-minimum form with the last block ending in the maximum. Consecutive failures rule out always applying $J$ as a proof. Try the cut just after the second minimum and handle a marker wrapping from the last row.
+
 ## Remaining work in priority order
 
 1. **Dynamic backend.** The [external scan correction](marks.md) also reaches decorated edit-script discovery. [Review the affected bounds](inv-bwt.md) as reductions. Close the implementation gap with an interface-level allocation, rollback and worst-case cost audit. Avoid inferring a backend from scanning models.

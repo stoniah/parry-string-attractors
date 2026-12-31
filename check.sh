@@ -56,9 +56,12 @@ python3 -B ExactLength/scale.py
 lake env lean -t0 -DwarningAsError=true ExactLength/Orthogonal.lean
 lake env lean -t0 -DwarningAsError=true ExactLength/Tiles.lean
 lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling.olean PeriodDoubling.lean
-lake env lean -t0 -DwarningAsError=true PeriodDoubling/Factors.lean
+mkdir -p .lake/build/lib/lean/PeriodDoubling
+lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/PeriodDoubling/Factors.olean PeriodDoubling/Factors.lean
+lake env lean -t0 -DwarningAsError=true PeriodDoubling/Projection.lean
 python3 -B PeriodDoubling/check.py
 python3 -B PeriodDoubling/factors.py
+python3 -B PeriodDoubling/spectrum.py
 python3 -B PeriodDoubling/triple_counts.py
 python3 -B PeriodDoubling/flank_check.py
 lake env lean -t0 -DwarningAsError=true PeriodDoubling/Interaction.lean

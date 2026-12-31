@@ -124,7 +124,7 @@ def attracting_pairs(w, a, b):
 
 def smallest_pairs(start, n):
     """All minimum TWO-mark sets, relative to the given factor. Empty for
-    minimum size one or three. No input-sized word is constructed.
+    minimum size one or three. No word longer than 32 letters is constructed.
     """
     if minimum(start, n) != 2:
         return set()

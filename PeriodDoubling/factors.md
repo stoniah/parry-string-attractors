@@ -1,6 +1,6 @@
 # Minimum string attractors of arbitrary period-doubling factors
 
-30 December 2026 · [Lean proof of the sharp bound](Factors.lean) · [Finite proof and algorithms](factors.py) · [Research log](../research/log/2026-12-30.md)
+30 December 2026 · [Lean proof of the sharp bound](Factors.lean) · [Finite proof and algorithms](factors.py) · [Lean projection](Projection.lean) · [Pair distribution and sliding windows](spectrum.md) · [Research log](../research/log/2026-12-30.md)
 
 Write $D=0100010101000100\cdots$ for the fixed point of $0\mapsto01,\ 1\mapsto00$, indexed from one. A string attractor of a finite word marks positions so that each distinct nonempty substring has some occurrence containing a mark. Write $\gamma$ for the minimum number of marks.
 
@@ -107,7 +107,9 @@ sh check.sh
 python3 -B PeriodDoubling/factors.py --independent --through 128
 ```
 
-Lean proves Theorem 1 in `PeriodDoubling.Factors.sharedThree`, `three` and `sharp`. The latter two use lists of marks, where repetitions can be discarded. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. Theorems 2 and 3 are hand arguments with the finite Python lemma. The longer run compares all 13,067 distinct factors through length 128 directly with the size, pair and exceptional-word formulas, checks the constructed triples and tests 10,408 projections for lengths 32 through 65.
+Lean proves Theorem 1 in `PeriodDoubling.Factors.sharedThree`, `three` and `sharp`. The latter two use lists of marks, where repetitions can be discarded. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The [formal projection](Projection.lean) added on 31 December proves both directions of the one-step equivalence with both flags (`PeriodDoubling.Projection.halving`). A direct parity check avoids the length-32 factor table. Each interval of length at least 32 contains the first 15 letters in an aligned block. It also contains `00100`, beginning or ending at a position congruent to 16 modulo 32. This supplies every needed prefix test of length at most five. The threshold is sharp. At length 31 the factor starting at 17 has the relative pair (5,10) with odd first absolute mark.
+
+Iteration, the finite classification and the distinct-word count in Theorems 2 and 3 remain hand arguments with a Python step. See [the audit](../Audit2026/period.md) for reproduction. Both pair and size queries take constant arithmetic given bit length, shifts and division with words large enough for endpoints and intermediates. Python big integers incur bit costs. The pair algorithm materializes at most 32 letters. The longer run compares all 13,067 distinct factors through length 128 directly with the size, pair and exceptional-word formulas, checks the constructed triples and tests 10,408 projections for lengths 32 through 65.
 
 Given an occurrence and length, `minimum`, `minimum_marks` and `smallest_pairs` use a bounded number of operations on indices and words of at most 32 letters. Positions returned are relative to the factor, starting at one. This does not account for the bit cost of long indices. The algorithm gives one minimum triple when needed. The [follow-up on minimum triples](triples.md) gives exact maxima and identifies the unique maximizing word in each dyadic block.
 

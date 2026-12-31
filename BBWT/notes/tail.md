@@ -11,7 +11,7 @@ In [Zheng's auxiliary graph, equations (2)–(4) and §7](https://doi.org/10.528
 
 In particular **at most three copies of the minimum suffice for a four-edge bound**, with no restriction on the other letters. The same bound holds for arbitrary multiplicities unless the largest suffix of a block above $b$ occurs both as an entire block and as a proper suffix of another block. Both conclusions improve to two edges for even $h$. With four minima and at most two copies of the maximum the bounds are five and three respectively.
 
-These are sufficient distances. A failure of both tests says nothing about the absence of an exposing edge. Neither the general constant-distance problem nor a forward-only diameter bound follows.
+The [subsequent block analysis](blocks.md) improves the four-minimum guarantee and extends it through six. These are sufficient distances. A failure of both tests says nothing about the absence of an exposing edge. Neither the general constant-distance problem nor a forward-only diameter bound follows.
 
 ## Path and parity
 

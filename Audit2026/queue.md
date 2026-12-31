@@ -56,7 +56,9 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **31 December reconciliation.** All 98 original topic rows have reports. Read the [47 BWT rows](inv-bwt.md) and [51 other rows](inv-other.md) for what those reports actually establish. This closes the inventory pass. It does not certify every theorem. The [new one-edge audit](slots.md) and [proof](https://github.com/stoniah/parry-string-attractors/commit/642bf75183084af4963491dfe20d6254ce7f752f) are subsequent research.
 
-**Largest-row follow-up.** [Audit](tail.md) · [Proof and Lean decoder](https://github.com/stoniah/parry-string-attractors/commit/3df9e2fb91e8415b2012dc21d1f22ffc6be8e91a). Focus on the residual four-minimum form with the last block ending in the maximum. Consecutive failures rule out always applying $J$ as a proof. Try the cut just after the second minimum and handle a marker wrapping from the last row.
+**Largest-row follow-up.** [Audit](tail.md) · [Proof and Lean decoder](https://github.com/stoniah/parry-string-attractors/commit/3df9e2fb91e8415b2012dc21d1f22ffc6be8e91a).
+
+**Exposure through six minima.** [Audit](blocks.md) · [Proof and Lean comparison](https://github.com/stoniah/parry-string-attractors/commit/0a0a1c4dfcf01086d4b0086592f4962d458a016d). The earlier four-minimum obstruction is resolved. Beyond six, try the cuts just before and inside every maximal repeated run of the minimum. Start with `bcbdbbcdbbdb` and longer instances having multiple such runs. Check marker wrap explicitly. Do not equate failure of the candidate list with a lower bound on distance.
 
 ## Remaining work in priority order
 

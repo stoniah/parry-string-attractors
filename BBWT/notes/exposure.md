@@ -4,7 +4,7 @@
 
 [Zheng, §7, p. 10](https://doi.org/10.5281/zenodo.25117531) asks whether distance to exposure in his graph admits an absolute constant. He reports one edge sufficed for every nonexposed word in a small sample. Here are bounds independent of length for two families.
 
-**Theorem.** A binary high alphabet needs at most **three** edges. On any ordered high alphabet, if the maximum occurs in a single contiguous run, **four** suffice. Three suffice if that maximum is unique, its sole run is followed immediately by the minimum, or its sole run starts strictly after the second position. These are upper bounds. The [follow-up](slots.md) proves one edge when at most three positions exceed the minimum. A [second route](tail.md) gives four edges for up to three **minimum** letters and a parity refinement. The unrestricted questions remain open here.
+**Theorem.** A binary high alphabet needs at most **three** edges. On any ordered high alphabet, if the maximum occurs in a single contiguous run, **four** suffice. Three suffice if that maximum is unique, its sole run is followed immediately by the minimum, or its sole run starts strictly after the second position. These are upper bounds. The [follow-up](slots.md) proves one edge when at most three positions exceed the minimum. A [second route](tail.md) gives four edges for up to three **minimum** letters and a parity refinement. The [block argument](blocks.md) extends the bound through six minima, and gives two edges for any number of isolated minima. The unrestricted questions remain open here.
 
 ## The graph
 

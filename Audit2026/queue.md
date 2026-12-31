@@ -36,8 +36,10 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed period-doubling pair review.** [Audit](period.md) · [Formal shared-pair halving and exact distributions](https://github.com/stoniah/parry-string-attractors/commit/62b37dbc496e72ae2a9bab3f8ff034fdbbbe4ceb). Keep the period-doubling prefix formula as an explicit derivation of the earlier automaton. Remaining work includes kernel verification of the finite factor classification.
 
-**Next review.** Finish period-doubling triples in `triples.md`, `flanks.md` and `interaction.md`. Separate unmarked counts from profiles and check all finite witnesses. The pair review does not certify those results.
+**Completed period-doubling triple review.** [Audit](triples.md) · [Extension proof, peak theorem and short-word repair](https://github.com/stoniah/parry-string-attractors/commit/562802243aeb59e02ecabe8a21db9c862f0a4cea). The fixed-budget problem remains open between the first positive and upper ranges. Revisit formal verification of the transfer matrices.
 
-1. Then review Parry attractors, counts and extremizers, transversal recognition, rare words, grammars and marked compressed verification. Separate prefix from factor results. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
+**Next review.** Parry word attractors, including the original prefix theorem, counts, shortest witnesses, delayed cases and internal factors. Pin the original Lean statements and distinguish earlier results on prefixes from results about arbitrary factors.
+
+1. Then review transversal recognition, stability, rare words, grammars and marked compressed verification. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile this list with the inventory before closing.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

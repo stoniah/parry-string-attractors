@@ -32,6 +32,8 @@
 
 [Period-doubling prefixes, factors and pair distribution](period.md) · [Proof review](pd-proof.md) · [Priority and automaton extraction](pd-priority.md)
 
+[Period-doubling triple counts, flanks and split maxima](triples.md) · [Proof review](tr-proof.md) · [Prior work and automatic counting](tr-priority.md)
+
 ## 1. What survives
 
 **Revise and narrow the originality claim.** I would defend the joint maintenance theorem in the [revised manuscript](../DynamicBWT/README.md) as a deterministic data structure existence result, conditional on the published suffix array primitive. I found an empty-input defect, a batch encoding loophole and a gap in the explanation of the external interface. None changes the headline exponent after the repairs below. There is no measured sublinear implementation here. The reviews involved separate model instances, not outside peer review.

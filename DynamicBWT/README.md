@@ -12,6 +12,8 @@
 
 [Counting distinct profiles](profiles.md) and [prescribing sets of maximizers](gaps.md) use the static formula independently of the dynamic suffix index.
 
+**Interface comparison.** The [companion manuscript](https://github.com/critno/algorithm-research-notes/blob/c73973208cc47845b2bacf803278dcfd7756830a/strings/dynamic-substring-profiles/DYNAMIC-FREQUENCY-CONSTRAINED-LENGTH-PROFILE.md#L67-L85) also gives transfer of cross-run depths by rank slot. The [operation-by-operation review](../Audit2026/interfaces.md) explains why priority for the batch extension needs care. A [strict upper hull can hide exponentially many sets of maximizing lengths](face.md) in the square root of the text length, even given their cardinality.
+
 **31 December follow-up.** The [sparse support tree](lengths.md) indexes every maximizing length. The [sharp tie bound](attainment.md) includes constructions at prescribed integer density. The [rebuild schedule](epochs.md) gives a live-space variant and explicit replay budgets.
 
 ## 1. Statement

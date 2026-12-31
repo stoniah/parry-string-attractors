@@ -5,6 +5,7 @@ lean --version
 lean -t0 -DwarningAsError=true TwoMarks.lean
 lake build
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Exposure.lean
+lake env lean -t0 -DwarningAsError=true BBWT/notes/Slot.lean
 python3 -B Audit2026/exposure.py
 python3 -B Audit2026/max_run.py
 lake env lean -t0 -DwarningAsError=true Audit.lean

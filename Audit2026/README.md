@@ -110,3 +110,5 @@ git archive "$base" DynamicBWT BBWT/notes/Optimal.lean | tar -xf - -C "$scratch"
 [Compressed shortest certificates and four simultaneous witnesses](compact.md) · [Proof ledger](co-proof.md) · [Extension review](co-extend.md)
 
 [Edge occurrence review, inverse growth and interval queries](occurrences.md)
+
+[Arbitrary marks, linear-size balancing and bounded mark deletions](marked.md)

@@ -8,6 +8,10 @@
 
 **Attribution update, 31 December.** The [rotation comparison](../Audit2026/rotation-priority-update.md) documents a direct precedent for the minority bound on cyclic contexts and enumeration of exceptions. The dynamic index also requires the edit, boundary and gap arguments below.
 
+**Further priority correction, 31 December.** The [27 December manuscript](https://github.com/critno/algorithm-research-notes/blob/c73973208cc47845b2bacf803278dcfd7756830a/strings/dynamic-substring-profiles/DYNAMIC-SUBSTRING-LENGTH-PROFILE.md) already gives the boundary and gap identity in §§1–4 and claims deterministic soft square-root single edits and moves with polylogarithmic queries for the profile and exact maximum. We withdraw priority for those parts. Compare the [source review](../Audit2026/profiles.md#additional-priority-correction) before assessing the batch, adaptive and all-ties results.
+
+[Counting distinct profiles](profiles.md) and [prescribing sets of maximizers](gaps.md) use the static formula independently of the dynamic suffix index.
+
 **31 December follow-up.** The [sparse support tree](lengths.md) indexes every maximizing length. The [sharp tie bound](attainment.md) includes constructions at prescribed integer density. The [rebuild schedule](epochs.md) gives a live-space variant and explicit replay budgets.
 
 ## 1. Statement

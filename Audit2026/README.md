@@ -2,6 +2,8 @@
 
 [Original revision](https://github.com/stoniah/parry-string-attractors/tree/8b4ed35e61150421ddb1f35dd9f5d742b9e74452) · [Repair and verification code](https://github.com/stoniah/parry-string-attractors/commit/78889797440935cab1f21f0a93c2a23590d19182) · [Literature comparison](priority.md) · [Inventory](inventory.md) · [Queue](queue.md)
 
+**31 December.** [Counting distinct profiles, rational ties and a priority correction](profiles.md). The earlier single-edit profile manuscript changes the originality assessment below.
+
 **31 December follow-up.** [BBWT rotations and substring queries](rotations.md) · [Reproduction and prior work](rotation-evidence.md) · [Priority correction](rotation-priority-update.md) · [Four-thirds proof review](rotation/README.md) · [Bounded histories and maximizing lengths](epochs.md)
 
 [BW-distance, breakpoints and many edits](sensitivity.md) · [Sensitivity sources and tests](sensitivity-evidence.md)
@@ -52,7 +54,7 @@ For a text of capacity $N$ over a polynomial-size ordered integer alphabet, use 
 | --- | --- | --- | --- | --- | --- |
 | Context prediction on cycles | Pass, including multiplicity and arbitrary wrapping | Counting lemma, no search algorithm implied | Exhaustive small multisets represented by cuts, plus adversarial cycles | [Full modal bound in a shift-invariant row model](Context.lean) | A stronger constant follows from known entropy inequalities. A useful tool, weak as a standalone novelty claim. |
 | LF boundary and gap identity | Pass including the out-of-range continuation | $O(r)$ events before consolidation | Direct factors and every depth compared | [Conditional algebra](../DynamicBWT/Profile.lean) | Static equivalence to PLCP intervals. Its use for local changes is more interesting. |
-| Joint index with coordinate scan | Pass after the encoding and interface clarifications | Square-root batch theorem as above. Capacity space, no compressed-space guarantee | Checked records, scripts, ratios and slot changes. Backend performance untested | Only components | Strongest candidate here. Its significance is simultaneous exact maintenance under internal moves, beyond basic BWT navigation. |
+| Joint index with coordinate scan | Pass after the encoding and interface clarifications | Square-root batch theorem as above. Capacity space, no compressed-space guarantee | Checked records, scripts, ratios and slot changes. Backend performance untested | Only components | Reassess the charged batch guarantee separately. A [prior manuscript](profiles.md#additional-priority-correction) already includes internal moves for profiles. |
 | Adaptive index | Pass as a hand proof | $\widetilde O(\min_{D\ge1}(kD+e_D))$ with the slope tree. The scan does not give this refinement. | Checked chosen scales and support values | A comparison of two lines only | Useful refinement. Prior online convex hull approaches reduce the novelty of the maximum step. |
 | Single-substitution example, original §6 | Count and parity pass | Obstruction to enumerating every changed signed coordinate only | Original extended checks rerun | Parity conditional on formula | Informative limitation. No general lower bound for scalar queries. |
 
@@ -62,7 +64,7 @@ For a text of capacity $N$ over a polynomial-size ordered integer alphabet, use 
 2. **Medium, repaired.** An input list of arbitrarily many empty literals can have $k=1$ on empty text. Without a normalized encoding even distinguishing this from one nonempty literal can require reading the whole list. The theorem now requires nonempty literal chunks or charges separately for processing empty descriptors. The compressed batch result assumes this description is given. Constructing it from a long edit history has its own cost.
 3. **Low, reproduced and fixed.** At the frozen revision `Index('', capacity=10)` gives output `$`, one run, $\delta=0$, witness 1. The same happens after deleting the entire text. There is no admissible positive length. The original [test line 37](https://github.com/stoniah/parry-string-attractors/blob/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/DynamicBWT/check.py#L37) used the zero-extended count at the claimed length, masking the defect. The repaired model returns `None`, and both test suites now check the domain.
 
-The strongest remaining objection is priority for the combined data structure. The elementary estimate, basic BWT queries and static profile representation already follow from prior work. The [source review](priority.md) identifies precisely what is left. A preceding algorithm supporting the same simultaneous operations and guarantees would change the recommendation. An optimized prototype would improve credibility but cannot establish priority.
+The strongest remaining objection is priority for the combined data structure. The elementary estimate, basic BWT queries and static profile representation already follow from prior work. The [source review](priority.md) identifies precisely what is left. The [earlier single-edit and move result](profiles.md#additional-priority-correction) narrows the comparison to additional operations and bounds. An optimized prototype would improve credibility but cannot establish priority.
 
 ## 3. Dependency audit
 

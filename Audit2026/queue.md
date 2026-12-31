@@ -62,6 +62,10 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Repeated minima.** [Audit and comparisons](minimum-runs.md) · [Three-edge proofs, wrap theorem and oracles](https://github.com/stoniah/parry-string-attractors/commit/5011a9a56ae5ccd1e6f21761b3f1958e01fa08c5). The seven-minimum example above now follows from Theorem 2. Try to prove that a split inside a repeated run works for the [remaining seven-minimum cases](seven_runs.py) after the earlier tests. Start with `bcdcbebbcebbdb` and `bdbfffcebbbeefffcebcfffceb`. The obstruction with one minimum immediately before the marker requires a separate argument. The full LF count and the choice of cut are open Lean targets.
 
+**Seven minima.** [Audit](seven.md) · [Proof and periodic separator](https://github.com/stoniah/parry-string-attractors/commit/88f0ab6aabaa6433480ac2929617ad5ff7fed25b). A split alone can fail. The reverse edge reduces the last two positions of the double to the third, where a second reduction cannot recur. At eight minima, study when there can be two surviving low pairs. Start with `bcbdbbbcdbbcb`.
+
+**Priority correction.** [Evidence](rotation-priority-update.md) · [Revised verdicts](https://github.com/stoniah/parry-string-attractors/commit/892ac83349be90c1ce2e1d4b91ea782c1c8e4898). Withdraw the earlier submission recommendation. Review the external four-thirds claim at `c73973208cc47845b2bacf803278dcfd7756830a` next. Start with its compressed occurrence bounds, Lemma 3 and the batching proof. Check the claimed static index interface independently and retain the separation from the arbitrary-substring and dynamic results.
+
 ## Remaining work in priority order
 
 1. **Dynamic backend.** The [external scan correction](marks.md) also reaches decorated edit-script discovery. [Review the affected bounds](inv-bwt.md) as reductions. Close the implementation gap with an interface-level allocation, rollback and worst-case cost audit. Avoid inferring a backend from scanning models.

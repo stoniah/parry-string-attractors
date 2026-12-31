@@ -21,7 +21,7 @@ There is also a one-edge criterion for any count. It suffices that some block $X
 * all twos, or
 * all at least three, excluding the one-element list $(3)$.
 
-For example, arbitrarily many double minima are allowed if every block after a double beats the first block and one of them is greatest. The [least-first-block corollary](#a-test-on-the-other-side-of-the-marker) handles long runs even when no repeated run precedes $H$. Unrestricted exposure and the forward-only BBWT diameter remain open here.
+For example, arbitrarily many double minima are allowed if every block after a double beats the first block and one of them is greatest. The [least-first-block corollary](#a-test-on-the-other-side-of-the-marker) handles long runs even when no repeated run precedes $H$. The [seven-minimum argument](seven.md) uses reverse edges to move a double. Unrestricted exposure and the forward-only BBWT diameter remain open here.
 
 ## How to read the cuts
 

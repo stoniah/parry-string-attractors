@@ -2,7 +2,7 @@
 
 [Original revision](https://github.com/stoniah/parry-string-attractors/tree/8b4ed35e61150421ddb1f35dd9f5d742b9e74452) · [Repair and verification code](https://github.com/stoniah/parry-string-attractors/commit/78889797440935cab1f21f0a93c2a23590d19182) · [Literature comparison](priority.md) · [Inventory](inventory.md) · [Queue](queue.md)
 
-**31 December follow-up.** [BBWT rotations and substring queries](rotations.md) · [Reproduction and prior work](rotation-evidence.md)
+**31 December follow-up.** [BBWT rotations and substring queries](rotations.md) · [Reproduction and prior work](rotation-evidence.md) · [Priority correction](rotation-priority-update.md)
 
 [BW-distance, breakpoints and many edits](sensitivity.md) · [Sensitivity sources and tests](sensitivity-evidence.md)
 
@@ -115,4 +115,4 @@ git archive "$base" DynamicBWT BBWT/notes/Optimal.lean | tar -xf - -C "$scratch"
 
 [Zheng's exposure question and two restricted bounds](exposure.md)
 
-[Repeated minimum runs](minimum-runs.md) · [Exposure through six minima](blocks.md) · [Largest rows and parity](tail.md) · [One-edge certificates](slots.md) · [BWT reconciliation](inv-bwt.md) · [Compressed indexes and attractors reconciliation](inv-other.md)
+[Seven minima](seven.md) · [Repeated minimum runs](minimum-runs.md) · [Exposure through six minima](blocks.md) · [Largest rows and parity](tail.md) · [One-edge certificates](slots.md) · [BWT reconciliation](inv-bwt.md) · [Compressed indexes and attractors reconciliation](inv-other.md)

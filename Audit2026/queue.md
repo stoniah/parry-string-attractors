@@ -68,9 +68,11 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Counting profiles.** [Hand proofs and verifiers](https://github.com/stoniah/parry-string-attractors/commit/ba9d81cbb0af08f53699c8252f5f03a8d5a4516f) · [Audit](profiles.md). Binary matching lower bound and finite distinct-gap realization. The priority review also identified an earlier dynamic profile manuscript.
 
+**Prescribed weights.** [Proof and checks](https://github.com/stoniah/parry-string-attractors/commit/07c0a230e23dfc2467c38a1b04ee3c27ca86700a) · [Review](weight.md). Fresh reconstruction verified the original lower bound directly. Rechecked CMU and both OEIS definitions. The stronger theorem includes primitive periods and uniform control of the number of ones.
+
 ## Remaining work in priority order
 
-First seek a fresh independent reconstruction of the [binary lower bound](../DynamicBWT/profiles.md#lower-bound-by-cyclic-columns), especially the synchronization and triangular recovery. Trace the CMU work cited in the [review](profiles.md). Compare the earlier dynamic profile manuscript against the charged batch and all-ties interfaces. Keep higher integral density and eight-minimum exposure active.
+Seek external review of the counting results and formalize the passage from type pairings to partial tile counts. Compare the earlier dynamic profile manuscript against the charged batch and all-ties interfaces. Keep higher integral density and eight-minimum exposure active.
 
 1. **Dynamic backend.** The [external scan correction](marks.md) also reaches decorated edit-script discovery. [Review the affected bounds](inv-bwt.md) as reductions. The [interface audit](epochs.md) checks rollback, allocation and replay and clarifies the global tradeoff budget. [Proofs and tests](https://github.com/stoniah/parry-string-attractors/commit/687250ae9a21ed453f0326bfa74c3b4777345648). The physical dynamic suffix array and signature grammar remain open implementation tasks. The new [sharp multiplicity theorem](../DynamicBWT/attainment.md) is independent. Try higher integer densities and nonintegral values.
 2. **Computer-assisted upper bounds.** Independently certify the integer-set covers for three- and four-exception forward paths and the new [sparse exposure theorem](slots.md). The independently generated cells still share integer-set operations. Next try a second arithmetic proof for exposure, then four larger occurrences. Keep forward-only research active.

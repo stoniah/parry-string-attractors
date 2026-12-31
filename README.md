@@ -4,7 +4,7 @@ Proofs, executable examples and Lean formalizations in combinatorics on words. T
 
 [Independent audit and corrections](Audit2026/README.md) · [Research directions and dated log](RESEARCH.md) · [Latest research log](research/log/2026-12-31.md)
 
-**How many distinct subword complexity sequences can words of length $n$ have?** The [counting draft](DynamicBWT/profiles.md) gives $\exp(\Theta(\sqrt{n\log n}))$ over every alphabet with at least two letters. The upper bound contradicts [Vogel's Conjectures 7.1 and 7.2](https://arxiv.org/pdf/1309.3441#page=26). A binary construction matches it in the exponent. [Review, limitations and priority](Audit2026/profiles.md).
+**How many distinct subword complexity sequences can words of length $n$ have?** The [counting draft](DynamicBWT/profiles.md) gives $\exp(\Theta(\sqrt{n\log n}))$ over every alphabet with at least two letters. The upper bound contradicts [Vogel's Conjectures 7.1 and 7.2](https://arxiv.org/pdf/1309.3441#page=26). A binary construction matches it in the exponent. The [fixed-weight extension](DynamicBWT/weight.md) achieves this even at exact balance and least period $n$. [Review, limitations and priority](Audit2026/profiles.md).
 
 | Topic | Main result | Materials |
 | --- | --- | --- |

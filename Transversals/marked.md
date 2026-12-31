@@ -1,6 +1,6 @@
 # Verifying arbitrary string attractors on compressed input
 
-30 December 2026 · [Implementation](marked.py) · [Exhaustive tests](marked_check.py) · [Large cases](compact_demo.py) · [One mark per letter](compact.md)
+30 December 2026 · [Balanced implementation](centroid.py) · [Deletion queries](deletion.md) · [Audit](../Audit2026/marked.md) · [Exhaustive tests](marked_check.py) · [Large cases](compact_demo.py) · [One mark per letter](compact.md)
 
 Let $w$ be a word of length $n$. Given an **arbitrary** set of $g$ marked positions, find a shortest nonempty factor having no occurrence that meets a mark. Absence of such a factor certifies a string attractor. The length also answers verification for every cutoff on the factor length.
 
@@ -12,7 +12,7 @@ $$
 
 With incoming arcs already in the reverse-grammar order the bound becomes $O(e+g\log(n+2))$. Preprocessing is independent of the marks. Marks can be streamed in arbitrary order. A failure gives the leftmost interval among the shortest missed factors and the frequency of that factor. Input graph construction is excluded. We use a word RAM with $O(\log(n+2))$-bit words large enough for the decorated string length, which is at most quadratic.
 
-The [reference code](marked.py) implements the same reduction with a simpler balancing procedure. Its preprocessing time and space are both $O(e\log(n+2))$, and a query takes $O((e+g)\log(n+2))$ time. The linear-size variant in the theorem uses the [balancing theorem of Ganardi, Jeż and Lohrey](https://arxiv.org/abs/1902.03568).
+The [linear-space implementation](centroid.py) now realizes both bounds, with the [balancing details and proof here](deletion.md#balancing-the-decorated-grammar). The original [reference code](marked.py) implements the same reduction with a simpler balancing procedure. Its preprocessing time and space are both $O(e\log(n+2))$, and a query takes $O((e+g)\log(n+2))$ time. The linear-size variant in the theorem uses the [balancing theorem of Ganardi, Jeż and Lohrey](https://arxiv.org/abs/1902.03568).
 
 ```python
 from Transversals.rare_check import graph  # slow builder for tiny examples
@@ -63,7 +63,7 @@ For a token $E_i$ the distance is zero when the very position it tags is marked.
 
 ## Reference implementation and experiments
 
-The executable uses immutable AVL concatenations, joining trees down the taller spine and rebalancing on return. A join creates at most logarithmically many nodes. Unused intermediate nodes stay unreachable and receive no finite distance. The code scans its entire grammar once per query. Run `python3 -B Transversals/marked_check.py --extended` to compare with literal coverage masks for every subset of positions through length eight, up to renaming.
+The original executable uses immutable AVL concatenations, joining trees down the taller spine and rebalancing on return. A join creates at most logarithmically many nodes. Unused intermediate nodes stay unreachable and receive no finite distance. The code scans its entire grammar once per query. Run `python3 -B Transversals/marked_check.py --extended` to compare with literal coverage masks for every subset of positions through length eight, up to renaming. Add `--centroid` to test the linear-space version.
 
 [The compressed demo](compact_demo.py) also checks the [transversal algorithm](compact.md). For a nonempty base word $w$, insert the same Zimin word $Z_h$ into every gap, including both ends. Here $Z_0$ is empty and $Z_{j+1}=Z_j\,j\,Z_j$, with base letters recoded above the padding alphabet. The scale is $s=2^h$. At each new level $i<h$, an initial padding letter $j\ge i$ below $h$ forces the rest of $jZ_j$ of total length $2^j$ and reaches level $j+1$. Each such level also allows the base initials and the final sentinel. Level $h$ allows the latter alternatives only. The original source becomes level $h$. Each base edge of length $L$ now has length $sL$, with the final sentinel counted as just one character when present. The fresh initial sentinel goes directly from the new source to the sink. These rules follow by reading suffixes beginning inside a padding block and suffixes beginning on a base letter. The levels have distinct right languages by their possible initials, and the old internal states remain distinct under the injective block code. The demo compares the resulting graphs with independently minimized tries on small inputs.
 

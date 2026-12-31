@@ -44,6 +44,13 @@ python3 -B Audit2026/tails.py
 python3 -B Audit2026/redundant.py
 python3 -B Audit2026/tail_mutations.py
 python3 -B Transversals/marked_check.py
+lake env lean -t0 -DwarningAsError=true Transversals/Marked.lean
+python3 -B Audit2026/grain.py
+python3 -B Audit2026/centroid_check.py
+python3 -B Audit2026/centroid_mutations.py
+python3 -B Audit2026/marked_index.py
+python3 -B Audit2026/deletion_check.py
+python3 -B Audit2026/selection_check.py
 python3 -B Transversals/containment_check.py
 lake env lean -t0 -DwarningAsError=true Transversals/Inverse.lean
 python3 -B Audit2026/oc_links.py

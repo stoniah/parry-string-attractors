@@ -8,14 +8,15 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Transversals.basis_check import words
 from Transversals.marked import MarkIndex
+from Transversals.centroid import BalancedMarks
 from Transversals.rare_check import graph
 
 
-def check(w, rng, masks):
+def check(w, rng, masks, builder=MarkIndex):
     edges, _ = graph(w, lengths=True)
     for row in edges:
         rng.shuffle(row)
-    index = MarkIndex(edges)
+    index = builder(edges)
     counts, cover = defaultdict(int), defaultdict(int)
     by_length = []
     for length in range(1, len(w)+1):
@@ -35,12 +36,12 @@ def check(w, rng, masks):
     return len(masks)
 
 
-def main(extended):
+def main(extended, builder=MarkIndex):
     rng = Random(48642)
     total = 0
     for n in range(9 if extended else 7):
         for w in words(n):
-            total += check(w, rng, range(1 << n))
+            total += check(w, rng, range(1 << n), builder)
     print(total, 'marked words through length', n, flush=True)
     count = 600 if extended else 60
     for _ in range(count):
@@ -48,14 +49,16 @@ def main(extended):
         k = rng.randrange(1, n+1)
         w = list(range(k))+[rng.randrange(k) for _ in range(n-k)]
         rng.shuffle(w)
-        check(tuple(w), rng, [rng.randrange(1 << n) for _ in range(15)])
+        check(tuple(w), rng, [rng.randrange(1 << n) for _ in range(15)], builder)
     for w in ((0,)*125, tuple(range(125)), (1, 0)*60,
               (0, 1, 0, 2, 0, 1, 0, 3)*12):
-        check(w, rng, [rng.randrange(1 << len(w)) for _ in range(40)])
+        check(w, rng, [rng.randrange(1 << len(w)) for _ in range(40)], builder)
     print(count, 'seeded words and four structured examples passed')
 
 
 if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--extended', action='store_true')
-    main(parser.parse_args().extended)
+    parser.add_argument('--centroid', action='store_true')
+    args = parser.parse_args()
+    main(args.extended, BalancedMarks if args.centroid else MarkIndex)

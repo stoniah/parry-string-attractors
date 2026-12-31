@@ -191,6 +191,7 @@ lake env lean -t0 -DwarningAsError=true -o .lake/build/lib/lean/Audit2026/Contex
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Rare.lean
 python3 -B DynamicBWT/rare_check.py
 python3 -B DynamicBWT/gaps_check.py
+python3 -B DynamicBWT/face_check.py
 python3 -B DynamicBWT/tiles_check.py
 lake env lean -t0 -DwarningAsError=true DynamicBWT/Pulse.lean
 python3 -B DynamicBWT/weight_check.py

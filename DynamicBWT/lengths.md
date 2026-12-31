@@ -2,7 +2,7 @@
 
 31 December 2026 · [Implementation](lengths.py) · [Checks](lengths_check.py) · [Extremal words](attainment.md) · [Audit](../Audit2026/epochs.md)
 
-**Claim.** Given the signed events of the [dynamic BWT reduction](README.md#2-two-kinds-of-pairs-suffice-for-the-complete-substring-profile), we can maintain the exact value of $\delta$, the number of lengths attaining it, and both extreme maximizing lengths in constant lookup time. Count maximizing lengths at most $x$ or select the $i$-th in increasing order in $O(\log(2+s))$ time. Here $s$ counts nonzero signed coordinates. The additional index uses $O(1+s)$ words. A point change takes $O(\log(2+n)\log^2(2+s))$ worst-case time. Use $n$ bounding the coordinates and absolute mass during the change, up to a constant factor. The data structure needs no advance coordinate limit. An empty text bypasses the index with value and count zero and no witnesses.
+**Claim.** Given the signed events of the [dynamic BWT reduction](README.md#2-two-kinds-of-pairs-suffice-for-the-complete-substring-profile), we can maintain the exact value of $\delta$, the number of lengths attaining it, and both extreme maximizing lengths in constant lookup time. Count maximizing lengths at most $x$ or select the $i$-th in increasing order in $O(\log(2+s))$ time. Here $s$ counts nonzero signed coordinates. The additional index uses $O(1+s)$ words. A point change takes $O(\log^3(2+s))$ worst-case time with the switch descent below. Use $n$ bounding the coordinates and absolute mass during the change, up to a constant factor. The data structure needs no advance coordinate limit. An empty text bypasses the index with value and count zero and no witnesses.
 
 This preserves the soft update bounds of the joint index, including its adaptive version, under the same suffix-oracle assumptions. The special cases of all maximizers lying in one long stretch and of gaps between winners both occur.
 
@@ -26,7 +26,15 @@ The parent support is their maximum. Their difference is continuous and strictly
 
 If $z>\beta$ descend left, if $z<\beta$ descend right. At equality the two lists of winners concatenate, with every missing integer between the children inserted **only** if both adjacent endpoints win. Cache this extra count at construction. A support query returns the value, first, last and total count in one descent. For selection at equality use the left and extra counts to route the index into one child or answer by addition inside the gap. A prefix count similarly adds the counts of completed pieces and descends into at most one child. No query traverses the list of all tied keys.
 
-## Exact switches from a local grid
+## Exact switches by descending two trees
+
+Use the [earlier tangent search](../Audit2026/interfaces.md) as a comparison principle. Here there are no explicit hull ropes. At a new branch define $D(z)=A(z)-B(z)$ from its already constructed children. Evaluating $D$ costs $O(\log(2+s))$, without using the unbuilt parent support query. Its sign compares $z$ with the unknown parent switch $\beta$.
+
+Find one contact key in each child by following the path an ordinary support query at $\beta$ would take. Keep a shift $v$ and offset $c$ so the current expression is $F_I(z-v)+c$. Start with $(M_R,0)$ on the left and $(0,P_L)$ on the right. At an internal node with stored switch $\gamma$, test $D(\gamma+v)$. If nonpositive, $\beta-v\ge\gamma$, so take the left branch, adding the local right mass to $v$. Otherwise take the right branch and add the local left moment to $c$. Equality can use either branch because only one contact is sought. Always test the **original** difference $D$.
+
+At a leaf $x$ the active line has intercept $h_x=P_I+c+vx$. For contacts $x<y$ the parent switch is exactly $(h_y-h_x)/(y-x)$. Reevaluate both children there for all tie information. There are logarithmically many probes per merge and logarithmically many merges per update. Only a constant number of fields per node is needed. Each switch has a fresh denominator of at most the coordinate span, and integer shifts and moment offsets keep all values polynomially bounded in $n$. This removes dependence of the comparison count on coordinate magnitudes. See the [fixed-hull obstruction](face.md) for why storing only extreme contacts loses information.
+
+## Earlier alternative using a local grid
 
 Let $w$ be the difference of the extreme coordinates at an internal node and $C=\sum_I |a_i|$. Each difference quotient of $H_I$ has absolute value at most $C$. Every intersection of different candidate lines occurs at a rational with denominator at most $w$, since the intercepts are integral. Two distinct intersections are separated by at least $1/w^2$ by cross multiplication.
 

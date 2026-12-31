@@ -4,7 +4,8 @@ from fractions import Fraction as F
 from itertools import product
 from random import Random
 
-from lengths import Lengths, Leaf
+from lengths import Lengths, Leaf, Branch
+from unittest.mock import patch
 
 stats = Counter()
 
@@ -84,6 +85,29 @@ def check_weights(rng):
             stats['changes'] += 1
 
 
+def rescale(factor):
+    # Positive affine changes of abscissae preserve every switch.
+    # Record actual probes to the two children during each update.
+    probes = []
+    parts = Branch.parts
+
+    def trace(node, z):
+        probes.append(z)
+        return parts(node, z)
+
+    rng = Random(50113)
+    s = Lengths()
+    history = []
+    with patch.object(Branch, 'parts', trace):
+        for _ in range(250):
+            probes.clear()
+            x = rng.randrange(1, 120)
+            s.add(1+(x-1)*factor, rng.choice((-3, -1, 1, 4)))
+            inspect(s.tree)
+            history.append(tuple(probes))
+    return history
+
+
 if __name__ == '__main__':
     for sigma, limit in [(2, 11), (3, 7)]:
         for n in range(1, limit+1):
@@ -105,4 +129,7 @@ if __name__ == '__main__':
     assert s.best.count == 10**12 and s.delta == 2
     assert s.select(777777777777) == 777777777778 and s.rank(10**11) == 10**11
     assert stats['holes'] and stats['strictly_interior']
+    base = rescale(1)
+    assert base == rescale(10**80)
+    stats['merge_probes'] = sum(map(len, base))
     print(dict(stats))

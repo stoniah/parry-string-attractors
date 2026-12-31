@@ -18,7 +18,7 @@ class Leaf:
 
     def __init__(self, x, weight):
         self.lo = self.hi = x
-        self.mass, self.norm, self.moment = weight, abs(weight), x * weight
+        self.mass, self.moment = weight, x * weight
 
     def hit(self, z):
         return Hit(self.moment - z * self.lo, self.lo, self.hi, 1)
@@ -39,29 +39,25 @@ class Branch:
         assert left.hi < right.lo
         self.lo, self.hi = left.lo, right.hi
         self.mass = left.mass + right.mass
-        self.norm = left.norm + right.norm
         self.moment = left.moment + right.moment
         self.height = 1 + max(left.height, right.height)
 
-        # Locate the switch in an interval narrower than the separation
-        # of distinct rational intersections at this node.
-        grid = (self.hi - self.lo)**2 + 1
-        high = (self.norm + 1) * grid
-        low = -high
-        while high - low > 1:
-            mid = (low + high) // 2
-            a, b = self.parts(F(mid, grid))
-            if a.value >= b.value:
-                high = mid
-            else:
-                low = mid
-        a, _ = self.parts(F(high, grid))
-        _, b = self.parts(F(low, grid))
-        x, y = a.first, b.last
-        hx = a.value + F(high*x, grid)
-        hy = b.value + F(low*y, grid)
-        self.beta = (hy - hx) / (y - x)
-        assert F(low, grid) < self.beta <= F(high, grid)
+        # Follow the decision path that each child would take at
+        # the unknown common tangent. Test only stored child switches.
+        def contact(node, shift, offset):
+            while isinstance(node, Branch):
+                a, b = self.parts(node.beta + shift)
+                if a.value <= b.value:
+                    shift += node.right.mass
+                    node = node.left
+                else:
+                    offset += node.left.moment
+                    node = node.right
+            return node.lo, node.moment + offset + shift * node.lo
+
+        x, hx = contact(left, right.mass, 0)
+        y, hy = contact(right, 0, left.moment)
+        self.beta = F(hy - hx, y - x)
         a, b = self.parts(self.beta)
         assert a.value == b.value
         self.gap = right.lo - left.hi - 1 if (a.last, b.first) == (left.hi, right.lo) else 0

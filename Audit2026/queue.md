@@ -46,6 +46,8 @@ Baseline [8b4ed35](https://github.com/stoniah/parry-string-attractors/tree/8b4ed
 
 **Completed grammar count review.** [Audit](counts.md) · [Shape recurrence, ranked reconstruction and secondary terms](https://github.com/stoniah/parry-string-attractors/commit/5b4e13fa626217b162ef64743f82a7e8ffca9b40). Revisit formal grammar existence, sharper errors for five letters and shape growth.
 
-**Next review.** Compressed universal certificates in `Transversals/compact.md`, then the occurrence circuit in `containment.md` and arbitrary marks in `marked.md`. For compressed verification compare both preprocessing and query costs to the DCC 2026 Attractor Matching result. Reconcile the inventory before closing.
+**Completed compact review.** [Audit](compact.md) · [Four transversals and helper correction](https://github.com/stoniah/parry-string-attractors/commit/47e9e7d0eb3f577e32697b69b93c8c8ccddd176d). Can four rows for the full substring basis be produced from compressed input?
+
+**Next review.** The occurrence circuit in `Transversals/containment.md`, including inverse coefficient growth and suffix-link recovery. Then `marked.md` with the DCC comparison in [the source report](co-priority.md). Reconcile the remaining inventory including Zheng's auxiliary graph.
 
 For every family record an independent derivation before reading the proof, a line-by-line dependency check and a separate primary-source search. Preserve initial verdicts. Run independent brute force, adversarial, randomized, metamorphic and mutation tests and clean Lean builds. Record exact statements, hypotheses, axioms, commands, seeds, smallest failures, priority overlap and unresolved dependencies. Give separate mathematical, resource, experimental, formal, originality and significance verdicts. Have a fresh reviewer try to break repairs. Only the coordinator writes the project. Label all unchecked extensions explicitly.

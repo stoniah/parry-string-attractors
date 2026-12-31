@@ -6,6 +6,8 @@
 
 **Audit correction, 30 December 2026.** The [reviewed version](https://github.com/stoniah/parry-string-attractors/tree/8b4ed35e61150421ddb1f35dd9f5d742b9e74452/DynamicBWT) returned witness length one for empty input. There is no admissible length then. This version fixes that case, makes the batch encoding explicit, and supplies the suffix comparison and space arguments. The time bound is unchanged.
 
+**Attribution update, 31 December.** The [rotation comparison](../Audit2026/rotation-priority-update.md) documents a direct precedent for the minority bound on cyclic contexts and enumeration of exceptions. The dynamic index also requires the edit, boundary and gap arguments below.
+
 ## 1. Statement
 
 Let $T$ be a string over an ordered integer alphabet of polynomial size in a capacity $N\ge1$. The capacity bounds the number of characters, excluding a unique least sentinel. Use a word RAM with sufficiently large $\Theta(\log(2N))$-bit words. Write $\widetilde O$ for bounds ignoring powers of $\log(2N)$.

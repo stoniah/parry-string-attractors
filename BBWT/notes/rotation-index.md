@@ -2,6 +2,8 @@
 
 30 December 2026 · [Implementation](rotation_index.py) · [Checks](rotation_index_check.py) · [Lean lifetime bound](RotationIndex.lean) · [Earlier rotation algorithm](optimal.md) · [Research log](../../research/log/2026-12-30.md#1947-utc05--indexing-every-substring)
 
+**Priority correction, 31 December.** An [earlier dated repository](../../Audit2026/rotation-priority-update.md) gives the cyclic minority argument and claims a deterministic $\widetilde O(n+d^{4/3})$ algorithm for all rotation run counts, with $d$ the primitive-root length. We withdraw any claim to the first uniform subquadratic solution. The stronger algorithm still needs a proof audit.
+
 **31 December update.** The [two-stack sweep](rotation-fast.md) improves the rotation bound further, bypassing clipping and selection. The [audit](../../Audit2026/rotations.md) records the original text, the missing case in the proof of multiplicity, the corrected attribution and the scope of the checks.
 
 The [online follow-up](deque-index.md) uses weighted selection across progressions and supports edits at both ends. The construction below remains a separate static approach.

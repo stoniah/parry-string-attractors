@@ -2,11 +2,13 @@
 
 Research draft, 30 December 2026 · [Algorithm](optimal.py) · [Interval ranks](cycle_rank.py) · [Tests](optimal_check.py) · [Lean lemmas](Optimal.lean) · [Research log](../../research/log/2026-12-30.md#1932-utc05--optimal-bbwt-rotation)
 
+**Priority correction, 31 December.** An [earlier dated repository](../../Audit2026/rotation-priority-update.md) gives the cyclic minority argument and claims a deterministic $\widetilde O(n+d^{4/3})$ algorithm for all rotation run counts, with $d$ the primitive-root length. We withdraw any claim to the first uniform subquadratic solution. The stronger algorithm still needs a proof audit.
+
 > **Follow-up.** The [substring rank index](rotation-index.md#4-faster-optimal-rotation) improves the rotation time to $O(n^{3/2}\log^5(2n))$ using $O(n\log^2(2n))$ words. The proof here also handles more general interval edits.
 
 **31 December update.** [Badkobeh, Bannai, I and Köppl, journal extension §4, Theorem 4](https://link.springer.com/article/10.1007/s00224-025-10235-w) already give a height-dependent exact sweep, including a global eBWT with row lifetimes. With $h$ the larger Lyndon-tree height the alternatives are $O(nh\log n)$ time with linear space and $O(nh\log\log n)$ time with $O(nh)$ space. Linear height remains possible. See the [audit](../../Audit2026/rotations.md) and the [later direct sweep](rotation-fast.md), which gives a height-independent $O(n^{3/2}\log^{5/2}(2n))$ bound for rotations.
 
-How few runs can a bijective Burrows–Wheeler transform have if we choose where the word starts? [Badkobeh, Bannai and Köppl, §4](https://arxiv.org/pdf/2406.16475#page=6) ask for subquadratic time. [Bannai, Köppl and Lipták’s survey, §5.5 and open questions](https://drops.dagstuhl.de/storage/01oasics/oasics-vol131-manzinis-festschrift/html/OASIcs.Manzini.2/OASIcs.Manzini.2.html) asks this for primitive strings. Here is a proposed solution.
+How few runs can a bijective Burrows–Wheeler transform have if we choose where the word starts? [Badkobeh, Bannai and Köppl, §4](https://arxiv.org/pdf/2406.16475#page=6) ask for subquadratic time. [Bannai, Köppl and Lipták’s survey, §5.5 and open questions](https://drops.dagstuhl.de/storage/01oasics/oasics-vol131-manzinis-festschrift/html/OASIcs.Manzini.2/OASIcs.Manzini.2.html) asks this for primitive strings. Here is the partition approach developed in this project.
 
 **Theorem.** For a length-$n$ word $T$ over any totally ordered alphabet, compute all $n$ counts
 

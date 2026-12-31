@@ -15,7 +15,7 @@ Searches on 30 December UTC covered optimal BBWT rotation, best conjugate, cycli
 | [Babenko et al., SODA 2015, §§3.5.1–3](https://www.mimuw.edu.pl/~kociumaka/files/soda2015b.pdf), [Bannai et al., Information and Computation 2024, §4.5](https://koeppl.github.io/bin/paper/infcomp24bbwt.m.pdf#page=27), [Köppl and I, November 2026](https://arxiv.org/abs/2611.02969) | Finite suffix selection and output-sensitive substring RLBWT with sentinel, indexing a fixed BBWT, and batch construction of a transform, respectively. Neither the order of finite suffixes nor rank on one fixed transform directly supplies the periodic multiset of every substring. |
 | [Biagi et al., TCS 1027, online November 2024, Lemma 1](https://iris.univr.it/retrieve/232f5f3e-c471-468a-91b5-94d997fda02e/1-s2.0-S0304397524006212-main.pdf#page=3) | Combining the duplicate and subsequence properties with the Lyndon cut immediately gives F §4. No separate priority claim. |
 
-The full journal version materially changes the comparison. Neither height dependence nor clipping alone provides the sparse correction. We found no earlier matching uniform bound or arbitrary-substring BBWT operation set in these sources. The research contribution to test with outside reviewers is the combination.
+**Correction, 31 December.** The initial search missed [two competing rotation manuscripts](rotation-priority-update.md), including a stronger claimed uniform bound. Treat arbitrary-substring BBWT operations separately. The table above records the initial comparison.
 
 ## Reproduction
 

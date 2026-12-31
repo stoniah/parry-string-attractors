@@ -2,6 +2,8 @@
 
 31 December 2026 · [Implementation](rotation_fast.py) · [Checks](../../Audit2026/rotation_fast_check.py) · [Original proofs and audit](../../Audit2026/rotations.md)
 
+**Priority correction, 31 December.** An [earlier dated repository](../../Audit2026/rotation-priority-update.md) gives the cyclic minority argument and claims a deterministic $\widetilde O(n+d^{4/3})$ algorithm for all rotation run counts, with $d$ the primitive-root length. We withdraw any claim to the first uniform subquadratic solution. The stronger algorithm still needs a proof audit.
+
 **Proposed theorem.** Given a word $T$ of length $n\ge1$ over an arbitrary totally ordered alphabet, compute the number of linear BBWT runs for each left shift in deterministic
 
 $$O\big(n^{3/2}\log^{5/2}(2n)\big)\text{ time and }O(n\log(2n))\text{ words}.$$

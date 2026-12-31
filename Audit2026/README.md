@@ -114,3 +114,5 @@ git archive "$base" DynamicBWT BBWT/notes/Optimal.lean | tar -xf - -C "$scratch"
 [Arbitrary marks, linear-size balancing and bounded mark deletions](marked.md)
 
 [Zheng's exposure question and two restricted bounds](exposure.md)
+
+[One-edge certificates](slots.md) · [BWT reconciliation](inv-bwt.md) · [Compressed indexes and attractors reconciliation](inv-other.md)

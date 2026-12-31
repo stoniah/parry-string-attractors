@@ -1,6 +1,6 @@
 # Counting distinct subword complexity sequences of finite words
 
-31 December 2026 · Research draft · [Binary construction](tiles.py) · [Verification](tiles_check.py) · [Audit and priority](../Audit2026/profiles.md) · [Prescribing maximizing sets](gaps.md)
+31 December 2026 · Research draft · [Binary construction](tiles.py) · [Verification](tiles_check.py) · [Audit and priority](../Audit2026/profiles.md) · [Prescribing maximizing sets](gaps.md) · [Fixed weight and periodic profiles](weight.md)
 
 Let $a_k(n)$ count distinct vectors $(d_1,\ldots,d_n)$ on words of length $n$ over an alphabet of size $k$, where $d_j$ counts distinct contiguous factors of length $j$. Letters may go unused. No sentinel is counted.
 
@@ -36,7 +36,7 @@ No ordering of the parts or pairing between partitions is needed. There are $\ex
 
 ## Lower bound by cyclic columns
 
-Fix an even $t\ge4$ and $M=2^t$. A token is a column $i$ modulo $t$ carrying a bit. The columns advance by one cyclically. A state $(i,u)$ represents $t$ consecutive tokens starting in column $i$, with vector $u$ indexed by column.
+Fix an even $t\ge4$ and $M=2^t$. A token is a column $i\in\{0,\ldots,t-1\}$ carrying a bit. The columns advance by one cyclically. A state $(i,u)$ represents $t$ consecutive tokens starting in column $i$, with vector $u$ indexed by column.
 
 A transition discards the first token and appends a new bit in that same column. For each overlap of $t-1$ tokens, specified by the missing column $i$ and the other bits, choose one of two tables on the discarded and appended bits.
 
@@ -59,7 +59,7 @@ Its binary tile starts with $b$, followed by `011110` and a fixed-width binary e
 
 For an overlap $U$ of $t-1$ tokens let $m(U)$ be its binary length. These lengths are all different. Modulo $t$ the length determines the omitted column by subtraction from the fixed sum of all column contributions. Subtract the known constant terms and divide by $t$ to recover the remaining bits in binary.
 
-Every target length $m(U)$ is at least $8(t-1)M$, greater than twice the maximum tile length $8M+t-1+tM/2$. Any binary factor at least this long contains a full tile. Its marker and header anchor all occurrences at the same relative position and identify the same tile. From a known tile boundary, the next column is known and the next bit identifies the entire next tile. The same holds backwards using final bits. Thus matching copies agree on the identities of even partially covered end tiles. If the factor starts or ends strictly inside a tile, its external letter on that side is forced. Consequently every factor with two extensions on **both** sides is made of whole tiles, with exactly the occurrences of its token word.
+Every target length $m(U)$ is at least $8(t-1)M$, greater than twice the maximum tile length $8M+t-1+tM/2$. Any binary factor at least this long contains a full tile. Its marker and header anchor all occurrences at the same relative position and identify the same tile. From a known tile boundary, the next column is known and the next bit identifies the entire next tile. The same holds backwards using final bits. Thus matching copies agree on the identities of even partially covered end tiles. If the factor starts or ends strictly inside a tile, its external letter on that side is forced. Consequently every factor of at least this length with two extensions on **both** sides is made of whole tiles, with exactly the occurrences of its token word.
 
 ## Recovering the choices
 
@@ -79,3 +79,13 @@ Only factors branching on both sides contribute. At each target length the synch
 Relative to all tables full, switching $U$ to diagonal changes the second difference at $m=m(U)$ by $-2$. For each bit $b$ it adds $2$ at $m+\lambda_i(b)$ and subtracts $1$ at $m+2\lambda_i(b)$, within the range of lengths under consideration. The two incident states for that bit are distinct by phase. No state is incident to two switched tables by parity. Changes thus add, even when lengths coincide. Equivalently compare two choices at their **shortest differing** overlap. Longer overlaps cannot affect that coefficient, and shorter ones agree. The second differences differ by two there.
 
 Finally the circle length $C$ is independent of all choices. Each phase emits $M$ tiles of each bit. Thus $C=M\sum_i(\lambda_i(0)+\lambda_i(1))=\Theta(t4^t)$. If $J$ is the greatest target length, any length-$n$ prefix of the infinitely repeated circle with $n\ge C+J+1$ contains every circular factor through length $J+2$ and no other factors at those lengths. This supplies at least $2^{\Omega(t2^t)}$ distinct **linear binary** profiles. Choose the largest fitting even $t$. Consecutive thresholds have bounded ratio, so $n=\Theta(t4^t)$ and $t=\Theta(\log n)$. The bounds match.
+
+## Independent recovery by counting repetitions
+
+One can dispense with second differences in the lower bound. At length $L=m(U)+2$, begin with $C$ circular starts and subtract the excess copies of each distinct factor. Synchronization identifies the full sequence of touched tokens, including the two partial tokens if present, and their fragment lengths. An occurrence of the token sequence with the given fragments is equivalent to an occurrence of that binary factor.
+
+* For $h\le t$ touched tokens every legal token word occurs $2\cdot 2^{t-h}$ times by completion to a state. This part of the excess is fixed.
+* For $h\ge t+2$ at least one transition is full, so there is no excess.
+* For $h=t+1$ only a diagonal table at an overlap $V$ contributes excess. For each bit $b$ count one for each pair of fragment lengths $1\le x,y\le\lambda_i(b)$ with $x+y=L-m(V)$, where $i$ is the missing column of $V$.
+
+At the shortest differing overlap $U$, longer overlaps contribute zero, shorter ones agree and the diagonal choice at $U$ adds exactly two excess copies. Thus the raw counts differ already at $m(U)+2$.

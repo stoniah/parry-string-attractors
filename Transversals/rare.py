@@ -8,14 +8,28 @@ def from_rare(freq, records):
     """Consume (first letter, last letter, prefix frequency, frequency) once
     per distinct occurring minimal rare word of length at least two.
     """
-    count = [0]*len(freq)
-    loss = [0]*len(freq)
+    return from_records(len(freq), records)
+
+
+def from_records(k, records):
+    """Complete rare-word stream on [0,k). Order and repetitions do not matter."""
+    loss = [0]*k
+    for a, b, parent, child in records:
+        d = parent-child
+        if a != b or d > child or (loss[a] and loss[a] != d):
+            return False
+        loss[a] = d
+    return True
+
+
+def with_frequencies(freq, records):
+    """O(log n) auxiliary bits. Each distinct rare word MUST occur once."""
+    balance = 0
     for a, b, parent, child in records:
         if a != b:
             return False
-        count[a] += 1
-        loss[a] = max(loss[a], parent-child)
-    return all((n+1)*d <= f for n, d, f in zip(count, loss, freq))
+        balance += (parent-child)*(freq[a]-2*child)
+    return balance == 0
 
 
 def from_cdawg(edges, links):
@@ -28,10 +42,6 @@ def from_cdawg(edges, links):
     paths[-1] = 1
     for v in reversed(range(len(edges)-1)):
         paths[v] = sum(paths[t] for b, t in edges[v])
-    freq = [0]*k
-    for b, t in edges[0]:
-        freq[b] = paths[t]
-
     # Batch the lookup of every b-extension at the suffix link target.
     requests = [[] for _ in edges]
     for v in range(1, len(edges)-1):
@@ -49,4 +59,4 @@ def from_cdawg(edges, links):
                     if paths[t] < lookup[b]:
                         yield a, b, paths[v], paths[t]
 
-    return from_rare(freq, records())
+    return from_records(k, records())

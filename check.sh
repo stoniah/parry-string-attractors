@@ -32,6 +32,8 @@ python3 -B Transversals/runner.py
 lake env lean -t0 -DwarningAsError=true Transversals/Basis.lean
 python3 -B Transversals/basis_check.py
 python3 -B Transversals/rare_check.py
+lake env lean -t0 -DwarningAsError=true Transversals/Online.lean
+python3 -B Transversals/online_check.py
 lake env lean -t0 -DwarningAsError=true Transversals/Compact.lean
 python3 -B Transversals/compact_check.py
 python3 -B Transversals/marked_check.py

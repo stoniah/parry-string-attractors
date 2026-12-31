@@ -1,6 +1,6 @@
 # Shortest factors missed by a choice of one mark per letter
 
-30 December 2026 · [Algorithm](basis.py) · [Sharp examples](basis_extrema.py) · [Rare word test](rare.md) · [Checks](basis_check.py) · [Lean lemmas](Basis.lean)
+30 December 2026 · [Algorithm](basis.py) · [Sharp examples](basis_extrema.py) · [Rare word test](rare.md) · [Append updates](online.md) · [Checks](basis_check.py) · [Lean lemmas](Basis.lean)
 
 Fix a finite word $w$ of length $n$ on $k$ distinct letters. A **transversal** chooses one occurrence of each letter. Call a nonempty factor **bad** if *some* transversal misses *all* its occurrences. Write $B(w)$ for the distinct bad factors that contain no shorter bad factor. All tests, even those for subfactors, use occurrences in the whole word.
 

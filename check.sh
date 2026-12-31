@@ -8,6 +8,8 @@ lake env lean -t0 -DwarningAsError=true BBWT/notes/Exposure.lean
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Slot.lean
 lake env lean -t0 -DwarningAsError=true BBWT/notes/Tail.lean
 python3 -B Audit2026/routes_tail.py
+lake env lean -t0 -DwarningAsError=true BBWT/notes/RowOrder.lean
+python3 -B Audit2026/blocks_check.py
 python3 -B Audit2026/exposure.py
 python3 -B Audit2026/max_run.py
 lake env lean -t0 -DwarningAsError=true Audit.lean
